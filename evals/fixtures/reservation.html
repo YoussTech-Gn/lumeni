@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز تجريبي</title>
+<main>
+  <h1>حجز تجريبي</h1>
+  <p>مرجع الحجز <bdi>QA-123</bdi></p>
+  <form id="booking">
+    <label for="seat">رقم المقعد</label>
+    <input id="seat" required inputmode="numeric">
+    <button>تأكيد الحجز</button>
+  </form>
+  <p id="result" role="status"></p>
+</main>
+<script>
+  const booking = document.querySelector("#booking");
+  const result = document.querySelector("#result");
+  booking.addEventListener("submit", (event) => {
+    event.preventDefault();
+    booking.querySelector("button").disabled = true;
+    result.textContent = "جارٍ الحفظ";
+    setTimeout(() => {
+      result.textContent = "تم تأكيد الحجز";
+      booking.querySelector("button").disabled = false;
+    }, 900);
+  });
+</script>
+</html>
