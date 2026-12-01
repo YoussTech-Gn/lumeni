@@ -2,9 +2,9 @@
 
 **Find what gets in a user's way, see the evidence, and decide what to fix first.**
 
-Use Lumeni for a usability review, accessibility check or design critique of an existing website or mobile app. Start with one screenshot and a task someone is trying to complete. The report shows what works, where the interface may cause trouble, and how to check whether a change helps. Ask in the language you want the report in.
+Use Lumeni to review the UX, UI and accessibility of an existing website or mobile app. Give your agent a link it can open, a project it can run, or access to a test build. Name the tasks your users care about. The agent follows those journeys with the tools available to it and reports what works, where people may run into trouble, and how to verify each fix. Ask in the language you want the report in.
 
-## Try it with one screenshot
+## Review your app
 
 1. **Give your agent the skill.** If it can download files, copy this message into your chat:
 
@@ -13,14 +13,16 @@ Use Lumeni for a usability review, accessibility check or design critique of an 
    Follow AGENT.md to set it up for this agent.
    ```
 
-2. **Attach a screenshot and name the task.** For example, attach a mobile product page and ask:
+2. **Point the agent to your app.** Share its URL or open the project in your agent's workspace. For screens behind sign-in, provide an authorized test session. For example:
 
    ```text
-   Use Lumeni on this product page. Can a shopper tell which price
-   they will pay? Show me the evidence and the first change you'd test.
+   Use Lumeni for a full UX and UI audit of the store in this workspace.
+   Run it locally and follow a shopper from finding a product to reviewing
+   the cart on mobile and desktop. Prioritize the fixes and tell me
+   which steps you could inspect.
    ```
 
-**Want to try it before sharing your own work?** After downloading Lumeni, open the [sample Arabic booking form](evals/fixtures/reservation.html) locally in a browser and take a screenshot. Ask your agent whether a customer can tell how to reserve a seat.
+If the agent cannot operate the app, a short recording of the journey, a screenshot of a particular screen, or relevant source files can support a narrower review. For a local demo, point a browser-capable agent to the [sample Arabic booking form](evals/fixtures/reservation.html) and ask it to review the booking flow.
 
 ## What a finding looks like
 
