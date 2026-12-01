@@ -1,24 +1,26 @@
-# UX Audit
+# Lumeni · UX and UI audit skill for AI agents
 
 **Find what gets in a user's way, see the evidence, and decide what to fix first.**
 
-UX Audit helps your AI agent review an existing website or mobile app. Start with one screenshot and a task someone is trying to complete. The report shows what works, where the interface may cause trouble, and how to check whether a change helps. Ask in the language you want the report in.
+Use Lumeni for a usability review, accessibility check or design critique of an existing website or mobile app. Start with one screenshot and a task someone is trying to complete. The report shows what works, where the interface may cause trouble, and how to check whether a change helps. Ask in the language you want the report in.
 
 ## Try it with one screenshot
 
 1. **Give your agent the skill.** If it can download files, copy this message into your chat:
 
    ```text
-   Download https://github.com/YoussTech-Gn/ux-audit into my workspace.
+   Download https://github.com/YoussTech-Gn/lumeni into my workspace.
    Follow AGENT.md to set it up for this agent.
    ```
 
 2. **Attach a screenshot and name the task.** For example, attach a mobile product page and ask:
 
    ```text
-   Use UX Audit on this product page. Can a shopper tell which price
+   Use Lumeni on this product page. Can a shopper tell which price
    they will pay? Show me the evidence and the first change you'd test.
    ```
+
+**Want to try it before sharing your own work?** After downloading Lumeni, open the [sample Arabic booking form](evals/fixtures/reservation.html) locally in a browser and take a screenshot. Ask your agent whether a customer can tell how to reserve a seat.
 
 ## What a finding looks like
 
@@ -33,6 +35,8 @@ UX Audit helps your AI agent review an existing website or mobile app. Start wit
 
 The skill draws on [published research and design guidance](references/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
 
+[Share this example](https://github.com/YoussTech-Gn/lumeni#what-a-finding-looks-like)
+
 ## Choose the size of the review
 
 | Choose | When you want to… |
@@ -45,10 +49,10 @@ You can also share source code or an authorized test environment. If you only ha
 <details>
 <summary><strong>Other ways to install</strong></summary>
 
-[Download the ZIP](https://github.com/YoussTech-Gn/ux-audit/archive/refs/heads/main.zip) and extract it, or clone the repository:
+[Download the ZIP](https://github.com/YoussTech-Gn/lumeni/archive/refs/heads/main.zip) and extract it, or clone the repository:
 
 ```sh
-git clone https://github.com/YoussTech-Gn/ux-audit.git
+git clone https://github.com/YoussTech-Gn/lumeni.git
 ```
 
 Keep `SKILL.md` and the `references/` folder together. If your agent supports skill folders, use its documented location. Otherwise keep the folder in your project and ask the agent to read `SKILL.md`. For attachment-only chats, upload the skill, the report template and the references needed for your task.

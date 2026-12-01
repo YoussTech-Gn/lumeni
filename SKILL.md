@@ -1,11 +1,11 @@
 ---
-name: ux-audit
+name: lumeni
 description: Review the UX, UI and accessibility of an existing web or mobile product, screen or user journey. Use for a scoped critique, usability walkthrough, visual review or same-task benchmark based on supplied screens, recordings, code or a running product.
 metadata:
   version: "4.0.0"
 ---
 
-# UX and UI audit
+# Lumeni: UX and UI audit
 
 Give the owner a decision they can act on. Tie each finding to a specific task, evidence location, consequence, incremental fix and acceptance check. Deliver in the owner's language. This is an expert inspection. Use supplied user research or analytics with attribution. Keep redesign and implementation as separate assignments.
 
