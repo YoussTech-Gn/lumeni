@@ -1,56 +1,58 @@
-# UX and UI audit skill · v4
+# UX Audit
 
-**Find what gets in the user's way, with evidence for every finding.**
+**Find what gets in a user's way, see the evidence, and decide what to fix first.**
 
-UX Audit is a portable Markdown skill for reviewing an existing web or mobile product. Give your AI agent a screen, a flow, a recording, source code or an authorized test session. It uses published research and product-specific playbooks to explain the obstacle, recommend a change and define how to check it. Reports follow the owner's language.
+UX Audit helps your AI agent review an existing website or mobile app. Start with one screenshot and a task someone is trying to complete. The report shows what works, where the interface may cause trouble, and how to check whether a change helps. Ask in the language you want the report in.
 
-## Ask your agent to install it
+## Try it with one screenshot
 
-Copy this message into an agent with repository access and permission to write files:
+1. **Give your agent the skill.** If it can download files, copy this message into your chat:
 
-> Download https://github.com/YoussTech-Gn/ux-audit into my workspace. Read AGENT.md and follow its installation instructions for this environment. Tell me where you placed the skill and check that its report template opens.
-
-## Install it yourself
-
-1. Choose **Code → Download ZIP** on GitHub and extract the folder, or clone it:
-   
-   ```sh
-   git clone https://github.com/YoussTech-Gn/ux-audit.git
+   ```text
+   Download https://github.com/YoussTech-Gn/ux-audit into my workspace.
+   Follow AGENT.md to set it up for this agent.
    ```
-2. Keep `SKILL.md` and the entire `references/` directory together. If your agent supports skill folders, copy the package into its documented skills location. Otherwise, keep it in your project and point the agent to [SKILL.md](SKILL.md).
-3. In a chat that only accepts attachments, supply the skill, report template and the reference files for the review. Persistent installation depends on the host. Browser access, image inspection and file access depend on the tools you give it.
 
-**First audit:** “Use UX Audit to review how a customer finds the total price on this mobile product page. Here is the screenshot. Give me the most important finding and how to verify it.”
+2. **Attach a screenshot and name the task.** For example, attach a mobile product page and ask:
 
-[Agent installation guide](AGENT.md) · [Audit instructions](SKILL.md) · [Report template](references/report-template.md)
+   ```text
+   Use UX Audit on this product page. Can a shopper tell which price
+   they will pay? Show me the evidence and the first change you'd test.
+   ```
 
-## Choose an audit scope
+## What a finding looks like
 
-For example, ask “Review checkout on mobile from these three screenshots” or “Run a full audit of creating and cancelling bookings for a receptionist in our staging app.”
+*Illustrative example from a fictional product page.*
 
-| Mode | What you receive |
+| | Example |
 |---|---|
-| Quick (default) | One requested screen or task, the evidence, the most important obstacles and strengths, and the next check. |
-| Full | Coverage across the named tasks, roles, devices and critical states, traceable findings, priorities and a re-check plan. |
+| **Observed** | The page shows $48 and $36 beside the product name. Both prices use the same style and neither has a label. |
+| **Possible impact** | A shopper comparing products may have to open the cart to confirm the current price. |
+| **Suggested change** | Label $48 as “Was” and $36 as “Now.” Give the current price more visual weight. |
+| **How to verify it** | Show the revised page to a shopper. Before they open the cart, ask what this item costs today and what tells them so. |
 
-A description alone produces a scope card and a request for the smallest useful artifact. Questions are limited to missing information that changes the work. Estimates and timeframes depend on available evidence and team constraints. A redesign hand-off can be requested for any design agent, including Provenia.
+The skill draws on [published research and design guidance](references/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
 
-The [report template](references/report-template.md) defines both outputs. The [source registry](references/sources.md) records how much of each source was inspected. The entry point links the 11 product playbooks and specialist references. Maintainers can run the [behavioral evaluation cases](evals/cases.md) after changing instructions.
+## Choose the size of the review
 
-## Example Understanding Card (EXAMPLE ONLY: a fictional app used to test the skill; not a real product or real findings)
-Input: "KaaySend is a mobile app that lets people in Dakar send money to family, buy airtime and pay bills. Customers can cash in/out at street agents. Screens: language picker (French/Wolof), phone-number login, home, send money, history, agent map."
-
-| Field | Content |
+| Choose | When you want to… |
 |---|---|
-| App type | Fintech / mobile money (primary); local services (secondary: agent map) **Inferred** from the description |
-| Domain | Person-to-person transfers, airtime, bills, cash in/out through agents **Known** (description) |
-| Audience | Dakar consumers; skill level, age, literacy **Unknown** |
-| Platforms | Mobile app; OS **Unknown**; devices and connectivity **Unknown** |
-| Primary jobs | Send money; buy airtime; pay a bill; find an agent **Known**; success moment: recipient confirmed paid **Inferred** |
-| Business model | Fees? Interchange? **Unknown** |
-| Markets / language | Senegal; French and Wolof UI **Known**; Wolof script (Latin vs Arabic script) **Unknown**; RTL need **Unknown** |
-| Constraints | Regulator/KYC, brand rules **Unknown** |
-| Evidence | Text description only, so access mode = **Description-only**; no findings report possible yet |
-| Unknowns that change the audit | Operator and fees; share of low-end Android and feature-phone users; whether users also use WhatsApp for sending money info; KYC level; scripts used; available access (APK, screenshots, test account) |
+| **Quick** · default | Review one screen or task, such as finding the current price. Get the main obstacles, strengths and next check. |
+| **Full** | Follow named tasks across roles or devices, such as booking and cancelling on mobile and desktop. Get a coverage map, prioritized findings and a re-check plan. |
 
-With only this description, request the smallest artifact showing a transfer, such as a sanitized recording from recipient selection to confirmation. If it arrives, use the fintech lens and relevant localization and audience checks. Device mix, script and KYC remain open until an answer changes a decision.
+You can also share source code or an authorized test environment. If you only have a description, the agent helps scope the review and identifies the smallest useful piece of evidence to provide.
+
+<details>
+<summary><strong>Other ways to install</strong></summary>
+
+[Download the ZIP](https://github.com/YoussTech-Gn/ux-audit/archive/refs/heads/main.zip) and extract it, or clone the repository:
+
+```sh
+git clone https://github.com/YoussTech-Gn/ux-audit.git
+```
+
+Keep `SKILL.md` and the `references/` folder together. If your agent supports skill folders, use its documented location. Otherwise keep the folder in your project and ask the agent to read `SKILL.md`. For attachment-only chats, upload the skill, the report template and the references needed for your task.
+
+</details>
+
+[Agent setup guide](AGENT.md) · [Audit workflow](SKILL.md) · [Report template](references/report-template.md) · [Product playbooks](references/playbooks/)
