@@ -61,4 +61,8 @@ Keep `SKILL.md` and the `references/` folder together. If your agent supports sk
 
 </details>
 
+## After the audit: design with Provenia
+
+[Provenia](https://github.com/YoussTech-Gn/Provenia) is our companion skill for UI design and frontend work. When you're ready to act on a Lumeni finding, give Provenia the finding, the current screen and the acceptance check. For the price example above, ask it to redesign the price labels so a shopper can identify today's price before opening the cart. Then use Lumeni to review the revised screen.
+
 [Agent setup guide](AGENT.md) · [Audit workflow](SKILL.md) · [Report template](references/report-template.md) · [Product playbooks](references/playbooks/)
