@@ -35,8 +35,9 @@ Load whenever the Understanding Card lists Arabic, Hebrew, Persian, Urdu, a mixe
 - Line height and clipping of Arabic glyphs: check visually on target devices (judgment, no source).
 - Mixed Arabic/Latin lines: check punctuation placement, parentheses, numbers and brand names inside RTL sentences.
 
-## 6. Mixed-language markets (e.g., Senegal)
-- French is the sole official language of Senegal; Wolof and other languages are national languages [C04]. One academic article says Wolof is spoken and understood by at least 90% and French by about one third (an estimate, not a census figure) [C03]. Whether your audience reads Wolof in Latin or Arabic (Wolofal) script is **not sourced**: ask [L05].
-- CGAP found low-income Pakistani women preferred an LTR English interface to Urdu RTL because English matched the aspirational nature of the smartphone [D02]. This is one study in one country; do not generalize to Dakar. Ask users; offer a language switch and remember it.
-- Audit checks: language switch visibility, mixed-language content on one screen, consistent terminology across languages (glossary), error messages localized, SMS/WhatsApp notification language, support language.
+## 6. Mixed-language markets
+- Ask which languages and scripts the audience reads, and in which order of preference. Do not infer script or language from country alone.
+- Preferences are context-specific: CGAP found low-income Pakistani women preferred an LTR English interface to Urdu RTL because English matched the aspirational nature of the smartphone [D02]. One study in one country; do not generalize.
+- Audit checks: language switch visibility and persistence, mixed-language content on one screen, consistent terminology across languages (glossary), localized error messages, SMS/WhatsApp notification language, support language.
 - Do not machine-translate UI strings unreviewed for finance, health or legal screens; mark as a risk and ask for a native review.
+- For market-specific facts (for example Senegal), load the matching pack in [contexts/](contexts/).

@@ -21,4 +21,4 @@ Jargon and abbreviations unexplained; no distinction between information and med
 Standards: NHS service manual [G05, G06], Apple HealthKit/privacy [P07, P19].
 
 ## Gaps
-Clinical safety standards, health regulation (HIPAA/GDPR/local), mental-health safety UX, telehealth patterns, culturally specific health communication in Senegal [L06]. Require clinical review for any health claim.
+Clinical safety standards, health regulation (HIPAA/GDPR/local), mental-health safety UX, telehealth patterns, culturally specific health communication in the owner's market [L06]. Require clinical review for any health claim.

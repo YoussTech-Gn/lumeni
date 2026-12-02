@@ -37,5 +37,5 @@ Also check: keyboard operability and visible focus, names for inputs and icon-on
 ## 4. Special audiences and domains
 - Health content: low health literacy is common (see playbook health-wellness); NHS requires services to meet WCAG 2.2 AA [G06 partly].
 - Games: Game Accessibility Guidelines (basic/intermediate/advanced: remappable controls, large well-spaced controls, adjustable speed, haptic toggles, no reliance on flicker) [GA1]; Xbox Accessibility Guidelines v3.2 for QA checklists [GA2].
-- Older users and children: see audience-and-context.md.
+- Older users and children: see [audience-and-context.md](audience-and-context.md).
 - Media: provide captions and a transcript when the video carries vital information [P14].

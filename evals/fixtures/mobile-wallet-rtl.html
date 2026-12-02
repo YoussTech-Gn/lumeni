@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محفظة تجريبية</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #1a1a1a; }
+  header { display: flex; align-items: center; padding: 12px 16px; background: #0b6b3a; color: #fff; }
+  header h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+  .close { width: 18px; height: 18px; padding: 0; border: 0; background: transparent; color: #fff; font-size: 14px; line-height: 18px; }
+  main { padding: 16px; max-width: 420px; }
+  label { display: block; margin-bottom: 4px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 16px; border: 1px solid #767676; border-radius: 6px; font-size: 1rem; }
+  input::placeholder { color: #929292; }
+  .hint { margin-left: 12px; color: #555; font-size: .9rem; }
+  .fee { background: #f3f7f4; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+  .send { width: 100%; padding: 14px; border: 0; border-radius: 6px; background: #0b6b3a; color: #fff; font-size: 1rem; }
+  #status { margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>تحويل أموال · Envoyer de l'argent</h1>
+  <button class="close" type="button" aria-label="إغلاق">✕</button>
+</header>
+<main>
+  <p>الرصيد: <bdi>25 000 FCFA</bdi> <span class="hint">آخر تحديث الآن</span></p>
+  <form id="transfer">
+    <label for="phone">رقم المستلم</label>
+    <input id="phone" inputmode="tel" placeholder="77 000 00 00" autocomplete="tel">
+    <label for="amount">المبلغ</label>
+    <input id="amount" inputmode="numeric" placeholder="المبلغ بالفرنك" required>
+    <div class="fee">الرسوم: <bdi>1%</bdi></div>
+    <button class="send">إرسال</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  document.querySelector("#transfer").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.querySelector("#status").textContent = "تمت العملية";
+  });
+</script>
+</body>
+</html>

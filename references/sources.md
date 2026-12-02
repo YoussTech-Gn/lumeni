@@ -7,7 +7,7 @@ Status values:
 - **partly**: fetched; only the cited parts were read.
 - **excerpt only**: seen only as a search-result excerpt (page not read, or not fetchable). Treat as a lead to verify, not as proof.
 - **summary**: a public summary or excerpt of a book; the book itself was not read.
-Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, except the original FTC fetch (404, subsequently recovered at L01). A 200 does not prove the content renders (JavaScript sites return 200 with an empty shell); status above reflects what was actually read.
+Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.github/workflows/link-check.yml`). A reachable URL does not prove the content renders or supports the claim; the status column reflects what was actually read.
 
 ## A. Methods and principles
 | ID | Source | URL | Status |
@@ -32,7 +32,6 @@ Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, exc
 | W02 | W3C, Understanding 2.5.8 Target Size (Minimum) | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | partly (loaded; WCAG text used) |
 | W03 | W3C, Understanding SC 1.4.3, Success Criterion and Intent (informative companion to W01) | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | partly, 2026-12-01: normal and large text, exceptions, placeholder text and unrounded threshold |
 | P01 | Apple HIG, Accessibility | https://developer.apple.com/design/human-interface-guidelines/accessibility.md | read |
-| P02 | Apple HIG, Layout | https://developer.apple.com/design/human-interface-guidelines/layout.md | partly (listed for completeness; no claim in this package depends on it) |
 | P03 | Apple HIG, Onboarding | https://developer.apple.com/design/human-interface-guidelines/onboarding.md | read |
 | P04 | Apple HIG, Right to left | https://developer.apple.com/design/human-interface-guidelines/right-to-left.md | partly (text alignment sections) |
 | P05 | Apple HIG, Sign in with Apple | https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple.md | partly (best-practice bullets) |
@@ -72,15 +71,13 @@ Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, exc
 | D01 | CGAP, Smartphones & Mobile Money: Principles for UI/UX (v1.0, Oct 2016) | https://www.cgap.org/sites/default/files/publications/slidedeck/principlesofsmartphonedesign05oct16-161005230428.pdf | read (21 principle titles and key text) |
 | D02 | CGAP, 3 Customer Insights for Better Mobile Money UI/UX in Pakistan | https://www.cgap.org/blog/3-customer-insights-for-better-mobile-money-uiux-in-pakistan | read |
 | D03 | CGAP, For Mobile Banking, Lessons from Research into Illiteracy | https://www.cgap.org/blog/for-mobile-banking-lessons-research-illiteracy | read |
-| D04 | CGAP, Literacy a Hidden Hurdle to Financial Inclusion | https://www.cgap.org/blog/literacy-hidden-hurdle-to-financial-inclusion | partly (listed for completeness; no claim in this package depends on it) |
 | D05 | GSMA, State of the Industry Report on Mobile Money 2025 | https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/wp-content/uploads/2025/04/The-State-of-the-Industry-Report-2025_English.pdf | partly (regional table and executive summary) |
 | D06 | GSMA, Disruption vs sustainability: Lessons from mobile money in West Africa (2024) | https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/wp-content/uploads/2024/03/Disruption-vs-sustainability_-Lessons-from-mobile-money-in-West-Africa.pdf | partly (summary and Box 1) |
 | D07 | GSMA, Women's trust of mobile money and agents in Nigeria and Senegal (2024) | https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/wp-content/uploads/2024/01/Womens-Trust-of-Mobile-Money-and-Agents-in-Nigeria-and-Senegal_Eng.pdf | partly (executive summary) |
 | D08 | TechCabal, How Wave became Francophone Africa's first unicorn (2021) | https://techcabal.com/2021/09/07/how-wave-became-francophone-africas-first-unicorn-startup/ | partly (news article, not primary) |
-| D09 | Sowon et al., The Role of User-Agent Interactions on Mobile Money Practices in Kenya and Tanzania (arXiv, 2023) | https://arxiv.org/abs/2309.00226 | partly (abstract) (listed for completeness; no claim in this package depends on it) |
 | D10 | M. Mbaire, M-PESA app homepage revamp (designer portfolio case study; low authority) | https://marymbaire.design/case-studies/mpesa-homepage | partly |
 
-## E. Country and audience context (Senegal / West Africa)
+## E. Country and audience context (used by contexts/west-africa-senegal.md)
 | ID | Source | URL | Status |
 |---|---|---|---|
 | C01 | DataReportal, Digital 2025: Senegal | https://datareportal.com/reports/digital-2025-senegal | read |
@@ -96,7 +93,6 @@ Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, exc
 | R01 | Baymard, Make "Guest Checkout" Prominent (Jan 2023) | https://baymard.com/research-articles/make-guest-checkout-prominent | read |
 | R02 | Baymard, Checkout Optimization: Minimize Form Fields (Jun 2024) | https://baymard.com/research-articles/checkout-flow-average-form-fields | read |
 | R03 | Baymard, Mark Both Required and Optional Fields | https://baymard.com/research-articles/required-optional-form-fields | partly |
-| R04 | Baymard, Ecommerce Checkout UX Guide | https://baymard.com/blog/checkout-flow-ux-optimization | excerpt only (listed for completeness; no claim in this package depends on it) |
 | R05 | Baymard, Travel Site UX: 5 Best Practices | https://baymard.com/research-articles/travel-site-ux-best-practices | partly |
 | R06 | Baymard, Food Delivery & Takeout UX Research (overview page) | https://baymard.com/research/online-food-delivery | partly (overview only; findings are paywalled) |
 | R07 | MeasuringU, The UX of Restaurant Websites (Dec 2018, US) | https://measuringu.com/ux-restaurant/ | partly |
@@ -109,9 +105,8 @@ Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, exc
 | R15 | NN/g, Usability for Senior Citizens (data from 2012-13; dated) | https://www.nngroup.com/articles/usability-seniors-improvements/ | partly |
 | R16 | NN/g, Designing for Kids: Cognitive Considerations | https://www.nngroup.com/articles/kids-cognition/ | read |
 | R17 | Duolingo blog, Improving the streak | https://blog.duolingo.com/improving-the-streak/ | read (company-reported A/B test) |
-| R18 | Duolingo Handbook | https://handbook.duolingo.com/ | excerpt only (listed for completeness; no claim in this package depends on it) |
-| R20 | MeasuringU, UX and Net Promoter Benchmarks of Food Delivery Services (Mar 2021, 220 US participants) | https://measuringu.com/food-delivery-benchmarks-2021/ | partly |
 | R19 | Carbon Design System, Empty states | https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states | partly |
+| R20 | MeasuringU, UX and Net Promoter Benchmarks of Food Delivery Services (Mar 2021, 220 US participants) | https://measuringu.com/food-delivery-benchmarks-2021/ | partly |
 
 ## G. Reference companies
 | ID | Source | URL | Status |
@@ -122,14 +117,12 @@ Checked 2026-12-01 (UTC). HTTP 200 on all listed URLs from the research box, exc
 | B04 | Linear, The Linear Method | https://linear.app/method | partly (table of contents only) |
 | B05 | Notion, The design thinking behind Notion AI (2023) | https://www.notion.com/blog/the-design-thinking-behind-notion-ai | read |
 
-## H. Public AI audit skills reviewed (ideas only, no text copied)
-https://github.com/VladPolyakov-art/ux-audit ; https://github.com/rioX432/CivitDeck/blob/master/.claude/skills/ux-audit/SKILL.md ; https://github.com/kensaurus/skills/blob/main/skills/audit-ux/SKILL.md ; https://github.com/geekatron/jerry/blob/main/skills/ux-heuristic-eval/SKILL.md ; https://github.com/ghaida/intent/blob/main/skills/evaluate/SKILL.md ; https://github.com/sickn33/agentic-awesome-skills/blob/main/plugins/agentic-awesome-skills-claude/skills/design-ux/SKILL.md ; https://github.com/mistyhx/frontend-design-audit/blob/main/.claude/skills/frontend-design-audit/SKILL.md ; https://github.com/secondsky/claude-skills/blob/main/plugins/design-review/skills/design-review/SKILL.md ; https://github.com/NickCrew/Claude-Cortex/blob/HEAD/skills/design-critiquer/SKILL.md ; https://github.com/superfuture/design-review/ (not adopted: telemetry ping and license-gated external service) ; https://github.com/bagaswap111/usability-heuristics-skill ; https://github.com/sanmidable/ux-heuristics ; https://github.com/mengxuebi-mush/ux-heuristic-evaluation ; https://promptalmanac.com/prompt/audit-website-ux-0002/
-
 ## L. Source gaps and follow-up checks
+L01 is a cited source; L03 to L06 record what was *not* researched. Keep the IDs stable because playbooks cite them.
+
 | ID | Source | Problem | How used |
 |---|---|---|---|
 | L01 | FTC, Bringing Dark Patterns to Light (September 2022), US agency staff report. https://www.ftc.gov/reports/bringing-dark-patterns-light | Original fetch failed. Partly read at the official PDF on 2026-12-01. | Introduction and selected Appendix A/B examples support inspecting misleading countdowns, late fees and cancellation obstacles. They do not establish intent, severity or a violation in the audited product. |
-| L02 | Wave pricing explained by Wave's country launcher (Questing interview) https://www.questinghq.com/p/wave-mobile-money-country-launcher-africa | Not fetched; search excerpt only. | Not relied on. |
 | L03 | Orange Money, M-Pesa, Moov, Free Money: official product design write-ups | None found that document UX decisions. | Not claimed. Only GSMA's statement that incumbents cut fees after Wave (D06). |
 | L04 | Marketplace-specific UX research (Jumia, etc.) | Not researched in depth. | Marketplace guidance reuses e-commerce and trust sources and is flagged as such. |
 | L05 | Wolof orthography (Latin vs Wolofal/Arabic script) and font support | No source fetched. | Treated as an Unknown to ask the owner; not asserted. |

@@ -13,9 +13,9 @@ Select the principles that apply to the scoped journey. In Full, a coverage tabl
 ## Additional sourced lessons
 - Icons: in Pakistan research, multi-color less-abstract icons beat flat single-color ones, and a "?" was often not read as help; "X" was understood as cancel but not as close [D01], [D02].
 - Contextual help: a voice-based assistant greeting by name and suggesting a next step on first login (e.g., find an agent) was part of the Pakistan design for women who wanted to transact at home [D02]. One project; treat as a hypothesis.
-- Trust: see audience-and-context.md section 4 [D07]. Show confirmations and receipts; show what appears on screen (balance visible vs hideable, principle 21) [D01].
+- Trust: see contexts/west-africa-senegal.md section 2 [D07]. Show confirmations and receipts; show what appears on screen (balance visible vs hideable, principle 21) [D01].
 - Price and distribution are part of the "UX" of mobile money: Wave's 1% P2P fee vs a historical 6-10%, QR cards for non-smartphone users, and agent network [D06], [D08]. Do not attribute outcomes to interface alone.
-- Account sharing: users hold multiple accounts (54% with 2+ in Senegal, 2023) so competitive comparison happens inside one phone [D06].
+- Account sharing: users hold multiple accounts (54% with 2+ in Senegal, 2023; see contexts/west-africa-senegal.md) so competitive comparison happens inside one phone [D06].
 - Payments on Apple platforms: make Apple Pay primary when credentials exist; do not hide or disable the button; use the official mark only to signal acceptance [P06].
 - Forms: validate after submit, with an error summary and plain-language messages that say how to fix [G01], [G02].
 - Dark patterns (hidden fees, fake urgency, hard cancellation): report only what you observed; the FTC staff report illustrates these patterns [L01 partly].

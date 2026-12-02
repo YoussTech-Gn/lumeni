@@ -5,7 +5,7 @@ Load for restaurant sites/apps, grocery and meal delivery, travel/accommodation/
 UX: **start-order/booking flow clarity (high)**, price transparency including fees (high), location/time selection (high), status tracking and recovery (high), cancellation and refund clarity (high), payment methods fit (high), repeat ordering (medium).
 UI: menu/listing scannability (high), imagery and price hierarchy (high), state feedback (high), map/time controls legibility (medium-high).
 
-## Sourced practice (US/Western studies; flag on application to Dakar)
+## Sourced practice (US/Western studies; flag on application to the owner's market)
 - Restaurants (MeasuringU, Dec 2018, 480 participants, six US chains): the top reason to visit was ordering food (69%), then viewing the menu (51%) and finding a store (23%); main problems: starting an order, finding a location, selecting menu items; sites must support both flows (menu first then location, and location then menu) [R07].
 - Food delivery services (MeasuringU, 2021, 220 US participants): trust scores were generally lower than usability scores; the study's key-driver items included knowing the total charge including delivery fees and no hidden fees; 90% agreed it was easy to pay online [R20]. Use as a checklist of attributes to verify, not as local data.
 - Baymard runs a food delivery and takeout research program; findings are paywalled, so none are quoted [R06 partly].
