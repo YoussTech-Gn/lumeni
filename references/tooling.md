@@ -19,6 +19,7 @@ Report code findings as implementation facts at file and line. The rendered resu
 | Viewports, computed styles, axe, target boxes | `scripts/dom_probe.mjs` | `node scripts/dom_probe.mjs --url <url> --out evidence.json`. Renders 320x568, 412x915 and 1440x900; runs axe (WCAG 2.0 to 2.2 A/AA tags); measures interactive target boxes (24 px is the WCAG 2.5.8 candidate line, 44 px a touch guideline); computes text and placeholder contrast from computed colors; reports `lang`, `dir`, horizontal overflow and physical CSS rules. |
 | Interactive browsing | Playwright MCP (`@playwright/mcp`) | Form states, keyboard walkthroughs, focus restoration. Probe output cannot replace a keyboard sequence. |
 | Throttled mobile performance | Lighthouse CLI | Only when connectivity or low-end devices are in scope. Lab data, not field data. |
+| Motion: reduced motion, interruption, RTL direction | `interrupt_probe.mjs` from the [Kinetia](https://github.com/YoussTech-Gn/Kinetia) skill, if it is installed | `node <kinetia>/scripts/interrupt_probe.mjs --url <url> --trigger <selector> --target <selector> --rtl --runs 3 --out motion.json`. Checks that reduced motion hides nothing, that a transition reversed 80 ms in does not jump, and that horizontal motion mirrors in RTL. Its JSON has the same `checks[]` and `limits` shape; copy its entries into the evidence manifest by hand (automatic merge is planned for a later version). If Kinetia is not installed, skip this row and say so. |
 
 Install for the probe (needs the owner's go-ahead, downloads a browser):
 
