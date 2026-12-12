@@ -1,0 +1,8 @@
+{
+  "fixture": "bench/fixtures/web/late-content.html",
+  "tool": "dom_probe",
+  "expected": [
+    { "ruleOrCheck": "contrast", "locator": "p#late-low.low", "note": "Injected after 500 ms; present only if the probe waited" }
+  ],
+  "mustNotReport": []
+}

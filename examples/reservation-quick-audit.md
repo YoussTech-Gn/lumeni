@@ -1,6 +1,6 @@
 # Example: Quick audit of the booking fixture (Tier 1, source only)
 
-*Written by following SKILL.md on [evals/fixtures/reservation.html](../evals/fixtures/reservation.html). Source was read; the page was not run, so nothing below is a runtime observation. Language of the audit follows the owner; this example is in English.*
+*Written by following SKILL.md on [bench/fixtures/web/reservation.html](../bench/fixtures/web/reservation.html). Source was read; the page was not run, so nothing below is a runtime observation. Language of the audit follows the owner; this example is in English.*
 
 **Decision.** The booking step is clear and well-labelled, but after a confirmed booking the form is immediately usable again, which invites a duplicate submit. Fix that first.
 

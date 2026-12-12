@@ -1,0 +1,28 @@
+name: bench
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install optional probe dependencies
+        working-directory: scripts
+        run: npm ci
+      - name: Install Chromium
+        working-directory: scripts
+        run: npx playwright install --with-deps chromium
+      - name: Unit tests
+        run: node --test "scripts/**/*.test.mjs" "bench/**/*.test.mjs"
+      - name: Deterministic bench (real browser on every web fixture)
+        run: node bench/run_bench.mjs --deterministic --out bench/results/ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-results
+          path: bench/results/*.json

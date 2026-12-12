@@ -3,7 +3,7 @@ name: lumeni
 description: Review the UX, UI and accessibility of an existing web or mobile product, screen or user journey. Use for a scoped critique, usability walkthrough, visual review or same-task benchmark based on supplied screens, recordings, code or a running product. Not for building or redesigning a UI, and not a legal or WCAG conformance certification.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
 ---
 
 # Lumeni: UX and UI audit

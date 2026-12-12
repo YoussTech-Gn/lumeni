@@ -33,8 +33,6 @@
   const overlay = document.getElementById("overlay");
   const email = document.getElementById("email");
   document.getElementById("open").addEventListener("click", () => { overlay.classList.add("open"); email.focus(); });
-  // Seeded defects: focus is forced back inside the dialog (trap), Escape does nothing,
-  // and Cancel closes without restoring focus to the opener.
   overlay.addEventListener("focusout", () => setTimeout(() => { if (overlay.classList.contains("open") && !overlay.contains(document.activeElement)) email.focus(); }));
   document.getElementById("cancel").addEventListener("click", () => overlay.classList.remove("open"));
 </script>

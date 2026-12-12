@@ -3,8 +3,10 @@
 // Fails on broken relative links/anchors, undefined source IDs, unused source IDs, missing frontmatter fields.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, normalize, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+// fileURLToPath decodes %20 and non-ASCII characters and handles Windows drive letters.
+const root = fileURLToPath(new URL("..", import.meta.url));
 const SKIP = new Set([".git", "node_modules"]);
 const walk = (d) => readdirSync(d).flatMap((n) => SKIP.has(n) ? [] : (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const files = walk(root);
@@ -34,6 +36,19 @@ for (const f of md.filter((x) => !x.endsWith("sources.md") && !x.includes("RESEA
 }
 for (const id of used) if (!defined.has(id)) errors.push(`source ID ${id} used but not defined in sources.md`);
 for (const id of defined) if (!used.has(id)) errors.push(`source ID ${id} defined but never cited`);
+
+// Markdown structure: table rows after a blank line need a header + separator (else they render as text),
+// and numbered H2 headings ("## N.") must count up from 1.
+const stripFences = (t) => t.replace(/^```[\s\S]*?^```/gm, (m) => m.replace(/[^\n]/g, ""));
+for (const f of md) {
+  const lines = stripFences(read(f)).split("\n");
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i].startsWith("|") && lines[i - 1].trim() === "" && !/^\|[\s:|-]*-[\s:|-]*\|?\s*$/.test(lines[i + 1] || "")) errors.push(`${relative(root, f)}:${i + 1}: orphan table rows (no header/separator after a blank line)`);
+  }
+  const nums = lines.map((l) => l.match(/^## (\d+)\.\s/)?.[1]).filter(Boolean).map(Number);
+  const start = nums[0] === 0 ? 0 : 1;
+  if (nums.some((n, i) => n !== start + i)) errors.push(`${relative(root, f)}: numbered H2 headings must count up by one from ${start}, found ${nums.join(",")}`);
+}
 
 const skill = read(join(root, "SKILL.md"));
 for (const k of ["name:", "description:", "license:", "version:"]) if (!skill.slice(0, 800).includes(k)) errors.push(`SKILL.md frontmatter missing ${k}`);

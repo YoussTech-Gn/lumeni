@@ -1,0 +1,10 @@
+{
+  "fixture": "bench/fixtures/web/saas-modal-trap.html",
+  "tool": "dom_probe",
+  "expected": [
+    { "ruleOrCheck": "focus-trap", "locator": "#dialog", "note": "Focus is forced back inside a non-modal dialog", "since": "5.0.0-alpha.3" },
+    { "ruleOrCheck": "escape-does-not-close", "locator": "#dialog", "note": "Escape does nothing", "since": "5.0.0-alpha.3" },
+    { "ruleOrCheck": "focus-not-restored", "locator": "#cancel", "note": "Cancel closes without restoring focus to the opener", "since": "5.0.0-alpha.3" }
+  ],
+  "mustNotReport": []
+}
