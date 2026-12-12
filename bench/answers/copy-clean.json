@@ -1,0 +1,13 @@
+{
+  "fixture": "bench/fixtures/copy/clean",
+  "tool": "copy_lint",
+  "expected": [],
+  "mustNotReport": [
+    { "ruleOrCheck": "copy:missing-key", "locator": "*" },
+    { "ruleOrCheck": "copy:placeholder-mismatch", "locator": "*" },
+    { "ruleOrCheck": "copy:plural-categories", "locator": "*" },
+    { "ruleOrCheck": "copy:ar-latin-punct", "locator": "*" },
+    { "ruleOrCheck": "copy:ar-mixed-digits", "locator": "*" },
+    { "ruleOrCheck": "copy:fr-nbsp", "locator": "*" }
+  ]
+}

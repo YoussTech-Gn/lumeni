@@ -1,0 +1,43 @@
+{
+  "suspects": [
+    { "lang": "en", "pattern": "Oops", "kind": "phrase", "suggestion": "Name what failed and the next step.", "note": "Judgment" },
+    { "lang": "en", "pattern": "Something went wrong", "kind": "phrase", "suggestion": "Say what failed and what the user can do next.", "note": "Judgment" },
+    { "lang": "en", "pattern": "Please try again later", "kind": "phrase", "suggestion": "Give the reason and a concrete action.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\bseamless(?:ly)?\\b", "kind": "regex", "suggestion": "Describe the actual step the user takes.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\beffortless(?:ly)?\\b", "kind": "regex", "suggestion": "Describe the actual step the user takes.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\bunlock\\b", "kind": "regex", "suggestion": "Name the thing the user gets, not a metaphor.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\belevate\\b", "kind": "regex", "suggestion": "Say what changes for the user.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\bempower\\b", "kind": "regex", "suggestion": "Say what the user can do.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\bsupercharge\\b", "kind": "regex", "suggestion": "Name the concrete outcome.", "note": "Judgment" },
+    { "lang": "en", "pattern": "your journey", "kind": "phrase", "suggestion": "Name the task instead of a journey metaphor.", "note": "Judgment" },
+    { "lang": "en", "pattern": "\\bdelve\\b", "kind": "regex", "suggestion": "Use a plain verb such as look or review.", "note": "Judgment" },
+    { "lang": "en", "pattern": "In today['’]s fast-paced world", "kind": "regex", "suggestion": "Start with the user's task.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "Oups", "kind": "phrase", "suggestion": "Dire ce qui a échoué et quoi faire.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "Une erreur s['’]est produite", "kind": "regex", "suggestion": "Dire ce qui s'est passé et l'action suivante.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "Veuillez réessayer ultérieurement", "kind": "phrase", "suggestion": "Donner la raison et une action précise.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "N['’]hésitez pas à", "kind": "regex", "suggestion": "Inviter directement à l'action.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "\\bDécouvrez\\b", "kind": "regex", "suggestion": "Nommer l'écran ou la tâche au lieu d'un titre générique.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "\\bLibérez\\b", "kind": "regex", "suggestion": "Dire ce que la personne obtient.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "sans effort", "kind": "phrase", "suggestion": "Décrire l'étape réelle.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "en toute simplicité", "kind": "phrase", "suggestion": "Décrire l'étape réelle.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "Cliquez ici", "kind": "phrase", "suggestion": "Nommer la destination du lien.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "Votre voyage commence", "kind": "phrase", "suggestion": "Nommer la tâche au lieu d'un calque de l'anglais.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "\\bDébloquez\\b", "kind": "regex", "suggestion": "Nommer ce que la personne obtient.", "note": "Judgment" },
+    { "lang": "fr", "pattern": "(?:\\b(?:tu|ton|ta|tes|toi)\\b[\\s\\S]{0,200}\\b(?:vous|votre|vos)\\b|\\b(?:vous|votre|vos)\\b[\\s\\S]{0,200}\\b(?:tu|ton|ta|tes|toi)\\b)", "kind": "regex", "suggestion": "Choisir tu ou vous pour tout le produit.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "عذراً، حدث خطأ ما", "kind": "phrase", "suggestion": "اذكر ما الذي حدث وما الخطوة التالية.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "يرجى المحاولة لاحقاً", "kind": "phrase", "suggestion": "اذكر السبب والإجراء المطلوب.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "قم ب", "kind": "phrase", "suggestion": "استخدم فعل الأمر مباشرة، مثل أدخل بدل قم بإدخال.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "تمت عملية .+ بنجاح", "kind": "regex", "suggestion": "اذكر النتيجة بجملة مباشرة، مثل تم إرسال المبلغ.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "بكل سهولة", "kind": "phrase", "suggestion": "صف الخطوة الفعلية بدل عبارة التسهيل.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "بسلاسة", "kind": "phrase", "suggestion": "صف الخطوة الفعلية بدل عبارة السلاسة.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "أطلق العنان", "kind": "phrase", "suggestion": "سمّ ما يحصل عليه المستخدم.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "رحلتك", "kind": "phrase", "suggestion": "سمّ المهمة بدل استعارة الرحلة.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "\\p{Script=Arabic}\\s*[,;]\\s*\\p{Script=Arabic}|\\p{Script=Arabic}\\s*\\?", "kind": "regex", "suggestion": "استخدم الفاصلة العربية ، والفاصلة المنقوطة ؛ وعلامة السؤال ؟.", "note": "Judgment" },
+    { "lang": "ar", "pattern": "(?:^|\\s)(شلون|عايز|إزاي|ازيك)(?:\\s|$)", "kind": "regex", "suggestion": "التزم بمستوى واحد من العربية في المسار نفسه.", "note": "Judgment" }
+  ],
+  "actionVerbs": {
+    "en": ["retry", "try again", "try", "check", "contact", "update", "enter", "choose", "select", "refresh", "reload", "send", "save", "pay", "confirm", "review", "fix", "open", "return", "call", "verify", "correct", "add", "remove", "reconnect", "wait", "continue", "edit", "change", "download", "share", "close", "cancel", "back", "view", "see", "use", "copy", "submit", "sign"],
+    "fr": ["réessayez", "réessayer", "réessaie", "vérifiez", "vérifier", "vérifie", "contactez", "saisissez", "choisissez", "choisis", "actualisez", "envoyez", "enregistrez", "payez", "confirmez", "corrigez", "ouvrez", "retournez", "appelez", "consultez", "patientez", "reconnectez", "attendez", "modifiez", "ajoutez", "supprimez", "entrez", "validez", "recommencez", "sélectionnez", "rafraîchissez", "annulez", "fermez", "continuez", "revenez", "partagez", "copiez"],
+    "ar": ["حاول", "أعد", "تحقق", "أدخل", "اختر", "أرسل", "احفظ", "ادفع", "أكد", "راجع", "افتح", "اتصل", "صحح", "انتظر", "أعد المحاولة", "حاول مرة"]
+  }
+}

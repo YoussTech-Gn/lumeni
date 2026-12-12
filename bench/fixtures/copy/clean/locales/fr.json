@@ -1,0 +1,18 @@
+{
+  "tagline": "Solde disponible",
+  "hello": "Bonjour {name}",
+  "greet": "Bonjour {{name}}",
+  "paid": "Payé %s",
+  "items": "{count, plural, one {# transfert} other {# transferts}}",
+  "sendButton": "Envoyer 5\u202f000 FCFA",
+  "balanceLine": "Votre solde est à jour",
+  "codeReady": "Votre code est prêt",
+  "intro": "Envoyez de l'argent à un contact enregistré",
+  "confirmPrompt": "\u00ab\u202fConfirmez le montant\u202f: 5\u202f000 FCFA.\u00a0\u00bb",
+  "amount": "Solde 1250 FCFA",
+  "code": "Référence 4412",
+  "errorNetwork": "La connexion a échoué. Vérifiez le réseau et réessayez.",
+  "errorPayment": "Le paiement a échoué. Vérifiez le montant et réessayez.",
+  "emptyHint": "Les transferts que vous envoyez s'afficheront ici.",
+  "receiptTitle": "Reçu"
+}
