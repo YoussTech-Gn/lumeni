@@ -1,0 +1,1448 @@
+{
+  "fixture": "bench/fixtures/expo",
+  "tool": "static_audit",
+  "expected": [
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-icon-only-label.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-touchable-opacity.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-touch-target-hitslop.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-physical-style.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-directional-icon.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-scrollview-map.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-keyboard-avoiding-behavior.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-textinput-no-keyboard-handling.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "app/rn-hardcoded-safe-area.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-font-scaling-disabled.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-modal-no-request-close.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-hardcoded-color.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-alert-success.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-hardcoded-string.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-force-rtl-no-reload.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "app/rn-state-branches.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-type-literals.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-spacing-literals.bad.jsx:1"
+    }
+  ],
+  "mustNotReport": [
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-icon-only-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-touchable-opacity.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-touch-target-hitslop.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-physical-style.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-directional-icon.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-scrollview-map.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-keyboard-avoiding-behavior.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-textinput-no-keyboard-handling.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "app/rn-hardcoded-safe-area.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-font-scaling-disabled.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-modal-no-request-close.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-alert-success.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-hardcoded-string.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/rn-force-rtl-no-reload.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "app/rn-state-branches.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:icon-only-label",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touchable-opacity",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:touch-target-hitslop",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:physical-style",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:directional-icon",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:scrollview-map",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:keyboard-avoiding-behavior",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:textinput-no-keyboard-handling",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-safe-area",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:font-scaling-disabled",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:modal-no-request-close",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-color",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:alert-success",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:hardcoded-string",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:force-rtl-no-reload",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "rn:state-branches",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    }
+  ]
+}
