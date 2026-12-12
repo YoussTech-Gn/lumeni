@@ -1,6 +1,6 @@
 # Context pack: West Africa / Senegal
 
-Load when the Understanding Card names Senegal, francophone West Africa or a Wolof-speaking audience. This is context for deciding what to *check* and *ask*, not a design rule. The owner's analytics and users override every figure here. Sources: IDs in [sources.md](../sources.md). This is an optional regional pack; the generic modules do not depend on it.
+Load when the Understanding Card names Senegal, francophone West Africa or a Wolof-speaking audience. This is context for deciding what to *check* and *ask*, not a design rule. The owner's analytics and users override every figure here. Sources: IDs in [sources.md](../core/sources.md). This is an optional regional pack; the generic modules do not depend on it.
 
 ## 1. Senegal market snapshot (context, not a design rule)
 | Fact | Value | Source | Scope/caveat |
@@ -27,7 +27,7 @@ Load when the Understanding Card names Senegal, francophone West Africa or a Wol
 - French is the sole official language; Wolof and others are national languages [C04]. One academic article says Wolof is spoken or understood by at least 90% and French by about one third (an estimate, not a census figure) [C03].
 - Whether the audience reads Wolof in Latin or Arabic script (Wolofal) is **not sourced**: ask [L05].
 - CGAP found low-income Pakistani women preferred an LTR English interface to Urdu RTL [D02]. One study in one country; do not generalize to Dakar. Test with the actual audience, offer a language switch and remember it.
-- Mixed Arabic/French/Wolof products: see [../rtl-and-localization.md](../rtl-and-localization.md) for direction, mirroring and numerals.
+- Mixed Arabic/French/Wolof products: see [../language/rtl-bidi.md](../language/rtl-bidi.md) for direction, mirroring and numerals.
 
 ## 4. Francophone context
 Most Senegalese products are French-first (official language [C04]). Check: French accessibility (accents, line breaks, 30% text expansion from English [P12]), consistent form of address and register in finance/health (hypothesis: formal tone builds trust; test), date/number/currency format (FCFA; ask the owner which separators and symbols the audience expects, do not assume), and phone-number format.

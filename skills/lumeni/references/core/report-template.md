@@ -1,6 +1,29 @@
-# Reporting an audit
+# Report formats
 
-Write in the owner's language. Select the format by scope. A description alone gets an Understanding Card and a materials request.
+Write in the owner's language. Select the format by mode and scope. A description alone gets an Understanding Card and a materials request.
+
+## Build report
+
+At most 15 lines, after the code is written and self-verified (see [Build mode](../modes/build.md)).
+
+1. **Built.** Screen or component, stack, locales and directions, states implemented.
+2. **Guardrails applied.** Rule IDs (`LUM-…`), with any rule deliberately not applied and why.
+3. **Scripts run.** Tool, scope, counts of `measured` and `candidate` entries, `runId`. Say which tools were unavailable (exit `3`).
+4. **Open candidates.** Each with its E-ID and your judgment: fixed, dismissed with a reason, or left open.
+5. **Not verified.** Devices, screen readers, real network, native-speaker review of copy, anything else not exercised.
+
+Never write "accessible", "RTL-ready" or "production-ready".
+
+## Ship-check
+
+For a diff or PR (see [Ship-check mode](../modes/ship-check.md)).
+
+1. **Verdict.** One of *Block*, *Fix before merge*, *OK with notes*, with one sentence of reason.
+2. **Scope.** Base and head, changed files reviewed, tools run with `runId`s, what was not run.
+3. **Findings on changed lines.** Per finding: rule ID, `file:line`, E-ID, **Observed** or **Inferred**, severity with rationale, smallest fix, check. A finding outside the changed lines appears only when a changed line causes it; state that evidence.
+4. **Diff against the last audit**, when a previous handoff or evidence file exists: fixed (re-checked), still failing, new, not re-checked.
+
+Never assign Critical without evidence that a key task is blocked.
 
 ## Quick
 
@@ -33,16 +56,23 @@ Optional. Emit `lumeni-handoff.json` only when the owner asks, or when the findi
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "product": "string",
   "tier_used": "0 | 1 | 2",
-  "mode": "Quick | Full",
+  "mode": "Build | Ship-check | Quick | Full",
+  "stack": "nextjs | expo | rn | web | native-other | unknown",
+  "locales": ["ar", "fr", "en"],
+  "runIds": ["runId of every script run used as evidence"],
   "scope": "route, task or flow audited",
   "limits": ["what was not inspected"],
   "evidence": [{ "id": "E01", "location": "screenshot name, file:line, selector or timestamp", "captured": "YYYY-MM-DD", "viewport": "e.g. 412x915", "state": "e.g. initial render" }],
   "findings": [
     {
       "id": "F01",
+      "ruleId": "optional, e.g. rn:modal-no-request-close",
+      "guardrail": "optional, e.g. LUM-A11Y-01",
+      "fingerprint": "optional, copied from the script entry",
+      "status": "measured | candidate | judgment",
       "severity": "Critical | Major | Minor | Polish",
       "provisional": true,
       "basis": "Observed | Inferred",
@@ -59,5 +89,7 @@ Optional. Emit `lumeni-handoff.json` only when the owner asks, or when the findi
   "unverified": [{ "item": "string", "next_check": "string" }]
 }
 ```
+
+Version 1.0 files (no `stack`, `locales`, `runIds`, `ruleId`, `guardrail`, `fingerprint`, `status`) stay valid; `lumeni_diff` reads both.
 
 Re-audit loop: after the redesign, re-run the acceptance checks and, at Tier 2, the probe on the new build. Report which findings passed, failed or could not be re-checked.

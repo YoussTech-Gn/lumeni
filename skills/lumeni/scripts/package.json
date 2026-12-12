@@ -5,7 +5,7 @@
   "description": "Optional Tier 2 helpers for the Lumeni skill. Not required for Tier 0 or Tier 1.",
   "scripts": {
     "probe": "node dom_probe.mjs",
-    "test": "node --test \"**/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

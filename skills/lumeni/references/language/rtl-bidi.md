@@ -1,4 +1,4 @@
-# rtl-and-localization.md
+# RTL, BiDi and localization
 
 Load whenever the Understanding Card lists Arabic, Hebrew, Persian, Urdu, a mixed-language audience (French/Arabic/Wolof), or unknown markets. For a single-language LTR product, use section 4 when formatting or expansion affects the scoped task.
 
@@ -40,4 +40,4 @@ Load whenever the Understanding Card lists Arabic, Hebrew, Persian, Urdu, a mixe
 - Preferences are context-specific: CGAP found low-income Pakistani women preferred an LTR English interface to Urdu RTL because English matched the aspirational nature of the smartphone [D02]. One study in one country; do not generalize.
 - Audit checks: language switch visibility and persistence, mixed-language content on one screen, consistent terminology across languages (glossary), localized error messages, SMS/WhatsApp notification language, support language.
 - Do not machine-translate UI strings unreviewed for finance, health or legal screens; mark as a risk and ask for a native review.
-- For market-specific facts (for example Senegal), load the matching pack in [contexts/](contexts/).
+- For market-specific facts (for example Senegal), load the matching pack in [contexts/](../contexts/).

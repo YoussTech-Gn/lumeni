@@ -73,8 +73,8 @@ const ADAPTERS = {
     return probeFindings(result);
   },
 };
-// Moves to skills/lumeni/scripts/dom_probe.mjs in Phase 2.
-const PROBE_PATH = "scripts/dom_probe.mjs";
+// The installable probe.
+const PROBE_PATH = "skills/lumeni/scripts/dom_probe.mjs";
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));

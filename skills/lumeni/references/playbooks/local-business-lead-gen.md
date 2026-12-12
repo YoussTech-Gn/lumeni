@@ -12,7 +12,7 @@ UI: above-the-fold clarity of what/where/how to contact (high), tap-friendly con
 - Navigation: visible primary navigation, current location indicated, familiar wording [R08].
 - Forms: ask only what you need; one thing per page for long journeys; validation after submit with an error summary [G01], [G03], [G04]; do not ask twice (WCAG 3.3.7) [W01].
 - Performance: use a mobile budget on baseline devices and slow networks and test under throttling [P16], [P18]; Core Web Vitals thresholds [P15].
-- Language: if the audience is bilingual, show a visible language switch and keep contact info identical in each language [rtl-and-localization.md section 6].
+- Language: if the audience is bilingual, show a visible language switch and keep contact info identical in each language [rtl-bidi.md section 6].
 - Dark patterns: pop-ups that block contact info, fake scarcity or fake reviews: report only if observed; The FTC discusses unsupported scarcity claims [L01 partly].
 
 ## Common failures

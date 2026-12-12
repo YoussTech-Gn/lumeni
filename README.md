@@ -6,7 +6,13 @@ Use Lumeni to review the UX, UI and accessibility of an existing website or mobi
 
 ## Review your app
 
-1. **Give your agent the skill.** If it can download files, copy this message into your chat:
+1. **Give your agent the skill.** With Node.js, install it with the [skills CLI](https://www.skills.sh/docs/cli):
+
+   ```sh
+   npx skills add YoussTech-Gn/lumeni
+   ```
+
+   If your agent can download files instead, copy this message into your chat:
 
    ```text
    Download https://github.com/YoussTech-Gn/lumeni into my workspace.
@@ -35,9 +41,9 @@ If the agent cannot operate the app, a short recording of the journey, a screens
 | **Suggested change** | Label $48 as “Was” and $36 as “Now.” Give the current price more visual weight. |
 | **How to verify it** | Show the revised page to a shopper. Before they open the cart, ask what this item costs today and what tells them so. |
 
-Lumeni works at three capability tiers and says which one it used: evidence only (screenshots, recordings), static code, or a live runtime. With a browser and the optional [measurement script](references/tooling.md) it can also record computed contrast, target sizes, reflow and automated accessibility results. Without one, it reports what it could not measure and never invents a number.
+Lumeni works at three capability tiers and says which one it used: evidence only (screenshots, recordings), static code, or a live runtime. With a browser and the optional [measurement script](skills/lumeni/references/tooling.md) it can also record computed contrast, target sizes, reflow and automated accessibility results. Without one, it reports what it could not measure and never invents a number.
 
-The skill draws on [published research and design guidance](references/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
+The skill draws on [published research and design guidance](skills/lumeni/references/core/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
 
 See a complete short report: [Quick audit of the booking fixture](examples/reservation-quick-audit.md).
 
@@ -59,15 +65,15 @@ You can also share source code or an authorized test environment. If you only ha
 git clone https://github.com/YoussTech-Gn/lumeni.git
 ```
 
-Keep `SKILL.md` and the `references/` folder together. If your agent supports skill folders, use its documented location. Otherwise keep the folder in your project and ask the agent to read `SKILL.md`. For attachment-only chats, upload the skill, the report template and the references needed for your task.
+The installable skill is the `skills/lumeni/` folder only; `bench/`, `evals/`, `docs/`, `tools/` and `examples/` are for maintainers. Copy `skills/lumeni/` into your agent's skills location, or keep it in your project and ask the agent to read `skills/lumeni/SKILL.md`. For attachment-only chats, upload `SKILL.md`, the report template and the references needed for your task.
 
 </details>
 
 ## After the audit: design with Provenia
 
-[Provenia](https://github.com/YoussTech-Gn/Provenia) is our companion skill for UI design and frontend work. When you're ready to act on a Lumeni finding, give Provenia the finding, the current screen and the acceptance check. For the price example above, ask it to redesign the price labels so a shopper can identify today's price before opening the cart. Then use Lumeni to review the revised screen. For agent-to-agent handoff, ask Lumeni for the optional [`lumeni-handoff.json`](references/report-template.md#agent-handoff-json) so findings, evidence IDs and acceptance checks transfer without retyping.
+[Provenia](https://github.com/YoussTech-Gn/Provenia) is our companion skill for UI design and frontend work. When you're ready to act on a Lumeni finding, give Provenia the finding, the current screen and the acceptance check. For the price example above, ask it to redesign the price labels so a shopper can identify today's price before opening the cart. Then use Lumeni to review the revised screen. For agent-to-agent handoff, ask Lumeni for the optional [`lumeni-handoff.json`](skills/lumeni/references/core/report-template.md#agent-handoff-json) so findings, evidence IDs and acceptance checks transfer without retyping.
 
-[Agent setup guide](AGENTS.md) · [Audit workflow](SKILL.md) · [Tooling](references/tooling.md) · [Changelog](CHANGELOG.md) · [Report template](references/report-template.md) · [Product playbooks](references/playbooks/)
+[Agent setup guide](AGENTS.md) · [Skill router](skills/lumeni/SKILL.md) · [Tooling](skills/lumeni/references/tooling.md) · [Changelog](CHANGELOG.md) · [Report template](skills/lumeni/references/core/report-template.md) · [Product playbooks](skills/lumeni/references/playbooks/)
 
 ## License
 

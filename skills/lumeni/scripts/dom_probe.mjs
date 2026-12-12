@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 // Lumeni DOM probe: optional Tier 2 measurement helper.
-// Usage: node scripts/dom_probe.mjs --url <url|file://...> [--out evidence.json] [--no-axe]
+// Usage: node <skill>/scripts/dom_probe.mjs --url <url|file://...> [--out evidence.json] [--no-axe]
 //          [--wait networkidle|load|domcontentloaded|selector:<css>] [--rtl-capable] [--id-prefix P]
-// Needs (installed on demand, see references/tooling.md): playwright, @axe-core/playwright.
+// Needs (installed on demand, see references/tooling.md; exit 3 when missing): playwright, @axe-core/playwright.
 // It measures the DOM. It is not a screen-reader test and not a conformance certificate.
 
 import { pathToFileURL } from "node:url";
-import { createHash, randomBytes } from "node:crypto";
+import { makeRunId, formatId, fingerprint } from "./lib/fingerprint.mjs";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
+// Names usable as probe:<check> in build/guardrails.md (see docs/CONTRACTS.md §6).
+// Checks marked 5.0 are planned for dom_probe v2.
+export const CHECKS = Object.freeze(["targets", "contrast", "placeholder-contrast", "manual-contrast", "physical-css", "physical-offset", "overflow", "axe", "no-visible-focus", "focus-trap", "escape-does-not-close", "focus-not-restored", "empty-submit", "hover-contrast"]);
 
 export const VIEWPORTS = [
   { name: "reflow-320", width: 320, height: 568 },
@@ -49,20 +53,7 @@ export function parseArgs(argv) {
   return args;
 }
 
-export function makeRunId(now = new Date()) {
-  return `${now.toISOString()}-${randomBytes(3).toString("hex")}`;
-}
-
-export function formatId(prefix, n) {
-  return `${prefix}-${String(n).padStart(2, "0")}`;
-}
-
-// Stable across runs: same kind, location, selector or line, and rule give the same hash.
-export function fingerprint({ kind, location, selector = "", ruleId = "" }) {
-  let loc = String(location ?? "");
-  try { const u = new URL(loc); loc = `${u.protocol}//${u.host}${u.pathname}`.toLowerCase(); } catch { loc = loc.replace(/\\/g, "/"); }
-  return createHash("sha1").update([kind, loc, selector, ruleId].join("|")).digest("hex");
-}
+export { makeRunId, formatId, fingerprint };
 
 // Turns silent caps inside the page into explicit limits.
 export function buildLimits(m) {
@@ -232,7 +223,7 @@ export function summarize(m) {
 async function loadDeps(wantAxe) {
   let chromium, AxeBuilder = null;
   try { ({ chromium } = await import("playwright")); }
-  catch { throw new Error("MISSING_DEP: playwright is not installed. Run: cd scripts && npm install && npx playwright install chromium (or fall back to Tier 0/1)."); }
+  catch { throw new Error("MISSING_DEP: playwright is not installed. Run: cd <skill>/scripts && npm install && npx playwright install chromium (or fall back to Tier 0/1)."); }
   if (wantAxe) {
     try { AxeBuilder = (await import("@axe-core/playwright")).default; }
     catch { console.error("warn: @axe-core/playwright not installed; skipping axe."); }
@@ -305,6 +296,7 @@ if (isMain) {
     else console.log(json);
   } catch (e) {
     console.error(String(e.message || e));
-    process.exitCode = e.message?.startsWith("MISSING_DEP") ? 2 : 1;
+    // Exit codes shared with Provenia: 2 usage, 3 missing dependency, 4 internal.
+    process.exitCode = e.message?.startsWith("MISSING_DEP") ? 3 : /^(Unknown argument|Invalid --wait|--url is required|--id-prefix)/.test(e.message || "") ? 2 : 4;
   }
 }

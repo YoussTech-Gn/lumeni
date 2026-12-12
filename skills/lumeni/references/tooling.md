@@ -16,7 +16,7 @@ Report code findings as implementation facts at file and line. The rendered resu
 ## Tier 2: live runtime
 | Need | Tool | Use |
 |---|---|---|
-| Viewports, computed styles, axe, target boxes | `scripts/dom_probe.mjs` | `node scripts/dom_probe.mjs --url <url> --out evidence.json [--wait networkidle\|load\|domcontentloaded\|selector:<css>] [--rtl-capable] [--id-prefix P]`. Waits for `networkidle` by default (15 s, then falls back to `load` and says so in `limits`). Renders 320x568, 412x915 and 1440x900; runs axe (WCAG 2.0 to 2.2 A/AA tags); measures interactive target boxes (24 px is the WCAG 2.5.8 candidate line, 44 px a touch guideline); computes text and placeholder contrast from computed colors; reports `lang`, `dir`, horizontal overflow and, on RTL pages or with `--rtl-capable`, physical CSS rules and `left`/`right` offsets. |
+| Viewports, computed styles, axe, target boxes | `scripts/dom_probe.mjs` | `node <skill>/scripts/dom_probe.mjs --url <url> --out evidence.json [--wait networkidle\|load\|domcontentloaded\|selector:<css>] [--rtl-capable] [--id-prefix P]`. Waits for `networkidle` by default (15 s, then falls back to `load` and says so in `limits`). Renders 320x568, 412x915 and 1440x900; runs axe (WCAG 2.0 to 2.2 A/AA tags); measures interactive target boxes (24 px is the WCAG 2.5.8 candidate line, 44 px a touch guideline); computes text and placeholder contrast from computed colors; reports `lang`, `dir`, horizontal overflow and, on RTL pages or with `--rtl-capable`, physical CSS rules and `left`/`right` offsets. |
 | Interactive browsing | Playwright MCP (`@playwright/mcp`) | Form states, keyboard walkthroughs, focus restoration. Probe output cannot replace a keyboard sequence. |
 | Throttled mobile performance | Lighthouse CLI | Only when connectivity or low-end devices are in scope. Lab data, not field data. |
 | Motion: reduced motion, interruption, RTL direction | `interrupt_probe.mjs` from the [Kinetia](https://github.com/YoussTech-Gn/Kinetia) skill, if it is installed | `node <kinetia>/scripts/interrupt_probe.mjs --url <url> --trigger <selector> --target <selector> --rtl --runs 3 --out motion.json`. Checks that reduced motion hides nothing, that a transition reversed 80 ms in does not jump, and that horizontal motion mirrors in RTL. Its JSON has the same `checks[]` and `limits` shape; copy its entries into the evidence manifest by hand (automatic merge is planned for a later version). If Kinetia is not installed, skip this row and say so. |
@@ -24,10 +24,10 @@ Report code findings as implementation facts at file and line. The rendered resu
 Install for the probe (needs the owner's go-ahead, downloads a browser):
 
 ```sh
-cd scripts && npm install && npx playwright install chromium
+cd <skill>/scripts && npm install && npx playwright install chromium
 ```
 
-Exit code 2 means a dependency is missing: fall back to Tier 0 or 1 and say so.
+Exit code 3 means a dependency is missing: fall back to Tier 0 or 1 and say so. Exit 2 is a usage error and 4 an internal error. `<skill>` is the installed `skills/lumeni/` folder.
 
 ### Using the output
 - Each `evidence[]` entry has an E-ID (`P-01`, …), timestamp, viewport, sanitized URL and a `fingerprint` that stays the same across runs; the top level has a `runId`. Copy these into the evidence manifest; add role, build and steps yourself.

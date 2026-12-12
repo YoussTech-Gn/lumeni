@@ -2,6 +2,26 @@
 
 Versions follow [Semantic Versioning](https://semver.org/): a change to the audit rules or required outputs is a major or minor bump; wording and reference fixes are patches. Tag each release.
 
+## 5.0.0-alpha.1
+
+Phase 2 of the 5.0 plan: new layout, router and contracts. Audit rules unchanged (moved, not rewritten).
+
+### Changed (breaking)
+- The installable skill is now `skills/lumeni/` only. `SKILL.md` is a router (mode, stack, language and market, tier, four-file load budget) and gained Build and Ship-check modes next to Audit.
+- References regrouped: `core/` (evidence and severity, report template, question bank, heuristics, accessibility, sources), `modes/`, `build/`, `stacks/`, `language/` (`rtl-and-localization.md` is now `language/rtl-bidi.md`), `contexts/`, `playbooks/`.
+- Scripts moved to `skills/lumeni/scripts/`; tests to `scripts/tests/`; `check_repo` to `tools/`.
+- Exit codes aligned with Provenia: `3` missing dependency (was `2`), `2` usage error, `4` internal error.
+- Handoff JSON 2.0 adds `mode` values Build and Ship-check, `stack`, `locales`, `runIds`, and per finding `ruleId`, `guardrail`, `fingerprint`, `status`. 1.0 stays valid.
+
+### Added
+- `core/evidence-and-severity.md` and `modes/audit.md`, extracted verbatim from the 4.2 `SKILL.md` §1 and §3–§6. Added two lines that follow from existing rules: script `measured`/`candidate` entries map to Observed facts and leads, and Critical needs evidence that a key task is blocked.
+- `modes/build.md`, `modes/ship-check.md`, `build/guardrails.md` (15 rules with stable `LUM-` IDs and `Check:` lines), Build Report and Ship-check formats.
+- Shared script library: `lib/evidence.mjs` (envelope 2.0, evidence entries, exit codes, redaction), `lib/fingerprint.mjs`, `lib/args.mjs`, `lib/detect.mjs` (stack, locales, RTL).
+- `docs/CONTRACTS.md`: envelope, evidence entry, exit codes, rule-module interface, the planned rule-ID and probe-check tables, bench adapters, file ownership.
+- `tools/check_repo.mjs`: payload isolation, word budgets (router ≤ 1,800, description ≤ 80, each reference ≤ 1,500), router structure, guardrail `Check:` lines resolved against the rule-ID tables and the modules' `RULES`/`CHECKS` exports.
+- Eval cases R1–R6 for routing.
+- Placeholder files for the Phase 3 references so every router link resolves.
+
 ## 4.2.0
 
 Phase 1 of the 5.0 plan: fixes and repo hygiene. No audit rule changed.
