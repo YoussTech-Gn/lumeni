@@ -54,6 +54,11 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | I01 | W3C i18n, Structural markup and right-to-left text in HTML | https://www.w3.org/International/questions/qa-html-dir.html | read |
 | I02 | W3C i18n, Inline markup and bidirectional text in HTML | https://www.w3.org/International/articles/inline-bidi-markup/ | excerpt only |
 | I03 | W3C, Arabic & Persian Layout Requirements | https://www.w3.org/TR/alreq/ | partly (numerals, justification list) |
+| I04 | W3C i18n, How to use Unicode controls for bidi text | https://www.w3.org/International/questions/qa-bidi-unicode-controls | read (2026-12-12) |
+| I05 | Unicode CLDR, Language Plural Rules | https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html | excerpt only (2026-12-12; cross-checked with Node ICU 72.1 / CLDR 42.0) |
+| I06 | Unicode CLDR, CLDR 34 Release Note (French grouping separator U+202F) | https://cldr.unicode.org/downloads/cldr-34 | excerpt only (2026-12-12) |
+| I07 | W3C, Latin Script Gap Analysis (French punctuation spacing) | https://www.w3.org/TR/latn-gap/ | excerpt only (2026-12-12) |
+| I08 | Unicode Standard, Arabic code chart (U+060C, U+061B, U+061F) | https://www.unicode.org/charts/PDF/U0600.pdf | excerpt only (2026-12-12) |
 | P20 | Next.js, App Router `loading.js` | https://nextjs.org/docs/app/api-reference/file-conventions/loading | read |
 | P21 | Next.js, App Router `error.js` | https://nextjs.org/docs/app/api-reference/file-conventions/error | read |
 | P22 | Next.js, App Router `next/font` | https://nextjs.org/docs/app/api-reference/components/font | read |
@@ -70,6 +75,11 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | P33 | React Native, `Modal`, `BackHandler`, `I18nManager` and `textAlign` | https://reactnative.dev/docs/modal ; https://reactnative.dev/docs/backhandler ; https://reactnative.dev/docs/i18nmanager ; https://reactnative.dev/docs/text-style-props | partly (props, reload and Android back behavior) |
 | P34 | Jetpack Compose, Accessibility API defaults (48 dp `minimumInteractiveComponentSize`) | https://developer.android.com/develop/ui/compose/accessibility/api-defaults | partly (48 dp target size section) |
 | P35 | Flutter, Accessibility (`Semantics`, `Directionality`, text scaling) | https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility | excerpt only |
+| P36 | Android Developers, Android (Go edition) | https://developer.android.com/guide/topics/androidgo | read (2026-12-12) |
+| P37 | Android Developers, Optimize app memory (Build for Billions) | https://developer.android.com/guide/topics/androidgo/optimize-memory | read (2026-12-12) |
+| P38 | web.dev, Optimize web fonts | https://web.dev/learn/performance/optimize-web-fonts | read (2026-12-12) |
+| P39 | web.dev, Image performance | https://web.dev/learn/performance/image-performance | excerpt only (2026-12-12) |
+| P40 | React Native, ScrollView vs FlatList | https://reactnative.dev/docs/scrollview | excerpt only (2026-12-12) |
 
 ## C. Government and health service design systems; game accessibility
 | ID | Source | URL | Status |
@@ -104,6 +114,7 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | C04 | Republic of Senegal, Constitution (loi 2001-03, modified), art. 1 | https://primature.sn/publications/lois-et-reglements/loi-ndeg-2001-03-du-22-janvier-2001-portant-constitution-modifiee | partly (language article) |
 | C05 | Ooma, Top messaging apps by country (WhatsApp in Senegal) | https://www.ooma.com/blog/the-most-popular-messaging-apps-by-country/ | excerpt only |
 | C06 | Gires Consulting, Senbaromètre n°5 (LinkedIn post) | https://fr.linkedin.com/posts/gires-consulting_giresconsulting-senbarometre-s%C3%A9n%C3%A9gal-activity-7416832858180317184-R6P3 | excerpt only |
+| C07 | GSMA, Contribution to ITU GSR-25 (citing State of Mobile Internet Connectivity 2024: 3G share in LMICs and Sub-Saharan Africa) | https://www.itu.int/itu-d/meetings/gsr-25/wp-content/uploads/sites/33/2025/06/GSR-25_Contribution_Best-practice-Guidelines_GSMA.pdf | excerpt only (2026-12-12) |
 
 ## F. App-type research
 | ID | Source | URL | Status |
