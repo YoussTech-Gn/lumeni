@@ -1,85 +1,85 @@
-# Lumeni · UX and UI audit skill for AI agents
+# Lumeni
 
-**Find what gets in a user's way, see the evidence, and decide what to fix first.**
+**Build better interfaces. Find problems with evidence. Check the fixes.**
 
-Use Lumeni to review the UX, UI and accessibility of an existing website or mobile app. Give your agent a link it can open, a project it can run, or access to a test build. Name the tasks your users care about. The agent follows those journeys with the tools available to it and reports what works, where people may run into trouble, and how to verify each fix. Ask in the language you want the report in.
+Lumeni is an open-source UI and UX skill for AI coding agents. It helps your agent build interfaces, review an existing website or mobile app, and check UI changes before they ship.
 
-## Review your app
+Version 5 covers Next.js, React Native/Expo, and plain web projects. It includes guidance for accessibility, Arabic, French and English copy, right-to-left layouts, and products used on low-end Android devices or unreliable networks.
 
-1. **Give your agent the skill.** With Node.js, install it with the [skills CLI](https://www.skills.sh/docs/cli):
+## Get started
 
-   ```sh
-   npx skills add YoussTech-Gn/lumeni
-   ```
-
-   If your agent can download files instead, copy this message into your chat:
-
-   ```text
-   Download https://github.com/YoussTech-Gn/lumeni into my workspace.
-   Follow AGENTS.md to set it up for this agent.
-   ```
-
-2. **Point the agent to your app.** Share its URL or open the project in your agent's workspace. For screens behind sign-in, provide an authorized test session. For example:
-
-   ```text
-   Use Lumeni for a full UX and UI audit of the store in this workspace.
-   Run it locally and follow a shopper from finding a product to reviewing
-   the cart on mobile and desktop. Prioritize the fixes and tell me
-   which steps you could inspect.
-   ```
-
-If the agent cannot operate the app, a short recording of the journey, a screenshot of a particular screen, or relevant source files can support a narrower review. For a local demo, point a browser-capable agent to the [sample Arabic booking form](bench/fixtures/web/reservation.html) and ask it to review the booking flow.
-
-## What a finding looks like
-
-*Illustrative example from a fictional product page.*
-
-| | Example |
-|---|---|
-| **Observed** | The page shows $48 and $36 beside the product name. Both prices use the same style and neither has a label. |
-| **Possible impact** | A shopper comparing products may have to open the cart to confirm the current price. |
-| **Suggested change** | Label $48 as “Was” and $36 as “Now.” Give the current price more visual weight. |
-| **How to verify it** | Show the revised page to a shopper. Before they open the cart, ask what this item costs today and what tells them so. |
-
-Lumeni has three modes. **Audit** reviews an existing product. **Build** gives your agent guardrails while it writes new UI, with Next.js, React Native/Expo and plain web stacks and Arabic, French and English copy rules. **Ship-check** reviews a pull request and reports only what the change touched. See a sample: [Ship-check on an Expo app and its copy](examples/ship-check-expo-and-copy.md).
-
-Lumeni works at three capability tiers and says which one it used: evidence only (screenshots, recordings), static code, or a live runtime. With source code it runs [static checks](skills/lumeni/references/tooling.md) (34 rules for web, Next.js and React Native/Expo) and a copy linter for Arabic, French and English locale files. With a browser it can also record computed contrast, target sizes, reflow, focus and dialog behavior, and axe results. Results can be exported as SARIF for GitHub code scanning; a [workflow example](examples/ci/lumeni-ship-check.yml) is included. Without one, it reports what it could not measure and never invents a number.
-
-The skill draws on [published research and design guidance](skills/lumeni/references/core/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
-
-See a complete short report: [Quick audit of the booking fixture](examples/reservation-quick-audit.md).
-
-## How well do the checks work?
-
-The maintainers run every check against fixtures with known problems and a clean twin of each. On 2026-12-12 all 11 fixture sets passed with every expected finding reported and no false report on the clean twins ([results](bench/results/2026-12-12.json)). These fixtures are constructed to test the rules, so read the result as "the checks do what they say", not as an accuracy score on real apps. Read how the pieces fit in the [architecture notes](docs/ARCHITECTURE.md).
-
-## Choose the size of the review
-
-| Choose | When you want to… |
-|---|---|
-| **Quick** · default | Review one screen or task, such as finding the current price. Get the main obstacles, strengths and next check. |
-| **Full** | Follow named tasks across roles or devices, such as booking and cancelling on mobile and desktop. Get a coverage map, prioritized findings and a re-check plan. |
-
-You can also share source code or an authorized test environment. If you only have a description, the agent helps scope the review and identifies the smallest useful piece of evidence to provide.
-
-<details>
-<summary><strong>Other ways to install</strong></summary>
-
-[Download the ZIP](https://github.com/YoussTech-Gn/lumeni/archive/refs/heads/main.zip) and extract it, or clone the repository:
+Install Lumeni with the [skills CLI](https://www.skills.sh/docs/cli):
 
 ```sh
-git clone https://github.com/YoussTech-Gn/lumeni.git
+npx skills add YoussTech-Gn/lumeni
 ```
 
-The installable skill is the `skills/lumeni/` folder only; `bench/`, `evals/`, `docs/`, `tools/` and `examples/` are for maintainers. Copy `skills/lumeni/` into your agent's skills location, or keep it in your project and ask the agent to read `skills/lumeni/SKILL.md`. For attachment-only chats, upload `SKILL.md`, the report template and the references needed for your task.
+Then ask your agent to use it. Give the agent your project, a URL it can open, or screenshots of the screens you want reviewed.
 
-</details>
+```text
+Use Lumeni to review the checkout in this project on mobile.
+Check labels, validation, loading and error states, and keyboard access.
+Show the evidence for each finding and how to verify the fix.
+```
 
-## After the audit: design with Provenia
+Ask in the language you want the report in. For screens behind sign-in, use an authorized test session.
 
-[Provenia](https://github.com/YoussTech-Gn/Provenia) is our companion skill for UI design and frontend work. When you're ready to act on a Lumeni finding, give Provenia the finding, the current screen and the acceptance check. For the price example above, ask it to redesign the price labels so a shopper can identify today's price before opening the cart. Then use Lumeni to review the revised screen. For agent-to-agent handoff, ask Lumeni for the optional [`lumeni-handoff.json`](skills/lumeni/references/core/report-template.md#agent-handoff-json) so findings, evidence IDs and acceptance checks transfer without retyping.
+### Manual installation
 
-[Agent setup guide](AGENTS.md) · [Skill router](skills/lumeni/SKILL.md) · [Tooling](skills/lumeni/references/tooling.md) · [Changelog](CHANGELOG.md) · [Report template](skills/lumeni/references/core/report-template.md) · [Product playbooks](skills/lumeni/references/playbooks/)
+Clone or [download the repository](https://github.com/YoussTech-Gn/lumeni/archive/refs/heads/main.zip), then copy **`skills/lumeni/`** into your agent's skills folder. You can also keep it in your project and ask the agent to read `skills/lumeni/SKILL.md`.
+
+Only that folder is the installable skill. The rest of this repository contains contributor tools, examples and tests. See [AGENTS.md](AGENTS.md) for setup details.
+
+## Choose what you need
+
+| Mode | Use it for | Example request |
+|---|---|---|
+| **Build** | Applying UI guardrails while writing code | “Build this booking form with Lumeni. Include loading, empty, error and success states.” |
+| **Audit** | Reviewing an existing screen or user journey | “Use Lumeni to audit the sign-up flow on mobile.” |
+| **Ship-check** | Reviewing the UI affected by a change | “Use Lumeni to review this PR and explain what still needs checking.” |
+
+An audit is **Quick** by default: one screen or task. Ask for a **Full** audit when you need several journeys, roles or devices covered.
+
+## What you get
+
+Each finding explains:
+
+- What the agent observed, and where.
+- How it could affect the user's task.
+- The smallest useful change.
+- A concrete check to confirm the fix.
+
+For example, an agent might find that a form uses a placeholder without a label. The report points to the input, explains that the hint disappears while typing, and asks you to verify that the field stays identifiable after entering a value.
+
+See a [sample audit](examples/reservation-quick-audit.md) or a [ship-check of an Expo app and its copy](examples/ship-check-expo-and-copy.md).
+
+## What can Lumeni check?
+
+The tools your agent has determine the depth of the review.
+
+| Available evidence | What the agent can inspect |
+|---|---|
+| Screenshots or recordings | Visible layout, wording and the interactions shown |
+| Source code | Selected accessibility patterns, state handling, styles, locale files and RTL support |
+| A running web app and browser tools | Computed contrast, target sizes, reflow, and exercised focus, dialog and form behavior |
+
+Version 5 includes 34 static rules for web and mobile code, a copy linter for locale files, and a browser probe. It also supports SARIF export for code scanning and comparison of evidence before and after a fix.
+
+The Markdown skill can be used without installing script dependencies. Optional scripts use Node.js 22 or newer; the static auditor needs Babel's parser, and the browser probe needs Playwright and axe. Find commands and setup instructions in [Tooling](skills/lumeni/references/tooling.md).
+
+Lumeni reports what it checked and what remains unverified. Static checks cannot prove how an interface behaves on a device. Browser checks do not replace screen-reader testing or establish WCAG conformance.
+
+## Understand the results
+
+Script results distinguish **measured facts** from **candidates** that need judgment. The agent uses that evidence to explain the finding and its priority.
+
+The [benchmark fixtures](bench/fixtures/) test known cases and clean counterparts. They help catch regressions; they do not establish accuracy across real products. See the [architecture notes](docs/ARCHITECTURE.md) for how the tools and evidence fit together.
+
+## Keep going
+
+- [Contribute](CONTRIBUTING.md): report a problem, improve guidance or add a check.
+- [Changelog](CHANGELOG.md): see what changed.
+- [Provenia](https://github.com/YoussTech-Gn/Provenia): our companion skill for UI design and frontend work. Give it a Lumeni finding and its acceptance check, then review the result with Lumeni.
 
 ## License
 
