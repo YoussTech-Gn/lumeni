@@ -24,6 +24,8 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | M10 | Norman, Design of Everyday Things, ch. 2 excerpt | https://stanfordhci.github.io/cs347-winter-2025/assets/docs/DesignofEveryDayThingsChapter2.pdf | partly (gulfs, conceptual model confirmed) |
 | M11 | Refactoring UI (reader notes) | https://www.sglavoie.com/posts/book-summary-refactoring-ui/ | summary |
 | M12 | Cooper, About Face (chapter PDF, not read) | https://www.paulos.net/teaching/2011/BID/readings/AboutFaceCh5.pdf | excerpt only |
+| M13 | Impeccable, AI design anti-patterns (slop concept) | https://github.com/pbakaus/impeccable | partly (overview; concept credited, rule text not copied) |
+| M14 | Expo skills, Native Slop: Named Anti-Pattern Tells | https://github.com/expo/skills/blob/main/plugins/expo/skills/expo-design-system/references/native-slop.md | read (20 tells) |
 
 ## B. Standards and platform guidelines
 | ID | Source | URL | Status |
@@ -52,6 +54,22 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | I01 | W3C i18n, Structural markup and right-to-left text in HTML | https://www.w3.org/International/questions/qa-html-dir.html | read |
 | I02 | W3C i18n, Inline markup and bidirectional text in HTML | https://www.w3.org/International/articles/inline-bidi-markup/ | excerpt only |
 | I03 | W3C, Arabic & Persian Layout Requirements | https://www.w3.org/TR/alreq/ | partly (numerals, justification list) |
+| P20 | Next.js, App Router `loading.js` | https://nextjs.org/docs/app/api-reference/file-conventions/loading | read |
+| P21 | Next.js, App Router `error.js` | https://nextjs.org/docs/app/api-reference/file-conventions/error | read |
+| P22 | Next.js, App Router `next/font` | https://nextjs.org/docs/app/api-reference/components/font | read |
+| P23 | Next.js, App Router `next/image` | https://nextjs.org/docs/app/api-reference/components/image | partly (sizing, `fill`, `preload`/`priority`) |
+| P24 | Next.js, App Router Internationalization | https://nextjs.org/docs/app/guides/internationalization | read |
+| P25 | Next.js, `proxy.js` (formerly `middleware.js`) | https://nextjs.org/docs/app/api-reference/file-conventions/proxy | partly (Next.js 16 rename and convention) |
+| P26 | React, form hooks (`useFormStatus`, `useActionState`, `useOptimistic`) | https://react.dev/reference/react-dom/hooks/useFormStatus ; https://react.dev/reference/react/useActionState ; https://react.dev/reference/react/useOptimistic | partly (signatures and pending/optimistic behavior) |
+| P27 | Tailwind CSS, logical properties and `text-align` | https://tailwindcss.com/blog/tailwindcss-v3-3 ; https://tailwindcss.com/docs/text-align | partly (logical utility tables) |
+| P28 | Android Developers, Display content edge-to-edge (SDK 35 / Android 15) | https://developer.android.com/develop/ui/views/layout/edge-to-edge | partly (SDK 35 enforcement and insets) |
+| P29 | Expo, Safe areas | https://docs.expo.dev/develop/user-interface/safe-areas/ | read |
+| P30 | Expo, Keyboard handling | https://docs.expo.dev/guides/keyboard-handling/ | read |
+| P31 | Expo, Localization (`expo-localization`, SDK 58+ RTL) | https://docs.expo.dev/guides/localization/ ; https://docs.expo.dev/versions/latest/sdk/localization/ | read |
+| P32 | React Native, Accessibility | https://reactnative.dev/docs/accessibility | partly (`accessibilityLabel`, `accessibilityRole`, `accessibilityState`, `accessibilityHint`, `accessibilityLanguage`) |
+| P33 | React Native, `Modal`, `BackHandler`, `I18nManager` and `textAlign` | https://reactnative.dev/docs/modal ; https://reactnative.dev/docs/backhandler ; https://reactnative.dev/docs/i18nmanager ; https://reactnative.dev/docs/text-style-props | partly (props, reload and Android back behavior) |
+| P34 | Jetpack Compose, Accessibility API defaults (48 dp `minimumInteractiveComponentSize`) | https://developer.android.com/develop/ui/compose/accessibility/api-defaults | partly (48 dp target size section) |
+| P35 | Flutter, Accessibility (`Semantics`, `Directionality`, text scaling) | https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility | excerpt only |
 
 ## C. Government and health service design systems; game accessibility
 | ID | Source | URL | Status |
