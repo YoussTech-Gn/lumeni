@@ -1,0 +1,18 @@
+{
+  "tagline": "Available balance",
+  "hello": "Hello {name}",
+  "greet": "Hello {{name}}",
+  "paid": "Paid %s",
+  "items": "{count, plural, one {# transfer} other {# transfers}}",
+  "sendButton": "Send 5,000 FCFA",
+  "balanceLine": "Your balance is up to date",
+  "codeReady": "Your code is ready",
+  "intro": "Send money to a saved contact",
+  "confirmPrompt": "Confirm the amount before sending.",
+  "amount": "Balance 1250 FCFA",
+  "code": "Reference 4412",
+  "errorNetwork": "The connection failed. Check your network and try again.",
+  "errorPayment": "The payment failed. Check the amount and try again.",
+  "emptyHint": "Transfers you send will show up here.",
+  "receiptTitle": "Receipt"
+}
