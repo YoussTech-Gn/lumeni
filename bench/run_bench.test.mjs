@@ -9,13 +9,12 @@ test("parseArgs accepts tool aliases and rejects unknown flags", () => {
   assert.throws(() => parseArgs(["--bogus"]));
 });
 
-test("probeFindings flattens candidates, manual contrast, physical rules and v2 checks", () => {
+test("probeFindings flattens candidates, manual contrast, physical rules and v2 state checks", () => {
   const f = probeFindings({ evidence: [{
     candidates: { targetsUnder24: [{ selector: "a" }], targetsUnder24Spaced: [{ selector: "button.close" }], contrastBelowRequired: [], placeholdersBelowRequired: [{ selector: "input#phone" }] },
     manualContrast: [{ selector: "h1", reason: "background-image" }],
     measurements: { physicalCssRules: [".hint { margin-left: 12px; }"], physicalOffsets: [] },
-    checks: [{ check: "escape-does-not-close", selector: "#dialog" }],
-  }] });
+  }, { kind: "state-check", ruleId: "escape-does-not-close", selector: "#dialog" }] });
   const keys = f.map((x) => `${x.ruleOrCheck}:${x.locator}`);
   assert.deepEqual(keys, ["target-size:a", "target-size-spaced:button.close", "placeholder-contrast:input#phone", "manual-contrast:h1", "physical-css:.hint", "escape-does-not-close:#dialog"]);
 });

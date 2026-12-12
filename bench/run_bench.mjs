@@ -4,10 +4,10 @@
 // Exit codes (shared with Provenia): 0 pass, 1 a measured expectation was missed or a mustNotReport entry was hit,
 // 2 usage error, 3 a required dependency is missing (for example Playwright for the probe), 4 internal error.
 //
-// Adding a tool: write an adapter in ADAPTERS that takes an answers object and returns
-// [{ ruleOrCheck, locator }] findings. Answers entries with "since" are pending until the tool implements them:
+// Adding a tool: add bench/adapters/<tool>.mjs exporting `async function run(answers, { root })` that returns
+// [{ ruleOrCheck, locator }] findings (one file per tool, so agents never edit the same file). Answers entries with "since" are pending until the tool implements them:
 // they are reported but not gated.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -28,24 +28,7 @@ export function parseArgs(argv) {
   return a;
 }
 
-// Probe v1/v2 entries -> flat findings. Union over viewports and states.
-export function probeFindings(result) {
-  const out = [];
-  const sel = (rule) => String(rule).split(/\s*\{/)[0].trim();
-  for (const e of result.evidence || []) {
-    const c = e.candidates || {};
-    for (const t of c.targetsUnder24 || []) out.push({ ruleOrCheck: "target-size", locator: t.selector });
-    for (const t of c.targetsUnder24Spaced || []) out.push({ ruleOrCheck: "target-size-spaced", locator: t.selector });
-    for (const t of c.contrastBelowRequired || []) out.push({ ruleOrCheck: "contrast", locator: t.selector });
-    for (const t of c.placeholdersBelowRequired || []) out.push({ ruleOrCheck: "placeholder-contrast", locator: t.selector });
-    for (const t of e.manualContrast || []) out.push({ ruleOrCheck: "manual-contrast", locator: t.selector });
-    for (const r of e.measurements?.physicalCssRules || []) out.push({ ruleOrCheck: "physical-css", locator: sel(r) });
-    for (const r of e.measurements?.physicalOffsets || []) out.push({ ruleOrCheck: "physical-offset", locator: sel(r) });
-    // v2 state checks: { check, selector } in e.checks (dom_probe v2 fills this).
-    for (const k of e.checks || []) out.push({ ruleOrCheck: k.check, locator: k.selector });
-  }
-  return out;
-}
+export { probeFindings } from "./adapters/dom_probe.mjs";
 
 // "*" matches anything; otherwise the locator must appear in the reported selector.
 export const matches = (finding, want) => finding.ruleOrCheck === want.ruleOrCheck && (want.locator === "*" || finding.locator === want.locator || finding.locator.includes(want.locator));
@@ -66,15 +49,10 @@ export function score(answers, findings) {
   };
 }
 
-const ADAPTERS = {
-  async dom_probe(answers) {
-    const mod = await import(pathToFileURL(join(root, PROBE_PATH)).href);
-    const result = await mod.probe({ url: pathToFileURL(join(root, answers.fixture)).href, axe: false, ...(answers.probeArgs || {}) });
-    return probeFindings(result);
-  },
-};
-// The installable probe.
-const PROBE_PATH = "skills/lumeni/scripts/dom_probe.mjs";
+async function loadAdapter(tool) {
+  const p = join(root, "bench/adapters", `${tool}.mjs`);
+  return existsSync(p) ? (await import(pathToFileURL(p).href)).run : null;
+}
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -84,9 +62,9 @@ async function main() {
   const results = [];
   for (const answers of all) {
     if (want && answers.tool !== want) continue;
-    const adapter = ADAPTERS[answers.tool];
+    const adapter = await loadAdapter(answers.tool);
     if (!adapter) { results.push({ fixture: answers.fixture, tool: answers.tool, skipped: "no adapter yet" }); continue; }
-    results.push(score(answers, await adapter(answers)));
+    results.push(score(answers, await adapter(answers, { root })));
   }
   const report = { generatedAt: new Date().toISOString(), deterministic: args.deterministic, results };
   const lines = results.map((r) => r.skipped ? `SKIP ${r.tool} ${r.fixture}: ${r.skipped}` :

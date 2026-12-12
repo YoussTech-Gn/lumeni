@@ -127,18 +127,20 @@ export function checkProject(ctx) { return []; }
 
 ## 7. Bench
 
-`bench/answers/<fixture>.json`: `{ fixture, tool, probeArgs?, expected: [{ ruleOrCheck, locator, note?, since? }], mustNotReport: [...] }`. `locator` is a substring of the reported selector or `file:line`; `*` matches any. Entries with `since` are pending until the tool ships them. A tool joins the bench by adding an adapter to `ADAPTERS` in [`bench/run_bench.mjs`](../bench/run_bench.mjs) that returns `[{ ruleOrCheck, locator }]`.
+`bench/answers/<fixture>.json`: `{ fixture, tool, probeArgs?, expected: [{ ruleOrCheck, locator, note?, since? }], mustNotReport: [...] }`. `locator` is a substring of the reported selector or `file:line`; `*` matches any. Entries with `since` are pending until the tool ships them. A tool joins the bench with its own file `bench/adapters/<tool>.mjs` exporting `async run(answers, { root })` that returns `[{ ruleOrCheck, locator }]` (see [the probe adapter](../bench/adapters/dom_probe.mjs)). DOM v2 state checks are evidence entries with `kind: "state-check"`, `ruleId` = the check name and `selector`.
 
 ## 8. Ownership in 5.0 (who edits what)
 
 | Path | Owner |
 |---|---|
 | `SKILL.md`, `lib/*`, `tools/check_repo.mjs`, `docs/CONTRACTS.md`, `build/guardrails.md`, `modes/*`, `core/*`, CI, `bench/run_bench.mjs` core | Lead (Claude). Agents propose changes in their PR description instead of editing. |
-| `static_audit.mjs`, `rules/*.mjs`, `bench/fixtures/{nextjs,expo}`, their answers | Codex (static) |
-| `dom_probe.mjs`, `to_sarif.mjs`, `lumeni_diff.mjs`, `merge_axe.mjs`, `bench/fixtures/web` | Codex (probe and outputs) |
-| `copy_lint.mjs`, `copy_patterns.json`, `bench/fixtures/copy` | Cursor |
+| `static_audit.mjs`, `rules/*.mjs`, `bench/fixtures/{nextjs,expo}`, their answers, `bench/adapters/static_audit.mjs`, `package.json` (optional `@babel/parser`) | Codex (static) |
+| `dom_probe.mjs`, `to_sarif.mjs`, `lumeni_diff.mjs`, `merge_axe.mjs`, `bench/fixtures/web`, web answers, `bench/adapters/dom_probe.mjs` | Codex (probe and outputs) |
+| `copy_lint.mjs`, `copy_patterns.json`, `bench/fixtures/copy`, copy answers, `bench/adapters/copy_lint.mjs` | Cursor |
 | `references/build/{states,anti-slop-*}.md`, `references/stacks/*` | Gemini (stacks and build) |
 | `references/language/*`, `references/contexts/low-end-android-and-network.md`, new `core/sources.md` rows | Gemini (language and context) |
+
+Nobody but the lead edits `CHANGELOG.md`, `references/tooling.md`, `README.md`, `AGENTS.md` or CI workflows: put the text you want there in your PR description.
 
 ## 9. Windows
 
