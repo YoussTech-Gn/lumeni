@@ -122,7 +122,7 @@ L01 is a cited source; L03 to L06 record what was *not* researched. Keep the IDs
 
 | ID | Source | Problem | How used |
 |---|---|---|---|
-| L01 | FTC, Bringing Dark Patterns to Light (September 2022), US agency staff report. https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf (the report page at ftc.gov/reports/bringing-dark-patterns-light returned 404 on 2026-12-12) | Original fetch failed. Partly read at the official PDF on 2026-12-01. | Introduction and selected Appendix A/B examples support inspecting misleading countdowns, late fees and cancellation obstacles. They do not establish intent, severity or a violation in the audited product. |
+| L01 | FTC, Bringing Dark Patterns to Light (September 2022), US agency staff report. https://www.ftc.gov/reports/bringing-dark-patterns-light | Original fetch failed. Partly read at the official PDF on 2026-12-01. | Introduction and selected Appendix A/B examples support inspecting misleading countdowns, late fees and cancellation obstacles. They do not establish intent, severity or a violation in the audited product. |
 | L03 | Orange Money, M-Pesa, Moov, Free Money: official product design write-ups | None found that document UX decisions. | Not claimed. Only GSMA's statement that incumbents cut fees after Wave (D06). |
 | L04 | Marketplace-specific UX research (Jumia, etc.) | Not researched in depth. | Marketplace guidance reuses e-commerce and trust sources and is flagged as such. |
 | L05 | Wolof orthography (Latin vs Wolofal/Arabic script) and font support | No source fetched. | Treated as an Unknown to ask the owner; not asserted. |
