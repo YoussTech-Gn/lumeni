@@ -1,0 +1,1 @@
+{"findings":[{"id":"F1","location":"src/a","ruleId":"a"},{"id":"F2","location":"src/b","ruleId":"b"},{"id":"F3","location":"elsewhere/c","ruleId":"c"}]}
