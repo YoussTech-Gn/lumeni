@@ -1,12 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse } from "@babel/parser";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as web from "../rules/web.mjs";
 import * as next from "../rules/nextjs.mjs";
 import * as rn from "../rules/rn.mjs";
+const parser = await import("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
+const withParser = (name, fn) => test(name, { skip: parser ? false : "optional @babel/parser is not installed" }, fn);
+const parse = (...args) => parser.parse(...args);
 
 const parseJs = (s) => parse(s, { sourceType: "module", plugins: ["jsx", "typescript"] });
 const ctx = { stack: "web", rtlCapable: true, locales: [{code:"ar"}], i18nLibs: ["i18next"], files: [], changed: [] };
@@ -42,7 +44,7 @@ const cases = [
   [rn,"rn:force-rtl-no-reload","I18nManager.forceRTL(true)","I18nManager.forceRTL(true); reloadAsync()"],
   [rn,"rn:state-branches","const data=useQuery(); export default function Screen() {}","const data=useQuery(); if (isLoading) show();","app/index.jsx"],
 ];
-for (const [mod,id,bad,good,file] of cases) test(`${id}: positive and negative`, () => {
+for (const [mod,id,bad,good,file] of cases) withParser(`${id}: positive and negative`, () => {
   assert.equal(check(mod,id,bad,file),true,"positive");
   assert.equal(check(mod,id,good,file),false,"negative");
 });
@@ -59,7 +61,7 @@ test("Next.js segment checks respect ancestor state files and changed paths", (t
   assert.deepEqual(next.checkProject(c),[]);
   assert.deepEqual(next.checkProject({...c,files:[file],changed:["another.jsx"]}),[]);
 });
-test("web names and labels include nested text and explicit associations", () => {
+withParser("web names and labels include nested text and explicit associations", () => {
   assert.equal(check(web,"web:icon-only-name","const x=<button><span>Send</span></button>"),false);
   assert.equal(check(web,"web:placeholder-as-label","const x=<><label htmlFor='name'>Name</label><input id='name' placeholder='Name'/></>"),false);
   assert.equal(check(web,"web:placeholder-as-label","const x=<input id='name' placeholder='Name'/>"),true);
@@ -68,14 +70,14 @@ test("web names and labels include nested text and explicit associations", () =>
   assert.equal(check(web,"web:placeholder-as-label","<label for='name'>Name</label><input id='name' placeholder='Name'>","index.html"),false);
   assert.equal(check(web,"web:physical-css",".x { left: var(--offset); }","a.css"),true);
 });
-test("native state checks require a branch and detect a hardcoded screen inset", () => {
+withParser("native state checks require a branch and detect a hardcoded screen inset", () => {
   assert.equal(check(rn,"rn:state-branches","const { error }=useQuery();", "app/index.jsx"),true);
   assert.equal(check(rn,"rn:state-branches","const { error }=useQuery(); if(error) show();", "app/index.jsx"),false);
   assert.equal(check(rn,"rn:hardcoded-safe-area","const x=<View style={{paddingTop:44}}/>", "app/index.jsx"),true);
   assert.equal(check(rn,"rn:icon-only-label","const x=<Pressable><View><Text>{'Open'}</Text></View></Pressable>"),false);
   assert.equal(check(rn,"rn:physical-style","const data={left:12}"),false);
 });
-test("action forms can delegate pending state to a local child", (t) => {
+withParser("action forms can delegate pending state to a local child", (t) => {
   const root=mkdtempSync(join(tmpdir(),"lumeni-form-"));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   mkdirSync(join(root,"app"));
