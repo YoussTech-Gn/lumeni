@@ -1,0 +1,12 @@
+{
+  "fixture": "bench/fixtures/web/gradient-hero.html",
+  "tool": "dom_probe",
+  "expected": [
+    { "ruleOrCheck": "manual-contrast", "locator": "h1#hero-title", "note": "reason background-image" },
+    { "ruleOrCheck": "manual-contrast", "locator": "p#hero-sub", "note": "reason background-image" }
+  ],
+  "mustNotReport": [
+    { "ruleOrCheck": "contrast", "locator": "h1#hero-title" },
+    { "ruleOrCheck": "contrast", "locator": "p#hero-sub" }
+  ]
+}

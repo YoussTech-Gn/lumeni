@@ -1,0 +1,11 @@
+{
+  "fixture": "bench/fixtures/web/reservation.html",
+  "tool": "dom_probe",
+  "expected": [],
+  "mustNotReport": [
+    { "ruleOrCheck": "target-size", "locator": "input#seat", "note": "21 px high but spaced: WCAG 2.5.8 spacing exception" },
+    { "ruleOrCheck": "target-size", "locator": "button" },
+    { "ruleOrCheck": "contrast", "locator": "*" },
+    { "ruleOrCheck": "placeholder-contrast", "locator": "*" }
+  ]
+}

@@ -22,7 +22,7 @@ Use Lumeni to review the UX, UI and accessibility of an existing website or mobi
    which steps you could inspect.
    ```
 
-If the agent cannot operate the app, a short recording of the journey, a screenshot of a particular screen, or relevant source files can support a narrower review. For a local demo, point a browser-capable agent to the [sample Arabic booking form](evals/fixtures/reservation.html) and ask it to review the booking flow.
+If the agent cannot operate the app, a short recording of the journey, a screenshot of a particular screen, or relevant source files can support a narrower review. For a local demo, point a browser-capable agent to the [sample Arabic booking form](bench/fixtures/web/reservation.html) and ask it to review the booking flow.
 
 ## What a finding looks like
 

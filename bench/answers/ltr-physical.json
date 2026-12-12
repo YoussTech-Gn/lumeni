@@ -1,0 +1,9 @@
+{
+  "fixture": "bench/fixtures/web/ltr-physical.html",
+  "tool": "dom_probe",
+  "expected": [],
+  "mustNotReport": [
+    { "ruleOrCheck": "physical-css", "locator": "*" },
+    { "ruleOrCheck": "physical-offset", "locator": "*" }
+  ]
+}

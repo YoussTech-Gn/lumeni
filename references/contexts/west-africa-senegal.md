@@ -2,7 +2,7 @@
 
 Load when the Understanding Card names Senegal, francophone West Africa or a Wolof-speaking audience. This is context for deciding what to *check* and *ask*, not a design rule. The owner's analytics and users override every figure here. Sources: IDs in [sources.md](../sources.md). This is an optional regional pack; the generic modules do not depend on it.
 
-## 2. Senegal market snapshot (context, not a design rule)
+## 1. Senegal market snapshot (context, not a design rule)
 | Fact | Value | Source | Scope/caveat |
 |---|---|---|---|
 | Population (Jan 2025) | 18.7 million; median age 19.6; 50.3% urban | [C01] read | modelled by DataReportal |
