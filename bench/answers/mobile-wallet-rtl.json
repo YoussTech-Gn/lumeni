@@ -2,12 +2,31 @@
   "fixture": "bench/fixtures/web/mobile-wallet-rtl.html",
   "tool": "dom_probe",
   "expected": [
-    { "ruleOrCheck": "placeholder-contrast", "locator": "#phone", "note": "#929292 on white, about 3.1:1" },
-    { "ruleOrCheck": "target-size-spaced", "locator": "button.close", "note": "18x18 px. Passes WCAG 2.5.8 only through the spacing exception; below 44 pt/48 dp touch guidance" },
-    { "ruleOrCheck": "physical-css", "locator": ".hint", "note": "margin-left in an RTL page" },
-    { "ruleOrCheck": "empty-submit", "locator": "form", "note": "No error state for an empty phone number. Needs dom_probe v2 --states", "since": "5.0.0-alpha.3" }
+    {
+      "ruleOrCheck": "placeholder-contrast",
+      "locator": "#phone",
+      "note": "#929292 on white, about 3.1:1"
+    },
+    {
+      "ruleOrCheck": "target-size-spaced",
+      "locator": "button.close",
+      "note": "18x18 px. Passes WCAG 2.5.8 only through the spacing exception; below 44 pt/48 dp touch guidance"
+    },
+    {
+      "ruleOrCheck": "physical-css",
+      "locator": ".hint",
+      "note": "margin-left in an RTL page"
+    },
+    {
+      "ruleOrCheck": "empty-submit",
+      "locator": "form",
+      "note": "No error state for an empty phone number. Needs dom_probe v2 --states"
+    }
   ],
   "mustNotReport": [
-    { "ruleOrCheck": "physical-css", "locator": ".send" }
+    {
+      "ruleOrCheck": "physical-css",
+      "locator": ".send"
+    }
   ]
 }

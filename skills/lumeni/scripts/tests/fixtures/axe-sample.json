@@ -1,0 +1,6 @@
+{
+  "url": "https://example.test/form",
+  "violations": [
+    { "id": "label", "help": "Input needs a label", "impact": "serious", "nodes": [{ "target": ["#field"] }] }
+  ]
+}

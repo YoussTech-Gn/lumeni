@@ -1,0 +1,18 @@
+{
+  "tagline": "الرصيد المتاح",
+  "hello": "مرحباً {name}",
+  "greet": "مرحباً {{name}}",
+  "paid": "دُفع %s",
+  "items": "{count, plural, zero {لا تحويلات} one {تحويل واحد} two {تحويلان} few {# تحويلات} many {# تحويلاً} other {# تحويل}}",
+  "sendButton": "إرسال 5000 FCFA",
+  "balanceLine": "رصيدك محدّث",
+  "codeReady": "رمزك جاهز",
+  "intro": "أرسل المال إلى جهة محفوظة",
+  "confirmPrompt": "هل تريد المتابعة\u060c ثم الإرسال\u061f",
+  "amount": "الرصيد 1250 FCFA",
+  "code": "الرمز 4412",
+  "errorNetwork": "فشل الاتصال. تحقق من الشبكة وحاول مرة أخرى.",
+  "errorPayment": "فشل الدفع. راجع المبلغ وحاول مرة أخرى.",
+  "emptyHint": "ستظهر هنا التحويلات التي ترسلها.",
+  "receiptTitle": "إيصال"
+}

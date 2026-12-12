@@ -1,0 +1,1380 @@
+{
+  "fixture": "bench/fixtures/nextjs",
+  "tool": "static_audit",
+  "expected": [
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-icon-only-name.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-placeholder-as-label.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-viewport-zoom-blocked.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-physical-css.bad.css:1"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-tailwind-physical.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-arabic-letterspacing.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-reduced-motion.bad.css:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-client-page-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-raw-img-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-image-dimensions-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-font-loader-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/[lang]/nextjs-html-lang-dir-bad/layout.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-form-pending-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-type-literals.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-spacing-literals.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-hardcoded-color.bad.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/states-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/states-bad/page.jsx:1"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/[id]/missing-bad/page.jsx:1"
+    }
+  ],
+  "mustNotReport": [
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-icon-only-name.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-placeholder-as-label.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-viewport-zoom-blocked.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-physical-css.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-tailwind-physical.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-arabic-letterspacing.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/web-reduced-motion.clean.css"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-client-page-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-raw-img-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-image-dimensions-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-font-loader-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/[lang]/nextjs-html-lang-dir-clean/layout.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/nextjs-form-pending-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/style-type-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/style-spacing-literals.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "components/style-hardcoded-color.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/states-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:not-found-dynamic",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:type-literals",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:spacing-literals",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "style:hardcoded-color",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:icon-only-name",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:placeholder-as-label",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:viewport-zoom-blocked",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:physical-css",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:tailwind-physical",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:arabic-letterspacing",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "web:reduced-motion",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:segment-states",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:client-page",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:raw-img",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:image-dimensions",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:font-loader",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:html-lang-dir",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    },
+    {
+      "ruleOrCheck": "nextjs:form-pending",
+      "locator": "app/[id]/missing-clean/page.jsx"
+    }
+  ]
+}

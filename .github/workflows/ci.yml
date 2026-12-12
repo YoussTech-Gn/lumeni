@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Repo consistency (links, anchors, source IDs, version, Markdown structure)
-        run: node scripts/check_repo.mjs
+      - name: Repo consistency (links, budgets, payload isolation, rule IDs)
+        run: node tools/check_repo.mjs
       - name: Unit tests (no browser needed)
-        run: node --test "scripts/**/*.test.mjs" "bench/**/*.test.mjs"
+        run: node --test "skills/lumeni/scripts/tests/*.test.mjs" "bench/*.test.mjs"

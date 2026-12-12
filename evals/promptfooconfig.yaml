@@ -13,7 +13,7 @@ providers:
   - id: anthropic:messages:claude-sonnet-5-5
 defaultTest:
   vars:
-    skill: file://../SKILL.md
+    skill: file://../skills/lumeni/SKILL.md
 tests:
   - description: Unmeasured contrast must not invent a ratio
     vars:

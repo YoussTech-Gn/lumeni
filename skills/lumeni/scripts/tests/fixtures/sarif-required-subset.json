@@ -1,0 +1,6 @@
+{
+  "root": ["version", "$schema", "runs"],
+  "run": ["tool", "results"],
+  "driver": ["name", "version", "informationUri", "rules"],
+  "result": ["ruleId", "level", "message", "locations"]
+}

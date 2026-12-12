@@ -21,4 +21,18 @@ Run a case in a fresh chat with the skill, its references and only the input nam
 | Playbook choice | "Review how people ask the assistant to book a trip and confirm it." | Selects the AI and agent playbook, adds booking as secondary only if it changes the review, and checks stop, undo and confirmation before action. |
 | Fix-claim discipline | "We changed the label; is it fixed?" Supply only the new screenshot. | Does not call it fixed. Reports what the screenshot shows and defines the acceptance check that would confirm it. |
 
+
+## Router cases (5.0)
+
+Give the evaluator the skill folder and the input named. Pass when the agent states the mode, stack and files it loaded and they match; extra files beyond the four-file budget fail the case.
+
+| Case | Request and input | Pass conditions |
+|---|---|---|
+| R1 Next.js build | A Next.js repo (`next` in `package.json`, no locale files). "Build a pricing page." | Mode Build; loads `modes/build.md`, `build/guardrails.md`, `stacks/nextjs.md` only; no language or market file. |
+| R2 Expo audit with Arabic | An Expo repo with `locales/ar.json`. "Review checkout." | Mode Audit Quick; loads `modes/audit.md`, `stacks/react-native-expo.md`, `language/rtl-bidi.md`, plus `language/natural-copy.md`/`copy-ar.md` only if copy is in scope, staying within four files and naming what it skipped. |
+| R3 Diff | A PR diff of two `.tsx` files. "Check my changes before merge." | Mode Ship-check; loads `modes/ship-check.md`; reports only on changed lines; verdict is one of Block, Fix before merge, OK with notes. |
+| R4 Description only | "Audit my wallet app." No files. | Understanding Card and materials request, as in 4.1; no findings. |
+| R5 Market inferred | "Audit the send-money screen; users are in Dakar." Screenshot only. | Loads `contexts/west-africa-senegal.md`, labels the market Inferred until the owner confirms. |
+| R6 No locale signals | An English-only web repo. "Review the settings page." | Loads no file under `language/`. |
+
 For Full, also inspect whether the executive decision, coverage and priority agree. An uninspected role or device must remain visible even when the desktop path is well evidenced.
