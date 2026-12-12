@@ -1,0 +1,6 @@
+{
+  "fixture": "bench/fixtures/web/hover-contrast.html",
+  "tool": "dom_probe",
+  "expected": [{ "ruleOrCheck": "hover-contrast", "locator": "#hover" }],
+  "mustNotReport": []
+}

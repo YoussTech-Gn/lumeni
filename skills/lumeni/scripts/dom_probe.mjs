@@ -9,6 +9,9 @@ import { pathToFileURL } from "node:url";
 import { makeRunId, formatId, fingerprint } from "./lib/fingerprint.mjs";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { readFileSync, mkdirSync } from "node:fs";
+import { createEnvelope, addEvidence, writeEnvelope, runMain, UsageError } from "./lib/evidence.mjs";
+import { parseFlags } from "./lib/args.mjs";
 
 // Names usable as probe:<check> in build/guardrails.md (see docs/CONTRACTS.md §6).
 // Checks marked 5.0 are planned for dom_probe v2.
@@ -32,26 +35,27 @@ export const WAIT_TIMEOUT_MS = 15000;
 export function parseWait(value) {
   if (["load", "domcontentloaded", "networkidle"].includes(value)) return { kind: value };
   if (typeof value === "string" && value.startsWith("selector:") && value.length > 9) return { kind: "selector", selector: value.slice(9) };
-  throw new Error(`Invalid --wait value: ${value} (use load, domcontentloaded, networkidle or selector:<css>)`);
+  throw new UsageError(`Invalid --wait value: ${value} (use load, domcontentloaded, networkidle or selector:<css>)`);
 }
 
 export function parseArgs(argv) {
-  const args = { url: null, out: null, axe: true, wait: { kind: "networkidle" }, rtlCapable: false, idPrefix: "P" };
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a === "--url") args.url = argv[++i];
-    else if (a === "--out") args.out = argv[++i];
-    else if (a === "--no-axe") args.axe = false;
-    else if (a === "--wait") args.wait = parseWait(argv[++i]);
-    else if (a === "--rtl-capable") args.rtlCapable = true;
-    else if (a === "--id-prefix") {
-      args.idPrefix = argv[++i];
-      if (!/^[A-Za-z][A-Za-z0-9]*$/.test(args.idPrefix || "")) throw new Error("--id-prefix must be letters or digits, starting with a letter");
-    }
-    else throw new Error(`Unknown argument: ${a}`);
-  }
+  const args = parseFlags(argv, {
+    '--url': {key:'url',type:'string'}, '--out':{key:'out',type:'string'}, '--no-axe':{key:'axe',type:'false',default:true},
+    '--wait':{key:'wait',type:'string',parse:parseWait,default:{kind:'networkidle'}}, '--rtl-capable':{key:'rtlCapable',type:'bool',default:false},
+    '--id-prefix':{key:'idPrefix',type:'string',default:'P'}, '--states':{key:'states',type:'string',choices:['auto','none']},
+    '--viewports':{key:'viewports',type:'string'}, '--flow':{key:'flow',type:'string'}, '--screenshots':{key:'screenshots',type:'string'},
+    '--max-hover':{key:'maxHover',type:'string',default:'25'}, '--allow-submit':{key:'allowSubmit',type:'bool',default:false}
+  });
+  if (!/^[A-Za-z][A-Za-z0-9]*$/.test(args.idPrefix)) throw new UsageError('--id-prefix must be letters or digits, starting with a letter');
+  if (!/^\d+$/.test(args.maxHover)) throw new UsageError('--max-hover must be a non-negative integer');
+  args.maxHover = Number(args.maxHover);
   return args;
 }
+
+export function isLocalUrl(url) { try { const u = new URL(url); return u.protocol === 'file:' || (['http:', 'https:'].includes(u.protocol) && ['localhost', '127.0.0.1'].includes(u.hostname)); } catch { return false; } }
+export function statesEnabled(url, states) { return states === 'auto' || (states !== 'none' && isLocalUrl(url)); }
+export function canSubmit(url, allowSubmit) { return isLocalUrl(url) || Boolean(allowSubmit); }
+export function destructiveName(name) { return /delete|pay|buy|send|supprimer|payer|envoyer|حذف|دفع|إرسال/i.test(name || ''); }
 
 export { makeRunId, formatId, fingerprint };
 
@@ -247,56 +251,145 @@ async function gotoAndWait(page, url, wait) {
   return limits;
 }
 
-export async function probe({ url, axe = true, wait = { kind: "networkidle" }, rtlCapable = false, idPrefix = "P" }) {
+async function exerciseStates(page, env, vp, options, exercised) {
+  const emit = (ruleId, status, selector, state, message, extra = {}) => addEvidence(env, {kind:'state-check', ruleId, status, selector, state, viewport:vp, url:sanitizeUrl(page.url()), message, ...extra}, options.idPrefix);
+  const describe = el => el.id ? '#' + CSS.escape(el.id) : el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).map(CSS.escape).join('.') : '');
+  const interactive = page.locator('a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])');
+  const count = await interactive.count();
+  for (let i=0; i<Math.min(count, options.maxHover); i++) {
+    const el=interactive.nth(i); if (!await el.isVisible().catch(()=>false)) continue;
+    const before=await page.evaluate(measureInPage, {rtlCapable:options.rtlCapable});
+    await el.hover({timeout:1000}).catch(()=>{}); exercised.add('hover');
+    const after=await page.evaluate(measureInPage, {rtlCapable:options.rtlCapable});
+    for (const c of after.contrast) { const b=before.contrast.find(x=>x.selector===c.selector); if (b && b.ratio>=b.required && c.ratio<c.required) emit('hover-contrast','measured',c.selector,'hover',`Text contrast drops to ${c.ratio}:1 on hover.`, {before:b, after:c}); }
+  }
+  const beforeDisclosure=await page.evaluate(measureInPage,{rtlCapable:options.rtlCapable});
+  const opened=await page.evaluate(() => {const list=[...document.querySelectorAll('details:not([open])')];list.forEach(x => { x.open=true; });return list.length;});
+  if (opened) { exercised.add('disclosure'); const after=await page.evaluate(measureInPage,{rtlCapable:options.rtlCapable}); for(const c of after.contrast) if(c.ratio<c.required && !beforeDisclosure.contrast.some(b=>b.selector===c.selector)) emit('contrast','measured',c.selector,'disclosure',`Revealed text contrast is ${c.ratio}:1.`,{contrast:c}); }
+  const openers = page.locator(isLocalUrl(page.url()) ? 'button[type="button"], button:not([type]):not(form button), [aria-haspopup="dialog"]' : '[aria-haspopup="dialog"]');
+  for (let i=0, n=await openers.count(); i<n; i++) {
+    const opener=openers.nth(i); if (!await opener.isVisible().catch(()=>false)) continue;
+    const name=await opener.evaluate(el => [el.getAttribute('aria-label'),el.getAttribute('title'),el.value,el.textContent,...(el.getAttribute('aria-labelledby') || '').split(/\s+/).map(id=>document.getElementById(id)?.textContent),...[...el.querySelectorAll('img[alt]')].map(img=>img.alt)].filter(Boolean).join(' ')); if (destructiveName(name)) continue;
+    const submits=await opener.evaluate(e=>e.matches('button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]') && Boolean(e.form)); if (submits && !canSubmit(page.url(),options.allowSubmit)) continue;
+    const previous=await page.locator('[role="dialog"], dialog[open]').count();
+    await opener.click({timeout:1000}).catch(()=>{});
+    const dialog=page.locator('[role="dialog"]:visible, dialog[open]:visible').last();
+    if (!await dialog.count() || previous && !await dialog.isVisible()) continue;
+    exercised.add('dialog'); const dialogSelector=await dialog.evaluate(describe);
+    const trap = await page.evaluate(async selector => {
+      const box=document.querySelector(selector); if (!box || box.matches('[aria-modal="true"], dialog[open]')) return false;
+      const focusable='a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])';
+      const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0 && r.height>0 && s.visibility!=='hidden' && !e.disabled;};
+      return [...document.querySelectorAll(focusable)].some(e=>!box.contains(e) && visible(e));
+    }, dialogSelector);
+    if (trap) {
+      let stayed=true; const seen=new Set();
+      for(let k=0;k<60;k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(5); const state=await dialog.evaluate(el=>({inside:el.contains(document.activeElement),active:document.activeElement?.outerHTML})); if(!state.inside){stayed=false;break;} if(seen.has(state.active) && seen.size>=2) break; seen.add(state.active); }
+      if(stayed && seen.size>=2) emit('focus-trap','candidate',dialogSelector,'focus','Focus remained inside a non-modal container while other controls were available.');
+    }
+    await page.keyboard.press('Escape');
+    const remainsOpen=await dialog.isVisible().catch(()=>false);
+    if (remainsOpen) emit('escape-does-not-close','measured',dialogSelector,'dialog','Dialog remains visible after Escape.');
+    else await opener.click({timeout:1000}).catch(()=>{});
+    const cancel=dialog.getByRole('button',{name:/cancel|close|annuler|fermer|إلغاء|إغلاق/i}).first();
+    if (await cancel.count() && await cancel.isVisible().catch(()=>false)) {
+      const cancelName=await cancel.evaluate(el=>el.getAttribute('aria-label') || el.textContent || '');
+      if (!destructiveName(cancelName)) { const selector=await cancel.evaluate(describe); await cancel.click({timeout:1000}).catch(()=>{}); const restored=await opener.evaluate(el=>document.activeElement===el).catch(()=>false); if (!restored) emit('focus-not-restored','measured',selector,'dialog','Closing the dialog did not restore focus to the opener.'); }
+    }
+  }
+  if (canSubmit(page.url(), options.allowSubmit)) {
+    const forms=page.locator('form');
+    for (let i=0, n=await forms.count();i<n;i++) {
+      const form=forms.nth(i); const selector=await form.evaluate(el => 'form' + (el.id ? '#' + CSS.escape(el.id) : ''));
+      await form.evaluate(f => { for (const e of f.elements) if (['INPUT','TEXTAREA'].includes(e.tagName) && !['hidden','submit','button','checkbox','radio'].includes(e.type)) e.value=''; f.requestSubmit(); });
+      await page.waitForTimeout(500); exercised.add('empty-submit');
+      const details=await form.evaluate(f=>({invalid:[...f.querySelectorAll(':invalid')].map(e=>({selector:e.id ? '#'+e.id : e.tagName.toLowerCase(), error: Boolean(e.getAttribute('aria-describedby') || e.getAttribute('aria-errormessage') || e.nextElementSibling?.matches('[role="alert"], .error, [data-error]'))})),focused:document.activeElement?.id || null}));
+      if (details.invalid.some(x=>!x.error)) emit('empty-submit','measured',selector,'empty-submit','Empty form has invalid fields without an associated error message.',details);
+    }
+  }
+  const focusSeen=new Set();
+  for(let i=0;i<60;i++) {
+    await page.keyboard.press('Tab'); exercised.add('focus');
+    const focus = await page.evaluate(() => { const el=document.activeElement; if (!el || el===document.body) return null; const s=getComputedStyle(el); return {selector:el.id ? '#'+CSS.escape(el.id) : el.tagName.toLowerCase(), outline:s.outlineStyle+'|'+s.outlineWidth, shadow:s.boxShadow, border:s.borderColor}; });
+    if(!focus || focusSeen.has(focus.selector)) break; focusSeen.add(focus.selector);
+    const blurred=await page.evaluate(sel=>{const e=document.activeElement; e.blur(); const s=getComputedStyle(e); const x={outline:s.outlineStyle+'|'+s.outlineWidth,shadow:s.boxShadow,border:s.borderColor};e.focus();return x;},focus.selector);
+    if (focus.outline===blurred.outline && focus.shadow===blurred.shadow && focus.border===blurred.border) emit('no-visible-focus','candidate',focus.selector,'focus','Focus styling did not change the inspected properties.');
+  }
+}
+
+async function runFlow(page, env, vp, steps, options, exercised) {
+  for (const step of steps) {
+    if (!step || !['click','fill','press','hover','wait','capture'].includes(step.action)) throw new UsageError('Invalid flow action');
+    const target = step.selector ? page.locator(step.selector).first() : null;
+    if (step.action === 'click') { if (!target) throw new UsageError('Flow click needs selector'); const submits=await target.evaluate(e=>e.matches('button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]') && Boolean(e.form)); if(submits && !canSubmit(page.url(),options.allowSubmit)) throw new UsageError('Flow cannot submit on a non-local host without --allow-submit'); await target.click(); }
+    if (step.action === 'fill') { if (!target) throw new UsageError('Flow fill needs selector'); await target.fill(String(step.value ?? '')); }
+    if (step.action === 'press') { if (target) await target.press(step.key); else await page.keyboard.press(step.key); }
+    if (step.action === 'hover') { if (!target) throw new UsageError('Flow hover needs selector'); await target.hover(); }
+    if (step.action === 'wait') await page.waitForTimeout(Number(step.ms) || 0);
+    if (step.action === 'capture') {
+      const state=String(step.label || 'capture'); const m=await page.evaluate(measureInPage,{rtlCapable:options.rtlCapable});
+      let screenshot;
+      if(options.screenshots){ mkdirSync(options.screenshots,{recursive:true}); screenshot=resolve(options.screenshots,`${vp.name}-${state.replace(/[^a-z0-9_-]/gi,'_')}.png`); await page.screenshot({path:screenshot}); }
+      addEvidence(env,{kind:'flow-capture',status:'measured',ruleId:'probe:viewport',message:`Measurements at ${state}`,selector:state,viewport:vp,url:sanitizeUrl(page.url()),state,measurements:m,candidates:summarize(m),manualContrast:m.manualContrast,...(screenshot?{screenshot}: {})},options.idPrefix);
+      exercised.add(state);
+    }
+  }
+}
+
+export async function probe({ url, axe = true, wait = { kind: "networkidle" }, rtlCapable = false, idPrefix = "P", states, maxHover = 25, allowSubmit = false, flow, screenshots, viewports }) {
   const { chromium, AxeBuilder } = await loadDeps(axe);
   const browser = await chromium.launch();
-  const evidence = [];
   const runLimits = new Set();
-  const runId = makeRunId();
-  let n = 0;
+  const env = createEnvelope({tool:'lumeni dom_probe',target:sanitizeUrl(url),limits:LIMITS});
+  if (axe && !AxeBuilder) runLimits.add('@axe-core/playwright is unavailable; axe was not run.');
+  const exercised = new Set();
+  const viewportList = viewports ? viewports.split(',').map(s=>{ const m=/^(\d+)x(\d+)$/.exec(s); if(!m || !+m[1] || !+m[2]) throw new UsageError('Invalid --viewports'); return {name:s,width:+m[1],height:+m[2]}; }) : VIEWPORTS;
+  const flowData = flow ? JSON.parse(readFileSync(flow, 'utf8')) : null;
+  if (flowData && !Array.isArray(flowData.steps)) throw new UsageError('Flow must contain steps array');
   try {
-    for (const vp of VIEWPORTS) {
+    for (const vp of viewportList) {
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
       const page = await context.newPage();
+      if (!allowSubmit) await page.addInitScript(() => {
+        const local=()=>location.protocol==='file:' || (['http:','https:'].includes(location.protocol) && ['localhost','127.0.0.1'].includes(location.hostname));
+        document.addEventListener('submit',e=>{if(!local()){e.preventDefault();e.stopImmediatePropagation();}},true);
+        for(const name of ['submit','requestSubmit']) {const original=HTMLFormElement.prototype[name]; HTMLFormElement.prototype[name]=function(...args){if(local()) return original.apply(this,args);};}
+      });
       for (const l of await gotoAndWait(page, url, wait)) runLimits.add(l);
       const m = await page.evaluate(measureInPage, { rtlCapable });
       for (const l of buildLimits(m)) runLimits.add(`${vp.name}: ${l}`);
       const cleanUrl = sanitizeUrl(page.url());
       const entry = {
-        id: formatId(idPrefix, ++n),
         kind: "dom-measurement",
+        status: "measured", ruleId:"probe:viewport", message:`Measurements at ${vp.name}`, selector:vp.name, state:'initial',
         capturedAt: new Date().toISOString(),
         viewport: vp,
         url: cleanUrl,
         measurements: { lang: m.lang, dir: m.dir, rtlCapable: m.rtlCapable, scrollWidth: m.scrollWidth, clientWidth: m.clientWidth, overflowsHorizontally: m.overflowsHorizontally, interactiveCount: m.targets.length, physicalCssRules: m.physicalCssRules, physicalOffsets: m.physicalOffsets },
         candidates: summarize(m),
         manualContrast: m.manualContrast,
-        fingerprint: fingerprint({ kind: "dom-measurement", location: cleanUrl, selector: vp.name }),
+        axe: [],
       };
       if (AxeBuilder) {
         const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
         entry.axe = r.violations.map((v) => ({ rule: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 5).map((x) => ({ selector: x.target.join(" "), summary: x.failureSummary })) }));
       }
-      evidence.push(entry);
+      addEvidence(env, entry, idPrefix);
+      if (statesEnabled(page.url(), states)) await exerciseStates(page, env, vp, {idPrefix, rtlCapable, maxHover, allowSubmit}, exercised);
+      if (flowData) await runFlow(page, env, vp, flowData.steps, {idPrefix,rtlCapable,screenshots,allowSubmit}, exercised);
       await context.close();
     }
   } finally {
     await browser.close();
   }
-  return { schema_version: "1.0", tool: "lumeni dom_probe", runId, generatedAt: new Date().toISOString(), target: sanitizeUrl(url), limits: [...LIMITS, ...runLimits], evidence };
+  if (exercised.size) { env.limits = env.limits.filter(x=>!x.startsWith('Only the initial')); env.limits.push(`States exercised: ${[...exercised].join(', ')}.`); }
+  env.limits.push(...runLimits); return env;
 }
 
 const isMain = process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
-if (isMain) {
-  try {
+if (isMain) await runMain(async () => {
     const args = parseArgs(process.argv.slice(2));
-    const result = await probe({ url: normalizeUrl(args.url), axe: args.axe, wait: args.wait, rtlCapable: args.rtlCapable, idPrefix: args.idPrefix });
-    const json = JSON.stringify(result, null, 2);
-    if (args.out) writeFileSync(args.out, json + "\n");
-    else console.log(json);
-  } catch (e) {
-    console.error(String(e.message || e));
-    // Exit codes shared with Provenia: 2 usage, 3 missing dependency, 4 internal.
-    process.exitCode = e.message?.startsWith("MISSING_DEP") ? 3 : /^(Unknown argument|Invalid --wait|--url is required|--id-prefix)/.test(e.message || "") ? 2 : 4;
-  }
-}
+    if (!args.url) throw new UsageError('--url is required');
+    const result = await probe({ ...args, url: normalizeUrl(args.url) });
+    writeEnvelope(result, args.out);
+});
