@@ -2,6 +2,27 @@
 
 Versions follow [Semantic Versioning](https://semver.org/): a change to the audit rules or required outputs is a major or minor bump; wording and reference fixes are patches. Tag each release.
 
+## 5.0.0
+
+Lumeni becomes a skill with three modes and a measuring toolkit. Phases 1 to 4 of the 5.0 plan. Everything in 5.0.0-alpha.1 stays, plus:
+
+### Added
+- `static_audit.mjs`: 34 rules for web, Next.js and React Native/Expo (needs the optional `@babel/parser`), with `--changed` for pull requests.
+- `copy_lint.mjs`: 13 rules for Arabic, French and English locale files (placeholders, plural categories, Arabic punctuation and digits, French spacing, suspect phrases, error wording, length risk).
+- `dom_probe` v2: interaction checks (visible focus, dialog focus trap, Escape, focus return, empty submit, hover contrast), `--states`, `--flow`, `--screenshots`, local-host gating for submits and state checks, and a skip list for controls named delete, pay, buy or send.
+- `to_sarif.mjs`, `lumeni_diff.mjs` (fixed, stillFailing, new, notRechecked; "fixed" needs a re-check), `merge_axe.mjs`.
+- References: stacks (Next.js, React Native/Expo, web generic, native other), build states and anti-slop lists, language pack (natural copy, RTL and BiDi, Arabic, French, English), low-end Android and weak-network context. 29 new sources.
+- Bench: bad and clean-twin fixtures for web, Next.js, Expo and copy; adapters per tool; results committed in `bench/results/`.
+- `docs/ARCHITECTURE.md`, a Ship-check example, and a GitHub Actions example that uploads SARIF.
+
+### Changed
+- Envelopes from `static_audit` and `copy_lint` carry `scope` (`["."]` for a full run, the changed files with `--changed`) so `lumeni_diff` can tell what was re-checked.
+- `references/tooling.md` documents every script and its flags.
+
+### Notes
+- Arabic and French copy rules, examples and the currency display defaults were drafted with AI help and are marked for native-speaker review.
+- Paid LLM evaluations and native FR/AR READMEs move to 5.1.
+
 ## 5.0.0-alpha.1
 
 Phase 2 of the 5.0 plan: new layout, router and contracts. Audit rules unchanged (moved, not rewritten).

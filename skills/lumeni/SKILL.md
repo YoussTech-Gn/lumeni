@@ -3,7 +3,7 @@ name: lumeni
 description: UI/UX quality floor and evidence-based audit for web and mobile. Use while building or changing UI, before merging UI changes, or to audit an existing product. Covers Next.js, React Native/Expo and generic web; accessibility; Arabic/French/English RTL/LTR and natural copy; low-end Android and West African contexts. Not a WCAG certification.
 license: MIT
 metadata:
-  version: "5.0.0-alpha.1"
+  version: "5.0.0"
 ---
 
 # Lumeni: UI quality floor and UX audit

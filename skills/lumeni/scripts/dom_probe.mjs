@@ -14,7 +14,6 @@ import { createEnvelope, addEvidence, writeEnvelope, runMain, UsageError } from 
 import { parseFlags } from "./lib/args.mjs";
 
 // Names usable as probe:<check> in build/guardrails.md (see docs/CONTRACTS.md §6).
-// Checks marked 5.0 are planned for dom_probe v2.
 export const CHECKS = Object.freeze(["targets", "contrast", "placeholder-contrast", "manual-contrast", "physical-css", "physical-offset", "overflow", "axe", "no-visible-focus", "focus-trap", "escape-does-not-close", "focus-not-restored", "empty-submit", "hover-contrast"]);
 
 export const VIEWPORTS = [

@@ -935,6 +935,7 @@ export function lint({ root, locales = "auto", base = "en", glossary = null } = 
     extra: { locales: [...codes].sort(), base: baseCode },
     limits,
   });
+  env.scope = ["."];
   for (const f of findings) {
     const rule = RULE_BY_ID.get(f.ruleId);
     addEvidence(env, {

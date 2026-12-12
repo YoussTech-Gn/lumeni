@@ -41,11 +41,17 @@ If the agent cannot operate the app, a short recording of the journey, a screens
 | **Suggested change** | Label $48 as “Was” and $36 as “Now.” Give the current price more visual weight. |
 | **How to verify it** | Show the revised page to a shopper. Before they open the cart, ask what this item costs today and what tells them so. |
 
-Lumeni works at three capability tiers and says which one it used: evidence only (screenshots, recordings), static code, or a live runtime. With a browser and the optional [measurement script](skills/lumeni/references/tooling.md) it can also record computed contrast, target sizes, reflow and automated accessibility results. Without one, it reports what it could not measure and never invents a number.
+Lumeni has three modes. **Audit** reviews an existing product. **Build** gives your agent guardrails while it writes new UI, with Next.js, React Native/Expo and plain web stacks and Arabic, French and English copy rules. **Ship-check** reviews a pull request and reports only what the change touched. See a sample: [Ship-check on an Expo app and its copy](examples/ship-check-expo-and-copy.md).
+
+Lumeni works at three capability tiers and says which one it used: evidence only (screenshots, recordings), static code, or a live runtime. With source code it runs [static checks](skills/lumeni/references/tooling.md) (34 rules for web, Next.js and React Native/Expo) and a copy linter for Arabic, French and English locale files. With a browser it can also record computed contrast, target sizes, reflow, focus and dialog behavior, and axe results. Results can be exported as SARIF for GitHub code scanning; a [workflow example](examples/ci/lumeni-ship-check.yml) is included. Without one, it reports what it could not measure and never invents a number.
 
 The skill draws on [published research and design guidance](skills/lumeni/references/core/sources.md) to choose what to inspect. Each finding points back to evidence from your product. With a screenshot, it can review visible wording and layout. A recording or test session lets it follow what happens after a tap.
 
 See a complete short report: [Quick audit of the booking fixture](examples/reservation-quick-audit.md).
+
+## How well do the checks work?
+
+The maintainers run every check against fixtures with known problems and a clean twin of each. On 2026-12-12 all 11 fixture sets passed with every expected finding reported and no false report on the clean twins ([results](bench/results/2026-12-12.json)). These fixtures are constructed to test the rules, so read the result as "the checks do what they say", not as an accuracy score on real apps. Read how the pieces fit in the [architecture notes](docs/ARCHITECTURE.md).
 
 ## Choose the size of the review
 

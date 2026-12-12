@@ -7,11 +7,11 @@ Maintainer document (not installed). Every script and every agent working on Lum
 Written by every script through [`lib/evidence.mjs`](../skills/lumeni/scripts/lib/evidence.mjs) (`createEnvelope`, `addEvidence`, `writeEnvelope`). Never hand-build the object.
 
 ```json
-{ "schema_version": "2.0", "tool": "lumeni static_audit", "version": "5.0.0-alpha.1", "runId": "2026-12-12T03:25:08.364Z-6190fe",
+{ "schema_version": "2.0", "tool": "lumeni static_audit", "version": "5.0.0", "runId": "2026-12-12T03:25:08.364Z-6190fe",
   "generatedAt": "ISO time", "target": "root dir or URL", "limits": ["what was not checked"], "evidence": [] }
 ```
 
-`schema_version`, `tool`, `version`, `generatedAt`, `target` and `limits` are shared with Provenia and Kinetia. Tools may add top-level keys (`root`, `stack`, `rtlCapable`, `locales`) between `target` and `limits`.
+`schema_version`, `tool`, `version`, `generatedAt`, `target` and `limits` are shared with Provenia and Kinetia. Tools may add top-level keys (`root`, `stack`, `rtlCapable`, `locales`, `scope`) between `target` and `limits`. `scope` lists what the run re-read: `["."]` for the whole root, or the `--changed` files. `lumeni_diff` reports a finding as fixed only when its location is inside the `scope` of the newer run.
 
 ## 2. Evidence entry
 

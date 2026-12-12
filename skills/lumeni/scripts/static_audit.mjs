@@ -41,6 +41,7 @@ export async function audit({ root, stack = "auto", rtlCapable = "auto", changed
   if (files.length > maxFiles) { files.length = maxFiles; env.limits.push(`File cap reached: only ${maxFiles} files were inspected.`); }
   const normalized = changed.map((f) => (isAbsolute(f) ? relative(abs, f) : f).replace(/\\/g, "/").replace(/^\.\//, ""));
   const changedSet = new Set(normalized);
+  env.scope = normalized.length ? normalized : ["."];
   const ctx = { root: abs, stack: actualStack, rtlCapable: env.rtlCapable, locales, i18nLibs: detectI18nLibrary(abs), files, changed: normalized, parsed: new Map() };
   const modules = [style, ...(["expo", "rn"].includes(actualStack) ? [rn] : [web, ...(actualStack === "nextjs" ? [nextjs] : [])])];
   ctx.hasReducedMotion = files.some((file) => {

@@ -19,7 +19,7 @@ function rechecked(entry, after) {
   if (!loc) return false;
   const scope = after.scope;
   const scopes = Array.isArray(scope) ? scope : typeof scope === 'string' ? [scope] : [];
-  if (scopes.some(s => { const n = normalizeLocation(s); return n && (loc === n || loc.startsWith(n.endsWith('/') ? n : n + '/')); })) return true;
+  if (scopes.some(s => { const n = normalizeLocation(s); return n && (n === '.' ? !/^[a-z][a-z0-9+.-]*:\/\//i.test(loc) : (loc === n || loc.startsWith(n.endsWith('/') ? n : n + '/'))); })) return true;
   const exercised = (after.limits || []).find(x => x.startsWith('States exercised:')) || '';
   if (entry.state && entry.state !== 'initial' && !exercised.split(/[,:.]/).map(s=>s.trim()).includes(entry.state)) return false;
   return (after.evidence || []).some(e => e.kind === 'dom-measurement' && e.url && normalizeLocation(e.url) === loc && (!entry.viewport || JSON.stringify(e.viewport) === JSON.stringify(entry.viewport)));
