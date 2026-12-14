@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "tool": "lumeni dom_probe",
+  "version": "5.0.0",
+  "runId": "2026-12-14T09:00:00.000Z-hero",
+  "generatedAt": "2026-12-14T09:00:00.000Z",
+  "target": "bench/fixtures/web/gradient-hero.html",
+  "limits": [
+    "No screen reader (VoiceOver, TalkBack, NVDA) was run.",
+    "No real device or throttled network was used.",
+    "Automated rules find only a subset of accessibility issues.",
+    "States exercised: focus.",
+    "reflow-320: 2 text element(s) sit on a background image, gradient, translucent ancestor or unknown background; contrast needs manual measurement (see manualContrast).",
+    "mobile-412: 2 text element(s) sit on a background image, gradient, translucent ancestor or unknown background; contrast needs manual measurement (see manualContrast).",
+    "desktop-1440: 2 text element(s) sit on a background image, gradient, translucent ancestor or unknown background; contrast needs manual measurement (see manualContrast)."
+  ],
+  "evidence": [
+    {
+      "id": "P-01",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at reflow-320",
+      "selector": "reflow-320",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/gradient-hero.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflowsHorizontally": false,
+        "interactiveCount": 0,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [
+        {
+          "selector": "h1#hero-title",
+          "reason": "background-image"
+        },
+        {
+          "selector": "p#hero-sub",
+          "reason": "background-image"
+        }
+      ],
+      "axe": [],
+      "fingerprint": "a6094ad569869e3748c1bc8969097c8d3613b28b"
+    },
+    {
+      "id": "P-02",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at mobile-412",
+      "selector": "mobile-412",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/gradient-hero.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "overflowsHorizontally": false,
+        "interactiveCount": 0,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [
+        {
+          "selector": "h1#hero-title",
+          "reason": "background-image"
+        },
+        {
+          "selector": "p#hero-sub",
+          "reason": "background-image"
+        }
+      ],
+      "axe": [],
+      "fingerprint": "f1ea5d6230a4b770fa73ba11479b084b06b00f52"
+    },
+    {
+      "id": "P-03",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at desktop-1440",
+      "selector": "desktop-1440",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/gradient-hero.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowsHorizontally": false,
+        "interactiveCount": 0,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [
+        {
+          "selector": "h1#hero-title",
+          "reason": "background-image"
+        },
+        {
+          "selector": "p#hero-sub",
+          "reason": "background-image"
+        }
+      ],
+      "axe": [],
+      "fingerprint": "32ffd9d321c3feb63c637370ce2cf2ce144d154a"
+    }
+  ]
+}
