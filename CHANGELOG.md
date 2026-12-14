@@ -10,7 +10,7 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the audi
 - `to_sarif` and `lumeni_diff` accept Kinetia `interrupt_probe` 1.0 reports directly (FAIL becomes `kinetia:<check>`).
 - Guardrail LUM-STATE-03 (writes never lose user input) with `build/states.md` §4: no-flash loading, optimistic rollback, unsaved changes and expired sessions, offline writes. Offline write queue in `contexts/low-end-android-and-network.md`; URL as state and scroll restoration in `stacks/nextjs.md` and `stacks/web-generic.md`; scroll containment for dialogs; deep links in `stacks/react-native-expo.md`. 18 sources (M15 to M17, P41 to P55).
 - Maintainers: `tools/validate_sarif.mjs` with the vendored OASIS SARIF 2.1.0 schema, run in CI; a copy precision corpus (`evals/copy/`, 204 keys in en, fr and ar) and its first result; frozen probe envelopes with golden SARIF and diff tests; integration tests proving the probe neither submits forms nor clicks destructive controls on a non-local host; `docs/research/5.1-thumb-zone-and-primary-cta.md`.
-- `docs/CONTRACTS.md`: accepted inputs (§1a), 5.1 ownership (§8a) and which skill owns which finding when Lumeni, Provenia and Kinetia run together (§8b).
+- `docs/CONTRACTS.md`: accepted inputs (§1a), a module map (§8) and which skill owns which finding when Lumeni, Provenia and Kinetia run together (§8a).
 
 ### Fixed
 - `to_sarif` and `lumeni_diff` now read probe results: targets, contrast, placeholder contrast, manual contrast, overflow, physical CSS and axe results inside each viewport measurement become one finding per element, viewport and state. Before, SARIF carried one "Measurements at ..." note per viewport and the diff ignored these checks.
