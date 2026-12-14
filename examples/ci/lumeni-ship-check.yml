@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Get Lumeni
-        run: git clone --depth 1 https://github.com/YoussTech-Gn/lumeni.git "$RUNNER_TEMP/lumeni"
+        run: git clone --depth 1 https://github.com/YoussTech-Gn/lumeni-ux.git "$RUNNER_TEMP/lumeni"
       - name: Install the parser
         run: cd "$RUNNER_TEMP/lumeni/skills/lumeni/scripts" && npm ci
       - name: Static audit on changed files

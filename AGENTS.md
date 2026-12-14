@@ -6,7 +6,7 @@
 
 ## Installation
 
-The upstream package is [YoussTech-Gn/lumeni](https://github.com/YoussTech-Gn/lumeni) (MIT). The audit itself uses Markdown and relative links. No package installation, API key or vendor runtime is required.
+The upstream package is [YoussTech-Gn/lumeni-ux](https://github.com/YoussTech-Gn/lumeni-ux) (MIT). The audit itself uses Markdown and relative links. No package installation, API key or vendor runtime is required.
 
 1. When the user requests installation, download or clone the repository into an authorized directory. If your host has a documented skills directory, use its supported installation procedure. Otherwise use a project folder such as `skills/lumeni/`.
 2. Install only [skills/lumeni/](skills/lumeni/) and preserve its tree. The entry point is [skills/lumeni/SKILL.md](skills/lumeni/SKILL.md), a router; its references are in [skills/lumeni/references/](skills/lumeni/references/) and its optional scripts in `skills/lumeni/scripts/`. [bench/](bench/), [evals/](evals/), [docs/](docs/), [tools/](tools/) and [examples/](examples/) are for maintainers and must not be installed: `bench/answers/` holds expected results.
