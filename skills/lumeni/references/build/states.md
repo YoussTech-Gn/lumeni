@@ -1,6 +1,6 @@
 # UI states
 
-Load in Build mode with [guardrails](guardrails.md) (LUM-STATE-01 and LUM-STATE-02) and the stack file. Every data-driven or permission-gated view handles the states below explicitly instead of falling through to a blank screen or a false empty message.
+Load in Build mode with [guardrails](guardrails.md) (LUM-STATE-01, LUM-STATE-02 and LUM-STATE-03) and the stack file. Every data-driven or permission-gated view handles the states below explicitly instead of falling through to a blank screen or a false empty message.
 
 ## 1. Required states and what each must show
 

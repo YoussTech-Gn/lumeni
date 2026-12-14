@@ -6,13 +6,13 @@ Load with [guardrails](../build/guardrails.md) for any web framework without a d
 
 - **Native controls and accessible names.** Use `<button>` for actions and `<a href>` for navigation instead of clickable `<div>` or `<span>` elements. Give every icon-only button or link an accessible name (`aria-label` or visually hidden text), and structure pages with one `<main>`, landmarks and an ordered heading hierarchy [W01]. Run `eslint-plugin-jsx-a11y` if the project already uses ESLint.
   Why: non-semantic handlers and unnamed icons are invisible or unusable with keyboards and screen readers.
-  Check: `static_audit:web:icon-only-name`, `probe:axe`
+  Check: `static_audit:web:icon-only-name`, `static_audit:web:div-onclick`, `probe:axe`
 
 ## 2. Forms and validation
 
 - **Visible labels and actionable errors.** Pair every input with a visible `<label for>` (or a wrapping `<label>`); never use `placeholder` as the only label. Place field errors inline next to the input, associate them with `aria-describedby`, and prevent double submits during pending requests. Measure placeholder contrast too [W03].
   Why: placeholder labels disappear as soon as typing starts and low-contrast hints are unreadable.
-  Check: `static_audit:web:placeholder-as-label`, `probe:empty-submit`, `probe:placeholder-contrast`
+  Check: `static_audit:web:placeholder-as-label`, `static_audit:web:paste-blocked`, `probe:empty-submit`, `probe:error-not-announced`, `probe:placeholder-contrast`
 
 ## 3. Keyboard, focus and dialogs
 
