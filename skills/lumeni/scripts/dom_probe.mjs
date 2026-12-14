@@ -14,7 +14,7 @@ import { createEnvelope, addEvidence, writeEnvelope, runMain, UsageError } from 
 import { parseFlags } from "./lib/args.mjs";
 
 // Names usable as probe:<check> in build/guardrails.md (see docs/CONTRACTS.md §6).
-export const CHECKS = Object.freeze(["targets", "contrast", "placeholder-contrast", "manual-contrast", "physical-css", "physical-offset", "overflow", "axe", "no-visible-focus", "focus-trap", "escape-does-not-close", "focus-not-restored", "empty-submit", "hover-contrast"]);
+export const CHECKS = Object.freeze(["targets", "contrast", "placeholder-contrast", "manual-contrast", "physical-css", "physical-offset", "overflow", "axe", "no-visible-focus", "focus-trap", "escape-does-not-close", "focus-not-restored", "empty-submit", "hover-contrast", "error-not-announced", "primary-cta-count"]);
 
 export const VIEWPORTS = [
   { name: "reflow-320", width: 320, height: 568 },
@@ -30,6 +30,11 @@ const LIMITS = [
 ];
 
 export const WAIT_TIMEOUT_MS = 15000;
+// A dialog that opens on the next frame, and a focus trap that pulls focus back
+// in a later turn (focusout + setTimeout). Poll; do not sleep a fixed gap.
+const DIALOG_APPEAR_MS = 100;
+const FOCUS_SETTLE_MS = 400;
+export const NO_PRIMARY_SIGNAL = "primary-cta-count: no primary-button signal found";
 
 export function parseWait(value) {
   if (["load", "domcontentloaded", "networkidle"].includes(value)) return { kind: value };
@@ -250,6 +255,138 @@ async function gotoAndWait(page, url, wait) {
   return limits;
 }
 
+// After Tab, focus may leave and be pulled back on a later turn. Poll until it is
+// inside the dialog and stable for two frames, or until the budget ends while it stays outside.
+async function focusAfterTab(page, dialogSelector) {
+  await page.evaluate(() => { window.__lumeniFocus = null; });
+  await page.keyboard.press("Tab");
+  try {
+    await page.waitForFunction((selector) => {
+      const box = document.querySelector(selector);
+      const active = document.activeElement;
+      const inside = Boolean(box && active && box.contains(active));
+      const key = inside ? `in:${active.outerHTML || ""}` : "out";
+      const slot = window.__lumeniFocus || (window.__lumeniFocus = { key: "", n: 0 });
+      if (slot.key !== key) { slot.key = key; slot.n = 1; return false; }
+      slot.n += 1;
+      if (!inside) return false;
+      return slot.n >= 2;
+    }, dialogSelector, { timeout: FOCUS_SETTLE_MS, polling: "raf" });
+  } catch { /* focus stayed outside the dialog for the whole budget */ }
+  return page.evaluate((selector) => {
+    const box = document.querySelector(selector);
+    const active = document.activeElement;
+    const inside = Boolean(box && active && box.contains(active));
+    return { inside, active: inside && active ? (active.outerHTML || "") : "" };
+  }, dialogSelector);
+}
+
+// Runs in the page. Records visible text, then clears fields and submits.
+function snapshotAndSubmit(form) {
+  const shown = (el) => {
+    const s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
+  const text = new Map();
+  for (const el of document.querySelectorAll("body *")) {
+    if (!shown(el)) continue;
+    const t = ownText(el);
+    if (t) text.set(el, t);
+  }
+  form.__lumeniPre = new Set(document.querySelectorAll("*"));
+  form.__lumeniText = text;
+  for (const e of form.elements) if (["INPUT", "TEXTAREA"].includes(e.tagName) && !["hidden", "submit", "button", "checkbox", "radio"].includes(e.type)) e.value = "";
+  form.requestSubmit();
+}
+
+// Runs in the page after the existing post-submit wait.
+function readSubmitResult(form) {
+  const shown = (el) => {
+    const s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
+  const pre = form.__lumeniPre || new Set();
+  const before = form.__lumeniText || new Map();
+  const near = (el) => {
+    if (form.contains(el)) return true;
+    const sib = form.nextElementSibling;
+    if (sib && (el === sib || sib.contains(el))) return true;
+    for (const field of form.querySelectorAll(":invalid")) {
+      const ids = `${field.getAttribute("aria-describedby") || ""} ${field.getAttribute("aria-errormessage") || ""}`.trim().split(/\s+/);
+      for (const id of ids) {
+        if (!id) continue;
+        const ref = document.getElementById(id);
+        if (ref && (ref === el || ref.contains(el))) return true;
+      }
+    }
+    return false;
+  };
+  const announced = (el) => {
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const role = (n.getAttribute("role") || "").toLowerCase();
+      if (role === "alert") return true;
+      const live = (n.getAttribute("aria-live") || "").toLowerCase();
+      if ((role === "status" || live === "polite" || live === "assertive") && pre.has(n)) return true;
+    }
+    const active = document.activeElement;
+    const first = form.querySelector(":invalid");
+    if (first && active === first) {
+      const ids = `${first.getAttribute("aria-describedby") || ""} ${first.getAttribute("aria-errormessage") || ""}`.trim().split(/\s+/);
+      for (const id of ids) {
+        if (!id) continue;
+        const ref = document.getElementById(id);
+        if (ref && (ref === el || ref.contains(el) || el.contains(ref))) return true;
+      }
+    }
+    if (active && active !== document.body && active !== document.documentElement && (active === el || active.contains(el)) && !active.matches("input, textarea, select, button, a")) return true;
+    return false;
+  };
+  const newcomers = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (!shown(el)) continue;
+    const t = ownText(el);
+    if (!t || before.get(el) === t || !near(el)) continue;
+    newcomers.push({ el, t });
+  }
+  const inner = newcomers.filter((item) => !newcomers.some((other) => other.el !== item.el && item.el.contains(other.el)));
+  const unannounced = inner.filter((item) => !announced(item.el)).map((item) => item.t);
+  delete form.__lumeniPre;
+  delete form.__lumeniText;
+  return {
+    invalid: [...form.querySelectorAll(":invalid")].map((e) => ({ selector: e.id ? "#" + e.id : e.tagName.toLowerCase(), error: Boolean(e.getAttribute("aria-describedby") || e.getAttribute("aria-errormessage") || e.nextElementSibling?.matches('[role="alert"], .error, [data-error]')) })),
+    focused: document.activeElement?.id || null,
+    unannounced,
+  };
+}
+
+// Explicit primary signals only. Runs in the page against the initial viewport.
+function primaryCtaInPage() {
+  const shown = (el) => {
+    const s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  };
+  const excluded = (el) => Boolean(el.closest('header, nav, [role="banner"], [role="toolbar"], table'));
+  const describe = (el) => el.id ? "#" + CSS.escape(el.id) : el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).map(CSS.escape).join(".") : "");
+  const found = new Set();
+  for (const el of document.querySelectorAll('[data-variant="primary"], [data-primary], .btn-primary, .button--primary')) {
+    if (shown(el) && !excluded(el)) found.add(el);
+  }
+  for (const form of document.querySelectorAll("form")) {
+    const submits = [...form.querySelectorAll('button[type="submit"]')].filter((el) => !excluded(el));
+    if (submits.length === 1 && shown(submits[0])) found.add(submits[0]);
+  }
+  return { selectors: [...found].map(describe) };
+}
+
 async function exerciseStates(page, env, vp, options, exercised) {
   const emit = (ruleId, status, selector, state, message, extra = {}) => addEvidence(env, {kind:'state-check', ruleId, status, selector, state, viewport:vp, url:sanitizeUrl(page.url()), message, ...extra}, options.idPrefix);
   const describe = el => el.id ? '#' + CSS.escape(el.id) : el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).map(CSS.escape).join('.') : '');
@@ -270,10 +407,10 @@ async function exerciseStates(page, env, vp, options, exercised) {
     const opener=openers.nth(i); if (!await opener.isVisible().catch(()=>false)) continue;
     const name=await opener.evaluate(el => [el.getAttribute('aria-label'),el.getAttribute('title'),el.value,el.textContent,...(el.getAttribute('aria-labelledby') || '').split(/\s+/).map(id=>document.getElementById(id)?.textContent),...[...el.querySelectorAll('img[alt]')].map(img=>img.alt)].filter(Boolean).join(' ')); if (destructiveName(name)) continue;
     const submits=await opener.evaluate(e=>e.matches('button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]') && Boolean(e.form)); if (submits && !canSubmit(page.url(),options.allowSubmit)) continue;
-    const previous=await page.locator('[role="dialog"], dialog[open]').count();
     await opener.click({timeout:1000}).catch(()=>{});
     const dialog=page.locator('[role="dialog"]:visible, dialog[open]:visible').last();
-    if (!await dialog.count() || previous && !await dialog.isVisible()) continue;
+    const opened = await dialog.isVisible().catch(() => false) || await dialog.waitFor({ state: 'visible', timeout: DIALOG_APPEAR_MS }).then(() => true).catch(() => false);
+    if (!opened) continue;
     exercised.add('dialog'); const dialogSelector=await dialog.evaluate(describe);
     const trap = await page.evaluate(async selector => {
       const box=document.querySelector(selector); if (!box || box.matches('[aria-modal="true"], dialog[open]')) return false;
@@ -283,7 +420,12 @@ async function exerciseStates(page, env, vp, options, exercised) {
     }, dialogSelector);
     if (trap) {
       let stayed=true; const seen=new Set();
-      for(let k=0;k<60;k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(5); const state=await dialog.evaluate(el=>({inside:el.contains(document.activeElement),active:document.activeElement?.outerHTML})); if(!state.inside){stayed=false;break;} if(seen.has(state.active) && seen.size>=2) break; seen.add(state.active); }
+      for (let k = 0; k < 60; k++) {
+        const state = await focusAfterTab(page, dialogSelector);
+        if (!state.inside) { stayed = false; break; }
+        if (state.active && seen.has(state.active) && seen.size >= 2) break;
+        if (state.active) seen.add(state.active);
+      }
       if(stayed && seen.size>=2) emit('focus-trap','candidate',dialogSelector,'focus','Focus remained inside a non-modal container while other controls were available.');
     }
     await page.keyboard.press('Escape');
@@ -300,10 +442,11 @@ async function exerciseStates(page, env, vp, options, exercised) {
     const forms=page.locator('form');
     for (let i=0, n=await forms.count();i<n;i++) {
       const form=forms.nth(i); const selector=await form.evaluate(el => 'form' + (el.id ? '#' + CSS.escape(el.id) : ''));
-      await form.evaluate(f => { for (const e of f.elements) if (['INPUT','TEXTAREA'].includes(e.tagName) && !['hidden','submit','button','checkbox','radio'].includes(e.type)) e.value=''; f.requestSubmit(); });
+      await form.evaluate(snapshotAndSubmit);
       await page.waitForTimeout(500); exercised.add('empty-submit');
-      const details=await form.evaluate(f=>({invalid:[...f.querySelectorAll(':invalid')].map(e=>({selector:e.id ? '#'+e.id : e.tagName.toLowerCase(), error: Boolean(e.getAttribute('aria-describedby') || e.getAttribute('aria-errormessage') || e.nextElementSibling?.matches('[role="alert"], .error, [data-error]'))})),focused:document.activeElement?.id || null}));
-      if (details.invalid.some(x=>!x.error)) emit('empty-submit','measured',selector,'empty-submit','Empty form has invalid fields without an associated error message.',details);
+      const details=await form.evaluate(readSubmitResult);
+      if (details.invalid.some(x=>!x.error)) emit('empty-submit','measured',selector,'empty-submit','Empty form has invalid fields without an associated error message.',{invalid:details.invalid, focused:details.focused});
+      if (details.unannounced.length) emit('error-not-announced','candidate',selector,'empty-submit','An error appeared after submit but is not in a live region and focus did not move to it.',{details:{texts:details.unannounced.slice(0,5)}});
     }
   }
   const focusSeen=new Set();
@@ -335,10 +478,11 @@ async function runFlow(page, env, vp, steps, options, exercised) {
   }
 }
 
-export async function probe({ url, axe = true, wait = { kind: "networkidle" }, rtlCapable = false, idPrefix = "P", states, maxHover = 25, allowSubmit = false, flow, screenshots, viewports }) {
+export async function probe({ url, axe = true, wait = { kind: "networkidle" }, rtlCapable = false, idPrefix = "P", states, maxHover = 25, allowSubmit = false, flow, screenshots, viewports, launchOptions }) {
   const { chromium, AxeBuilder } = await loadDeps(axe);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(launchOptions);
   const runLimits = new Set();
+  let sawPrimarySignal = false;
   const env = createEnvelope({tool:'lumeni dom_probe',target:sanitizeUrl(url),limits:LIMITS});
   if (axe && !AxeBuilder) runLimits.add('@axe-core/playwright is unavailable; axe was not run.');
   const exercised = new Set();
@@ -374,6 +518,9 @@ export async function probe({ url, axe = true, wait = { kind: "networkidle" }, r
         entry.axe = r.violations.map((v) => ({ rule: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 5).map((x) => ({ selector: x.target.join(" "), summary: x.failureSummary })) }));
       }
       addEvidence(env, entry, idPrefix);
+      const primary = await page.evaluate(primaryCtaInPage);
+      if (primary.selectors.length > 1) addEvidence(env, { kind: 'state-check', ruleId: 'primary-cta-count', status: 'candidate', selector: primary.selectors[0], state: 'initial', viewport: vp, url: cleanUrl, message: `This view has ${primary.selectors.length} controls marked as the primary action.`, details: { selectors: primary.selectors } }, idPrefix);
+      if (primary.selectors.length > 0) sawPrimarySignal = true;
       if (statesEnabled(page.url(), states)) await exerciseStates(page, env, vp, {idPrefix, rtlCapable, maxHover, allowSubmit}, exercised);
       if (flowData) await runFlow(page, env, vp, flowData.steps, {idPrefix,rtlCapable,screenshots,allowSubmit}, exercised);
       await context.close();
@@ -382,6 +529,7 @@ export async function probe({ url, axe = true, wait = { kind: "networkidle" }, r
     await browser.close();
   }
   if (exercised.size) { env.limits = env.limits.filter(x=>!x.startsWith('Only the initial')); env.limits.push(`States exercised: ${[...exercised].join(', ')}.`); }
+  if (!sawPrimarySignal) runLimits.add(NO_PRIMARY_SIGNAL);
   env.limits.push(...runLimits); return env;
 }
 

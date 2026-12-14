@@ -1,0 +1,9 @@
+{
+  "fixture": "bench/fixtures/web/primary-header.html",
+  "tool": "dom_probe",
+  "expected": [],
+  "mustNotReport": [
+    { "ruleOrCheck": "primary-cta-count", "locator": "*" },
+    { "ruleOrCheck": "error-not-announced", "locator": "*" }
+  ]
+}

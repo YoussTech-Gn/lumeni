@@ -1,0 +1,15 @@
+{
+  "fixture": "bench/fixtures/web/form-error-silent.html",
+  "tool": "dom_probe",
+  "expected": [
+    {
+      "ruleOrCheck": "error-not-announced",
+      "locator": "form#signup",
+      "note": "Submit injects error text into a plain div"
+    }
+  ],
+  "mustNotReport": [
+    { "ruleOrCheck": "empty-submit", "locator": "*" },
+    { "ruleOrCheck": "primary-cta-count", "locator": "*" }
+  ]
+}
