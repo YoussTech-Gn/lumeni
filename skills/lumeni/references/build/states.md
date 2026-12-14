@@ -39,3 +39,18 @@ Never initialize list state as `items = []` and render the empty state whenever 
   Check: `static_audit:rn:state-branches`, `manual:verify ListEmptyComponent does not render while isLoading is true`
 - **Generic web.** Mark loading regions with `aria-busy="true"` and announce state changes (loaded counts, inline errors, offline transitions) through `aria-live="polite"` (`assertive` only for urgent errors). Keep retry controls keyboard-focusable.
   Check: `manual:inspect aria-busy and aria-live during loading-to-error and retry transitions`
+
+## 4. Writes, waits and interruptions
+
+- **No-flash loading.** Responses under 0.1 s feel instant and delays under 1.0 s normally need no special indicator [M15]. Delay showing a spinner or skeleton (for example 200–300 ms, *Judgment*) and, once shown, keep it visible for a minimum time (300–500 ms, *Judgment*) so fast loads do not flicker [P42]. On React transitions, wrap non-urgent updates in `startTransition` so already-revealed content stays visible instead of flashing back to a `<Suspense>` fallback [P41].
+  Why: sub-second spinner flashes make fast screens feel janky and unstable.
+  Check: `manual:test a 100 ms and a 400 ms response and verify fast loads do not flash a spinner and shown indicators hold cleanly`
+- **Optimistic updates with rollback.** Update the UI ahead of the server only for reversible, likely-to-succeed actions (likes, bookmarks, toggles); never for payments, transfers or deletions. On failure, restore the previous state and say what failed next to the item. For React `useOptimistic`, see [Next.js forms](../stacks/nextjs.md#3-forms).
+  Why: unrolled-back optimistic states mislead users into thinking failed writes succeeded.
+  Check: `manual:force an optimistic write to fail and verify the item reverts with an inline error`
+- **Unsaved changes and expired sessions.** Warn before leaving a dirty form: on the web, attach `beforeunload` only while unsaved changes exist (noting mobile browsers fire it unreliably) [P43] and add a router guard such as React Router `useBlocker` [P44]; on mobile, use React Navigation `usePreventRemove` or `beforeRemove` [P45]. If a session expires mid-write, re-authenticate without discarding the form input (*Judgment*).
+  Why: accidental navigation or token expiry wipes out completed work.
+  Check: `manual:edit a form, trigger Back or tab close to verify the warning, and expire the session before submit to confirm input survives re-auth`
+- **Offline writes.** Queue offline mutations locally, show per-item sync status and surface conflicts on reconnect; see [Offline and retries](../contexts/low-end-android-and-network.md#offline-and-retries).
+  Why: dropping writes offline forces users on unstable networks to redo tasks.
+  Check: `manual:submit a write offline, reconnect and verify queued status, retry and conflict handling`
