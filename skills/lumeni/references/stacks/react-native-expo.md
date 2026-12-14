@@ -63,6 +63,9 @@ Load with [guardrails](../build/guardrails.md) when `package.json` depends on `e
 - **Native navigation chrome.** Prefer native stack and native tab navigators over custom JS navigators; configure navigator headers instead of rebuilding them with `headerShown: false`. Keep screen-edge swipe-back free of horizontal carousels, and let RTL back-swipe follow the platform. Sheets dismiss by both swipe and an explicit control.
   Why: custom headers and blocked edge swipes break muscle memory and platform accessibility shortcuts.
   Check: `manual:test edge swipe-back and sheet dismissal in both LTR and RTL`
+- **Deep links restore screen and params.** Configure URL routes and linking (Expo Router file routes with `useLocalSearchParams`, or React Navigation linking config) so deep links open the exact screen with its filter or record parameters intact [P51].
+  Why: broken deep links drop users on the home screen and lose shared or notification context.
+  Check: `manual:open a deep link with query params from outside the app and verify the target screen and params restore`
 
 ## 9. Android back button
 

@@ -30,6 +30,9 @@ Load whenever the target includes Android devices or a regional market pack such
   Check: static_audit:nextjs:segment-states, static_audit:rn:state-branches, manual:load a data screen, disable network, reload and verify stale content, timestamp and retry button
 - **Never discard user input on failure:** Keep form values intact when a submit fails due to a dropped connection, and let the user retry without retyping [P17].
   Check: manual:fill a form, go offline, submit and verify field values persist with a clear retry action
+- **Queue offline writes with item status and conflict choice.** Persist offline mutations in a local queue and drain them with backoff when connectivity returns [P46]. Show each item's `pending`, `failed` or `sent` state (*Judgment*), retry with the idempotency rule below, and present a conflict choice whenever the server copy changed while offline [P46].
+  Why: silent write drops or blind overwrites lose user work on intermittent links.
+  Check: manual:create and edit an item offline, modify the server copy, reconnect and verify pending/sent/failed status, idempotent retry and conflict prompt
 
 ### Image weight
 - **Modern formats and responsive sizing (web):** Serve AVIF or WebP (AVIF can save more than 50% over JPEG in some cases), provide `srcset` and `sizes` so small screens do not download desktop images, use `decoding="async"` for large images, and always set explicit width and height to prevent CLS [P15, P39].
@@ -65,4 +68,3 @@ Load whenever the target includes Android devices or a regional market pack such
 - Exact RAM and OS distribution of the product's own user base (check Play Console / analytics; do not assume Android Go share).
 - Current local mobile data pricing per GB (varies by carrier and year; ask the owner, and see [west-africa-senegal.md](west-africa-senegal.md) for Senegal context).
 - Exact timeout thresholds (depend on backend SLA and payment-rail latency; confirm with the engineering team).
-

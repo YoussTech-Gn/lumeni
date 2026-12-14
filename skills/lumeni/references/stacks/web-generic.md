@@ -19,6 +19,9 @@ Load with [guardrails](../build/guardrails.md) for any web framework without a d
 - **Full keyboard loop.** Every interactive control is reachable by `Tab`, shows a visible focus indicator not hidden by sticky headers (WCAG 2.4.11) [W01], and focus is never trapped outside an active modal dialog. Modal dialogs close on `Escape` and restore focus to the trigger that opened them.
   Why: broken focus order or a missing `Escape` dismissal locks keyboard users out of the page.
   Check: `probe:no-visible-focus`, `probe:focus-trap`, `probe:escape-does-not-close`, `probe:focus-not-restored`, `manual:complete the primary task using only Tab, Shift+Tab, Enter, Space and Escape`
+- **Contain scroll inside dialogs and drawers.** Prevent the background page from scrolling behind an open scrollable dialog or drawer by setting `overscroll-behavior: contain` on the overlay's scroll container [P50] (paired with body scroll locking where needed).
+  Why: scroll chaining shifts the underlying page and disorients users when the overlay closes.
+  Check: `manual:scroll past the top and bottom of a scrollable dialog or drawer and verify the background page does not move`
 
 ## 4. Contrast, tokens and typography
 
@@ -43,3 +46,12 @@ Load with [guardrails](../build/guardrails.md) for any web framework without a d
 - **Reduced motion and Core Web Vitals.** Respect `@media (prefers-reduced-motion: reduce)` and animate `transform` and `opacity` only. If [Kinetia](https://github.com/YoussTech-Gn/Kinetia) is installed, run its `interrupt_probe.mjs` (see [tooling](../tooling.md)). Target Core Web Vitals at p75 field data: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 [P15]; Lighthouse is lab only.
   Why: unguarded motion triggers vestibular discomfort and layout shifts hurt slow connections.
   Check: `static_audit:web:reduced-motion`, `manual:verify that prefers-reduced-motion hides nothing, and check field Core Web Vitals or label Lighthouse as lab only`
+
+## 8. URL state and scroll restoration
+
+- **Sync view state with the History API.** Keep filters, tabs, sort order and pagination in the URL using `history.replaceState` for incremental filter tweaks and `history.pushState` for distinct navigation steps so refresh, Back and shared links preserve the view [P49].
+  Why: keeping view state only in memory loses the user's place on reload or Back.
+  Check: `manual:change filters and sort, reload and open the URL in a new tab, then press Back and verify the view restores`
+- **Preserve scroll position on Back.** Leave `history.scrollRestoration` at its default `"auto"` for standard pages; use `"manual"` only when client-rendered or virtualized lists hydrate after Back and must restore a saved offset once items render [P49].
+  Why: resetting scroll to the top on Back forces users to hunt for their place in long lists.
+  Check: `manual:scroll a list, open an item, press Back and verify scroll position returns to the item`

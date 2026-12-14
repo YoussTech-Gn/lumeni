@@ -26,6 +26,9 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | M12 | Cooper, About Face (chapter PDF, not read) | https://www.paulos.net/teaching/2011/BID/readings/AboutFaceCh5.pdf | excerpt only |
 | M13 | Impeccable, AI design anti-patterns (slop concept) | https://github.com/pbakaus/impeccable | partly (overview; concept credited, rule text not copied) |
 | M14 | Expo skills, Native Slop: Named Anti-Pattern Tells | https://github.com/expo/skills/blob/main/plugins/expo/skills/expo-design-system/references/native-slop.md | read (20 tells) |
+| M15 | NN/g, Response Times: The 3 Important Limits (1993) | https://www.nngroup.com/articles/response-times-3-important-limits/ | read (2026-12-14) |
+| M16 | NN/g, Button States: Communicate Interaction (2025) | https://www.nngroup.com/articles/button-states-communicate-interaction/ | partly (2026-12-14: primary and secondary button hierarchy) |
+| M17 | S. Hoober, Design for Fingers, Touch, and People, Part 1 (UXmatters, 2017) | https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php | excerpt only (2026-12-14) |
 
 ## B. Standards and platform guidelines
 | ID | Source | URL | Status |
@@ -80,6 +83,21 @@ Checked 2026-12-01 (UTC). Reachability of every URL is re-checked in CI (`.githu
 | P38 | web.dev, Optimize web fonts | https://web.dev/learn/performance/optimize-web-fonts | read (2026-12-12) |
 | P39 | web.dev, Image performance | https://web.dev/learn/performance/image-performance | excerpt only (2026-12-12) |
 | P40 | React Native, ScrollView vs FlatList | https://reactnative.dev/docs/scrollview | excerpt only (2026-12-12) |
+| P41 | React, `useTransition` and `<Suspense>` | https://react.dev/reference/react/useTransition ; https://react.dev/reference/react/Suspense | excerpt only (2026-12-14: preventing unwanted loading indicators and Suspense fallback behavior) |
+| P42 | Android Developers, `ContentLoadingProgressBar` | https://developer.android.com/reference/androidx/core/widget/ContentLoadingProgressBar | partly (2026-12-14: class overview on minimum delay and minimum show time to avoid flashes) |
+| P43 | MDN, `Window: beforeunload` event | https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event | excerpt only (2026-12-14: unsaved-changes dialog, sticky activation and mobile reliability) |
+| P44 | React Router, Navigation Blocking (`useBlocker`) | https://reactrouter.com/how-to/navigation-blocking | excerpt only (2026-12-14: blocking in-app navigation when a form is dirty) |
+| P45 | React Navigation, Preventing going back (`usePreventRemove`, `beforeRemove`) | https://reactnavigation.org/docs/preventing-going-back/ | excerpt only (2026-12-14: preventing screen removal on unsaved changes) |
+| P46 | Android Developers, Build an offline-first app | https://developer.android.com/topic/architecture/data-layer/offline-first | partly (2026-12-14: queued writes, backoff retries and conflict resolution) |
+| P47 | Next.js, App Router URL state and scroll (`useSearchParams`, `useRouter`, `<Link>`) | https://nextjs.org/docs/app/api-reference/functions/use-search-params ; https://nextjs.org/docs/app/api-reference/functions/use-router ; https://nextjs.org/docs/app/api-reference/components/link | partly (2026-12-14: searchParams, router.push/replace, scroll option and default scroll behavior) |
+| P48 | nuqs, Type-safe search params state manager for React | https://nuqs.dev/ | excerpt only (2026-12-14: optional URL query-state helper for React and Next.js) |
+| P49 | MDN, History API (`history.scrollRestoration`, `pushState`) | https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration ; https://developer.mozilla.org/en-US/docs/Web/API/History/pushState | read (2026-12-14: scrollRestoration auto/manual; pushState/replaceState) |
+| P50 | MDN, CSS `overscroll-behavior` | https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior | excerpt only (2026-12-14: contain/none preventing scroll chaining behind dialogs) |
+| P51 | Expo Router, Navigating between pages and deep links | https://docs.expo.dev/router/basics/navigation/ | partly (2026-12-14: URL routes, useLocalSearchParams and deep linking) |
+| P52 | Apple HIG, Buttons and Layout | https://developer.apple.com/design/human-interface-guidelines/buttons.md ; https://developer.apple.com/design/human-interface-guidelines/layout.md | partly (2026-12-14: prominent button limit and reading-order placement) |
+| P53 | Material Design 3, All buttons | https://m3.material.io/components/all-buttons | excerpt only (2026-12-14: filled vs tonal emphasis, one high-emphasis button per screen) |
+| P54 | W3C, Understanding WCAG 2.2 SC 3.3.1 & 4.1.3, ARIA19, ARIA21 | https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html ; https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html ; https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA19 ; https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21 | partly (2026-12-14: status-message scope, focus-change exceptions, live-region and aria-invalid/aria-describedby techniques) |
+| P55 | MDN, ARIA live regions | https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions | partly (2026-12-14: polite vs assertive and role="alert" behavior) |
 
 ## C. Government and health service design systems; game accessibility
 | ID | Source | URL | Status |

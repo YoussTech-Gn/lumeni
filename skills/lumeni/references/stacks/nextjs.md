@@ -80,3 +80,12 @@ Apply [accessibility](../core/accessibility.md) for WCAG 2.2 AA rules, plus thes
 - **Dialog focus restoration and static linting.** Restore focus to the trigger after closing a dialog or drawer; run `eslint-plugin-jsx-a11y` if the project already uses ESLint (see [tooling](../tooling.md)). Keep color, spacing and type tokens consistent and honor reduced motion.
   Why: lost focus forces keyboard users to tab from the top of the document on every close.
   Check: `static_audit:web:icon-only-name`, `static_audit:web:viewport-zoom-blocked`, `static_audit:web:reduced-motion`, `static_audit:style:type-literals`, `static_audit:style:spacing-literals`, `static_audit:style:hardcoded-color`, `probe:axe`, `probe:no-visible-focus`, `probe:focus-not-restored`, `probe:escape-does-not-close`
+
+## 9. URL state and scroll restoration
+
+- **Keep view state in the URL.** Store filters, tabs, sort order and pagination in URL query parameters (`searchParams` in `page.tsx`, `useSearchParams` inside `<Suspense>` in Client Components) so Back, refresh and shared links keep the same view [P47]. Use `router.replace(..., { scroll: false })` for frequent filter changes so Back does not step through every tweak, and `router.push` for distinct view transitions [P47]. Optional libraries such as `nuqs` can type-check query state [P48].
+  Why: keeping filters only in React state breaks refresh, Back and link sharing.
+  Check: `manual:set a filter, sort and page, reload and share the URL, then press Back and verify the view restores`
+- **Scroll restoration on Back.** App Router maintains scroll position on Back/Forward and scrolls to the top of a new segment unless `scroll={false}` (`<Link>`) or `scroll: false` (`router.push`/`replace`) is passed; set `scroll-padding-top` for sticky headers [P47]. Restoration breaks when client-fetched lists mount with zero height after Back; reserve list height or restore scroll once items render (*Judgment*).
+  Why: jumping back to the top of a long list forces users to re-scroll after inspecting an item.
+  Check: `manual:scroll a list, open an item, press Back and verify scroll returns to the item`
