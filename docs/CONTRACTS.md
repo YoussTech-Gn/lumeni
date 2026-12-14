@@ -147,13 +147,8 @@ Considered for 5.1 and not taken: `web:touch-action` (mobile browsers dropped th
 | `focus-not-restored` | measured | 5.0 |
 | `empty-submit` | measured | 5.0 |
 | `hover-contrast` | measured | 5.0 |
-
-Reserved for 5.1 (move into the table above in the commit that adds the name to `CHECKS`):
-
-| Reserved check | Planned status | Guardrail | Owner |
-|---|---|---|---|
-| `error-not-announced` | candidate (planned) | LUM-FORM-01 | Codex |
-| `primary-cta-count` | candidate (planned, stretch) | LUM-HIER-01 | Codex |
+| `error-not-announced` | candidate | 5.1 |
+| `primary-cta-count` | candidate | 5.1 |
 
 ## 7. Bench
 

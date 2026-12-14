@@ -1,0 +1,10 @@
+{
+  "fixture": "bench/fixtures/web/form-error-announced.html",
+  "tool": "dom_probe",
+  "expected": [],
+  "mustNotReport": [
+    { "ruleOrCheck": "error-not-announced", "locator": "*" },
+    { "ruleOrCheck": "empty-submit", "locator": "*" },
+    { "ruleOrCheck": "primary-cta-count", "locator": "*" }
+  ]
+}

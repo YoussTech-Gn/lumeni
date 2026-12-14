@@ -1,0 +1,14 @@
+{
+  "fixture": "bench/fixtures/web/primary-two.html",
+  "tool": "dom_probe",
+  "expected": [
+    {
+      "ruleOrCheck": "primary-cta-count",
+      "locator": "#save",
+      "note": "Two .btn-primary controls in the initial view"
+    }
+  ],
+  "mustNotReport": [
+    { "ruleOrCheck": "error-not-announced", "locator": "*" }
+  ]
+}
