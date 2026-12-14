@@ -1,0 +1,7 @@
+{"schema_version":"1.0","tool":"kinetia interrupt_probe","version":"1.0.0","generatedAt":"2026-12-14T09:00:00.000Z","target":"http://localhost:3000/menu",
+ "limits":["Chromium only; Firefox and WebKit were not probed."],
+ "checks":[
+  {"id":"reduced-motion","status":"PASS","evidence":{"selector":"#drawer","runs":[]}},
+  {"id":"interruption","status":"FAIL","evidence":{"selector":"#drawer","runs":[]}},
+  {"id":"direction","status":"SKIPPED","evidence":{"selector":"#drawer","runs":[]}}
+ ]}
