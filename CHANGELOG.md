@@ -2,7 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org/): a change to the audit rules or required outputs is a major or minor bump; wording and reference fixes are patches. Tag each release.
 
-## 5.0.0
+## Unreleased (5.1.0)
+
+### Fixed
+- `to_sarif` and `lumeni_diff` now read probe results: the targets, contrast, placeholder contrast, manual contrast, overflow, physical CSS and axe results inside each viewport measurement become one finding per element, viewport and state (`lib/normalize.mjs`). Before, SARIF carried one "Measurements at …" note per viewport and the diff ignored these checks.
+- `to_sarif`: columns are 1-based as SARIF requires (Lumeni columns are 0-based); file paths are percent-encoded, so Next.js segments such as `[lang]` give a valid SARIF file; the tool version comes from `SKILL.md` instead of a fixed `5.0.0`; rules carry their summary, default level, status and guardrail. Checked against the official SARIF 2.1.0 schema.
+- `lumeni_diff`: a probe finding counts as re-checked only when the newer run loaded the same URL at the same viewport.
+- The repository was renamed to `YoussTech-Gn/lumeni-ux`: install command, links and the CI example updated. The skill is still named `lumeni`.
+
+### Added
+- `to_sarif` and `lumeni_diff` accept Kinetia `interrupt_probe` 1.0 reports directly (FAIL → `kinetia:<check>`).
+- `docs/CONTRACTS.md`: accepted inputs (§1a), reserved 5.1 rule and probe IDs (§5b, §6), 5.1 ownership (§8a) and which skill owns which finding when Lumeni, Provenia and Kinetia run together (§8b).
+
 
 Lumeni becomes a skill with three modes and a measuring toolkit. Phases 1 to 4 of the 5.0 plan. Everything in 5.0.0-alpha.1 stays, plus:
 
