@@ -31,6 +31,14 @@
       "locator": "components/web-reduced-motion.bad.css:1"
     },
     {
+      "ruleOrCheck": "web:div-onclick",
+      "locator": "components/web-div-onclick.bad.jsx:2"
+    },
+    {
+      "ruleOrCheck": "web:paste-blocked",
+      "locator": "components/web-paste-blocked.bad.jsx:2"
+    },
+    {
       "ruleOrCheck": "nextjs:client-page",
       "locator": "app/nextjs-client-page-bad/page.jsx:1"
     },
@@ -80,6 +88,14 @@
     }
   ],
   "mustNotReport": [
+    {
+      "ruleOrCheck": "web:div-onclick",
+      "locator": "components/web-div-onclick.clean.jsx"
+    },
+    {
+      "ruleOrCheck": "web:paste-blocked",
+      "locator": "components/web-paste-blocked.clean.jsx"
+    },
     {
       "ruleOrCheck": "web:icon-only-name",
       "locator": "components/web-icon-only-name.clean.jsx"
