@@ -76,6 +76,8 @@ export function checkProject(ctx) { return []; }
 | `web:tailwind-physical` | web | measured | LUM-DIR-01 |
 | `web:arabic-letterspacing` | web | candidate | LUM-TYPE-02 |
 | `web:reduced-motion` | web | candidate | LUM-MOTION-01 |
+| `web:div-onclick` | web | measured | LUM-A11Y-01 |
+| `web:paste-blocked` | web | measured | LUM-FORM-01 |
 | `nextjs:segment-states` | nextjs | measured | LUM-STATE-01 |
 | `nextjs:not-found-dynamic` | nextjs | measured | LUM-STATE-01 |
 | `nextjs:client-page` | nextjs | candidate | LUM-PERF-01 |
@@ -122,8 +124,6 @@ These IDs are reserved so agents do not collide. `check_repo` does not read this
 
 | Reserved ID | Module | Planned status | Guardrail | Owner |
 |---|---|---|---|---|
-| `web:div-onclick` | web | measured (planned) | LUM-A11Y-01 | Codex |
-| `web:paste-blocked` | web | measured (planned) | LUM-FORM-01 | Codex |
 
 Considered for 5.1 and not taken: `web:touch-action` (mobile browsers dropped the tap delay on pages with `width=device-width`: [Chrome blog](https://developer.chrome.com/blog/300ms-tap-delay-gone-away)), `web:overscroll-contain` (a scroll-chaining nicety with many false positives; it goes into the stack reference as a manual check), a static `aria-live` rule (replaced by the probe check `error-not-announced`), `thumb-zone-primary` (no standard or primary source for a pass/fail line yet; Gemini researches it before any check is written).
 
