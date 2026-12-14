@@ -1,6 +1,6 @@
 # Lumeni 5 contracts
 
-Maintainer document (not installed). Every script and every agent working on Lumeni 5 builds against these contracts. `tools/check_repo.mjs` enforces the rule-ID tables below. Change a contract only in its own commit, with a CHANGELOG line.
+Maintainer document (not installed). Every script and every contributor to Lumeni 5 builds against these contracts. `tools/check_repo.mjs` enforces the rule-ID tables below. Change a contract only in its own commit, with a CHANGELOG line.
 
 ## 1. Envelope (schema 2.0)
 
@@ -62,7 +62,7 @@ export function checkProject(ctx) { return []; }
 
 `RULES` must list exactly the IDs of its namespace in the table below, with the same status; `check_repo` fails otherwise.
 
-## 5. Planned rule IDs
+## 5. Rule IDs
 
 | Rule ID | Module | Status | Guardrail |
 |---|---|---|---|
@@ -118,14 +118,9 @@ export function checkProject(ctx) { return []; }
 
 `copy:` IDs are exported as `RULES` from `skills/lumeni/scripts/copy_lint.mjs`. `rn:state-branches` (a screen that fetches data with no loading, empty or error branch) is a Lumeni addition to the spec's RN table; `style:` rules apply to every stack.
 
-## 5b. Reserved for 5.1 (not implemented yet)
+## 5b. Ideas considered and not taken
 
-These IDs are reserved so agents do not collide. `check_repo` does not read this table. When a rule ships, move its row into §5 (same ID, same status) in the commit that exports it from `RULES`, with its bench fixtures and answers.
-
-| Reserved ID | Module | Planned status | Guardrail | Owner |
-|---|---|---|---|---|
-
-Considered for 5.1 and not taken: `web:touch-action` (mobile browsers dropped the tap delay on pages with `width=device-width`: [Chrome blog](https://developer.chrome.com/blog/300ms-tap-delay-gone-away)), `web:overscroll-contain` (a scroll-chaining nicety with many false positives; it goes into the stack reference as a manual check), a static `aria-live` rule (replaced by the probe check `error-not-announced`), `thumb-zone-primary` (no standard or primary source for a pass/fail line yet; Gemini researches it before any check is written).
+`web:touch-action` (mobile browsers dropped the tap delay on pages with `width=device-width`: [Chrome blog](https://developer.chrome.com/blog/300ms-tap-delay-gone-away)), `web:overscroll-contain` (a scroll-chaining nicety with many false positives; it is a manual check in `stacks/web-generic.md`), a static `aria-live` rule (covered by the probe check `error-not-announced`), `thumb-zone-primary` (no standard or primary source for a pass/fail line; see [the research memo](research/5.1-thumb-zone-and-primary-cta.md)).
 
 ## 6. Probe checks
 
@@ -154,24 +149,20 @@ Considered for 5.1 and not taken: `web:touch-action` (mobile browsers dropped th
 
 `bench/answers/<fixture>.json`: `{ fixture, tool, probeArgs?, expected: [{ ruleOrCheck, locator, note?, since? }], mustNotReport: [...] }`. `locator` is a substring of the reported selector or `file:line`; `*` matches any. Entries with `since` are pending until the tool ships them. A tool joins the bench with its own file `bench/adapters/<tool>.mjs` exporting `async run(answers, { root })` that returns `[{ ruleOrCheck, locator }]` (see [the probe adapter](../bench/adapters/dom_probe.mjs)). DOM v2 state checks are evidence entries with `kind: "state-check"`, `ruleId` = the check name and `selector`.
 
-## 8. Ownership in 5.0 (who edits what)
+## 8. Module map
 
-| Path | Owner |
+| Area | Files |
 |---|---|
-| `SKILL.md`, `lib/*`, `tools/check_repo.mjs`, `docs/CONTRACTS.md`, `build/guardrails.md`, `modes/*`, `core/*`, CI, `bench/run_bench.mjs` core | Lead (Claude). Agents propose changes in their PR description instead of editing. |
-| `static_audit.mjs`, `rules/*.mjs`, `bench/fixtures/{nextjs,expo}`, their answers, `bench/adapters/static_audit.mjs`, `package.json` (optional `@babel/parser`) | Codex (static) |
-| `dom_probe.mjs`, `to_sarif.mjs`, `lumeni_diff.mjs`, `merge_axe.mjs`, `bench/fixtures/web`, web answers, `bench/adapters/dom_probe.mjs` | Codex (probe and outputs) |
-| `copy_lint.mjs`, `copy_patterns.json`, `bench/fixtures/copy`, copy answers, `bench/adapters/copy_lint.mjs` | Cursor |
-| `references/build/{states,anti-slop-*}.md`, `references/stacks/*` | Gemini (stacks and build) |
-| `references/language/*`, `references/contexts/low-end-android-and-network.md`, new `core/sources.md` rows | Gemini (language and context) |
+| Core contracts and shared code | `SKILL.md`, `scripts/lib/*`, `tools/check_repo.mjs`, `docs/CONTRACTS.md`, `build/guardrails.md`, `modes/*`, `core/*`, `bench/run_bench.mjs` |
+| Static checks | `static_audit.mjs`, `rules/*.mjs`, `bench/fixtures/{nextjs,expo}`, their answers, `bench/adapters/static_audit.mjs` |
+| Browser probe | `dom_probe.mjs`, `merge_axe.mjs`, `bench/fixtures/web`, web answers, `bench/adapters/dom_probe.mjs` |
+| Output tools | `lib/normalize.mjs`, `to_sarif.mjs`, `lumeni_diff.mjs`, `tools/validate_sarif.mjs`, `tools/schemas/` |
+| Copy checks | `copy_lint.mjs`, `copy_patterns.json`, `bench/fixtures/copy`, copy answers, `bench/adapters/copy_lint.mjs`, `evals/copy/` |
+| Guidance | `references/build/*`, `references/stacks/*`, `references/language/*`, `references/contexts/*`, `core/sources.md` (never reuse a source ID) |
 
-Nobody but the lead edits `CHANGELOG.md`, `references/tooling.md`, `README.md`, `AGENTS.md` or CI workflows: put the text you want there in your PR description.
+A change that touches a contract above (envelope, evidence entry, exit codes, rule or check IDs, bench format) goes in its own commit with a CHANGELOG line.
 
-## 8a. Ownership in 5.1
-
-Same as §8, plus: `lib/normalize.mjs`, `to_sarif.mjs` and `lumeni_diff.mjs` are now the lead's (correctness of probe, diff and SARIF output). Codex keeps `dom_probe.mjs`, `static_audit.mjs` and `rules/*.mjs`. Cursor owns new tests and bench fixtures for copy and for output tools (`bench/fixtures/copy`, `scripts/tests/*` it creates, `tools/validate_sarif.mjs`). Gemini owns the reference files listed in §8 and new `core/sources.md` rows (next free IDs: P41, I09, C08, M15).
-
-## 8b. Ownership across skills (Lumeni, Provenia, Kinetia)
+## 8a. Ownership across skills (Lumeni, Provenia, Kinetia)
 
 When an agent runs more than one of these skills on the same product, each finding has one owner, so a problem is reported once:
 
