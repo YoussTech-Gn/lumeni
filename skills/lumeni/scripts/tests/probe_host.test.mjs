@@ -2,11 +2,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { probe } from "../dom_probe.mjs";
 import { UsageError } from "../lib/evidence.mjs";
+
+// These tests drive a real browser. Skip (not fail) where Playwright or Chromium is missing, as in CI's browserless job.
+const BROWSER_GAP = await (async () => {
+  try {
+    const { chromium } = await import("playwright");
+    return existsSync(chromium.executablePath()) ? false : "Chromium is not installed (npx playwright install chromium)";
+  } catch { return "playwright is not installed (cd skills/lumeni/scripts && npm install)"; }
+})();
 
 const PAGE = `<!doctype html>
 <html lang="en"><body>
@@ -56,7 +64,7 @@ function listen() {
 const probeOpts = { axe: false, wait: { kind: "load" }, viewports: "800x600" };
 const remoteLaunch = { args: ["--host-resolver-rules=MAP lumeni-remote.test 127.0.0.1"] };
 
-test("submit and destructive clicks stay on the local host", { timeout: 60_000 }, async () => {
+test("submit and destructive clicks stay on the local host", { timeout: 60_000, skip: BROWSER_GAP }, async () => {
   const { server, counts, port } = await listen();
   const local = `http://127.0.0.1:${port}/`;
   const remote = `http://lumeni-remote.test:${port}/`;

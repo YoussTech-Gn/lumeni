@@ -1,11 +1,19 @@
 // error-not-announced: new error text after an allowed empty submit, and the cases that count as announced.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { probe } from "../dom_probe.mjs";
+
+// These tests drive a real browser. Skip (not fail) where Playwright or Chromium is missing, as in CI's browserless job.
+const BROWSER_GAP = await (async () => {
+  try {
+    const { chromium } = await import("playwright");
+    return existsSync(chromium.executablePath()) ? false : "Chromium is not installed (npx playwright install chromium)";
+  } catch { return "playwright is not installed (cd skills/lumeni/scripts && npm install)"; }
+})();
 
 const PAGE = `<!doctype html>
 <html lang="en"><body>
@@ -53,7 +61,7 @@ const PAGE = `<!doctype html>
 </script>
 </body></html>`;
 
-test("error-not-announced flags only unannounced new error text", { timeout: 60_000 }, async () => {
+test("error-not-announced flags only unannounced new error text", { timeout: 60_000, skip: BROWSER_GAP }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "lumeni-err-"));
   const file = join(dir, "errors.html");
   writeFileSync(file, PAGE);

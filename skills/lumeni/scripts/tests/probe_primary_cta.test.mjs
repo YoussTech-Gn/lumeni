@@ -1,11 +1,19 @@
 // primary-cta-count: explicit primary signals in the initial viewport, never colour alone.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { probe, NO_PRIMARY_SIGNAL } from "../dom_probe.mjs";
+
+// These tests drive a real browser. Skip (not fail) where Playwright or Chromium is missing, as in CI's browserless job.
+const BROWSER_GAP = await (async () => {
+  try {
+    const { chromium } = await import("playwright");
+    return existsSync(chromium.executablePath()) ? false : "Chromium is not installed (npx playwright install chromium)";
+  } catch { return "playwright is not installed (cd skills/lumeni/scripts && npm install)"; }
+})();
 
 const PAGE = `<!doctype html>
 <html lang="en"><body>
@@ -44,7 +52,7 @@ async function run(html) {
   }
 }
 
-test("primary-cta-count uses explicit signals and skips chrome", { timeout: 45_000 }, async () => {
+test("primary-cta-count uses explicit signals and skips chrome", { timeout: 45_000, skip: BROWSER_GAP }, async () => {
   const env = await run(PAGE);
   const hits = env.evidence.filter((e) => e.ruleId === "primary-cta-count");
   assert.equal(hits.length, 1);
@@ -54,13 +62,13 @@ test("primary-cta-count uses explicit signals and skips chrome", { timeout: 45_0
   assert.equal(env.limits.includes(NO_PRIMARY_SIGNAL), false);
 });
 
-test("one primary beside header actions is not reported", { timeout: 45_000 }, async () => {
+test("one primary beside header actions is not reported", { timeout: 45_000, skip: BROWSER_GAP }, async () => {
   const env = await run(ONE);
   assert.equal(env.evidence.some((e) => e.ruleId === "primary-cta-count"), false);
   assert.equal(env.limits.includes(NO_PRIMARY_SIGNAL), false);
 });
 
-test("no primary signal is a limit, not a finding", { timeout: 45_000 }, async () => {
+test("no primary signal is a limit, not a finding", { timeout: 45_000, skip: BROWSER_GAP }, async () => {
   const env = await run(NONE);
   assert.equal(env.evidence.some((e) => e.ruleId === "primary-cta-count"), false);
   assert.ok(env.limits.includes(NO_PRIMARY_SIGNAL));
