@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   RULES, lint, normalizeArabic, extractPlaceholders, frenchSpacingIssues, digitMix, latinPunctInArabic,
-  findConcatenation, parseMessageFile,
+  findConcatenation, parseMessageFile, isErrorKey,
 } from "../copy_lint.mjs";
 
 const script = fileURLToPath(new URL("../copy_lint.mjs", import.meta.url));
@@ -106,6 +106,10 @@ test("french spacing accepts U+00A0 and U+202F and rejects a normal space or no 
   assert.ok(frenchSpacingIssues("« mot »").length);
   assert.ok(frenchSpacingIssues("«mot»").length);
   assert.ok(frenchSpacingIssues("Bonjour\u2009:").length);
+  assert.deepEqual(frenchSpacingIssues("Envoyé à 14:30."), []);
+  assert.deepEqual(frenchSpacingIssues("En semaine de 08:00 à 18:00."), []);
+  assert.deepEqual(frenchSpacingIssues("https://maree.example/aide"), []);
+  assert.ok(frenchSpacingIssues("Aide : https://maree.example/aide").length);
 });
 
 test("digit mixes follow the two pairs in the rule", () => {
@@ -269,16 +273,54 @@ test("error rules require an error key, and a verb or second sentence is enough"
   assert.equal(two.some((e) => e.ruleId === "copy:error-no-action" || e.ruleId === "copy:exclaim-error"), false);
 });
 
-test("length-risk uses a strict 1.3 multiple on short control keys", () => {
+test("length-risk flags a short control only past twice the base and 32 characters", () => {
   const ten = "1234567890";
-  const exact = pair({ saveButton: ten }, { saveButton: "1234567890123" });
-  assert.equal(exact.some((e) => e.ruleId === "copy:length-risk"), false);
-  const over = pair({ saveButton: ten }, { saveButton: "12345678901234" });
-  const hit = over.find((e) => e.ruleId === "copy:length-risk");
+  assert.equal(pair({ saveButton: ten }, { saveButton: "12345678901234" }).some((e) => e.ruleId === "copy:length-risk"), false);
+  assert.equal(pair({ saveButton: ten }, { saveButton: "x".repeat(31) }).some((e) => e.ruleId === "copy:length-risk"), false);
+  const hit = pair({ saveButton: ten }, { saveButton: "x".repeat(32) }).find((e) => e.ruleId === "copy:length-risk");
   assert.ok(hit);
-  assert.match(hit.message, /14 characters/);
+  assert.match(hit.message, /32 characters/);
   assert.match(hit.message, /\(10\)/);
   assert.equal(pair({ save: ten }, { save: "x".repeat(40) }).some((e) => e.ruleId === "copy:length-risk"), false);
+});
+
+test("error keys ignore err inside transfer and referral", () => {
+  assert.equal(isErrorKey("errors.errorNetwork"), true);
+  assert.equal(isErrorKey("errors.errorPaymentDeclined"), true);
+  assert.equal(isErrorKey("networkError"), true);
+  assert.equal(isErrorKey("notifications.transferReceivedTitle"), false);
+  assert.equal(isErrorKey("notifications.referralBody"), false);
+  const ev = evidence({
+    "locales/en.json": JSON.stringify({
+      errorNetwork: "Saved.",
+      transferReceivedTitle: "Money received",
+      referralBody: "Your referral reward is waiting in the wallet.",
+    }),
+  });
+  assert.ok(ev.some((e) => e.ruleId === "copy:error-no-action" && e.key === "errorNetwork"));
+  assert.equal(ev.some((e) => e.ruleId === "copy:error-no-action" && e.key !== "errorNetwork"), false);
+});
+
+test("unlock skips account recovery and êtes is not a tu form", () => {
+  const ev = evidence({
+    "locales/en.json": JSON.stringify({
+      unlockAccountButton: "Unlock account",
+      promo: "Unlock insights",
+    }),
+    "locales/fr.json": JSON.stringify({
+      unlockAccountButton: "Déverrouiller le compte",
+      promo: "Découvrez",
+      errorNetwork: "Vous êtes hors ligne. Vérifiez la connexion et réessayez.",
+      mixed: "Ton code et votre solde.",
+      mixedTes: "Regarde tes amis et votre solde.",
+    }),
+  });
+  const suspects = ev.filter((e) => e.ruleId === "copy:suspect-phrase").map((e) => `${e.file}:${e.key}`);
+  assert.ok(suspects.includes("locales/en.json:promo"));
+  assert.equal(suspects.includes("locales/en.json:unlockAccountButton"), false);
+  assert.equal(suspects.includes("locales/fr.json:errorNetwork"), false);
+  assert.ok(suspects.includes("locales/fr.json:mixed"));
+  assert.ok(suspects.includes("locales/fr.json:mixedTes"));
 });
 
 test("fr-nbsp and Arabic digit rules stay on the values that contain them", () => {

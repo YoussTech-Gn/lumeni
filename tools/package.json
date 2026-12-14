@@ -1,0 +1,10 @@
+{
+  "name": "lumeni-tools",
+  "private": true,
+  "type": "module",
+  "description": "Maintainer tools for Lumeni. Not part of the installed skill. ajv lives here so skills/lumeni/scripts/package.json stays limited to probe dependencies.",
+  "devDependencies": {
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

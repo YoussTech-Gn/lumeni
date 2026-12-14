@@ -1,0 +1,86 @@
+{
+  "copy:suspect-phrase|locales/ar.json|transfer.notePlaceholder": {
+    "label": "tp",
+    "reason": "قم بكتابة is the stiff calque the Arabic list asks to replace with a direct imperative."
+  },
+  "copy:length-risk|locales/ar.json|transfer.submitButton": {
+    "label": "tp",
+    "reason": "The Arabic control is a 55-character sentence against the English word Send, so it will not fit a button."
+  },
+  "copy:ar-latin-punct|locales/ar.json|transfer.confirmAsk": {
+    "label": "tp",
+    "reason": "The Arabic question uses a Latin comma and a Latin question mark."
+  },
+  "copy:suspect-phrase|locales/ar.json|transfer.confirmAsk": {
+    "label": "tp",
+    "reason": "The same Latin comma and question mark are on the Arabic suspect list."
+  },
+  "copy:error-no-action|locales/ar.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "رُفض الدفع! names the failure and does not say what to do next."
+  },
+  "copy:exclaim-error|locales/ar.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "The error ends with an exclamation mark."
+  },
+  "copy:plural-categories|locales/ar.json|receipts.sharedCount": {
+    "label": "tp",
+    "reason": "The Arabic plural is missing the other category."
+  },
+  "copy:suspect-phrase|locales/en.json|errors.errorTimeout": {
+    "label": "tp",
+    "reason": "Please try again later gives no reason and no concrete action."
+  },
+  "copy:error-no-action|locales/en.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "Payment declined! does not say whether to retry, change method or lower the amount."
+  },
+  "copy:exclaim-error|locales/en.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "The error contains an exclamation mark."
+  },
+  "copy:error-no-action|locales/en.json|errors.errorServer": {
+    "label": "tp",
+    "reason": "Something went wrong has no cause and no next step."
+  },
+  "copy:suspect-phrase|locales/en.json|errors.errorServer": {
+    "label": "tp",
+    "reason": "Something went wrong is on the English suspect list."
+  },
+  "copy:suspect-phrase|locales/fr.json|auth.signUp.subtitle": {
+    "label": "tp",
+    "reason": "Découvrez is a generic heading the French list asks to replace with the actual task."
+  },
+  "copy:fr-nbsp|locales/fr.json|auth.otp.expiresLabel": {
+    "label": "tp",
+    "reason": "The colon that joins the two clauses has a normal space, not U+00A0 or U+202F."
+  },
+  "copy:length-risk|locales/fr.json|transfer.submitButton": {
+    "label": "tp",
+    "reason": "The French control is a 46-character sentence against the English word Send."
+  },
+  "copy:placeholder-mismatch|locales/fr.json|checkout.promoPlaceholder": {
+    "label": "tp",
+    "reason": "The French placeholder drops {code}, which the English and Arabic strings keep."
+  },
+  "copy:error-no-action|locales/fr.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "Paiement refusé! does not say what the user should do next."
+  },
+  "copy:exclaim-error|locales/fr.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "The error contains an exclamation mark."
+  },
+  "copy:fr-nbsp|locales/fr.json|errors.errorPaymentDeclined": {
+    "label": "tp",
+    "reason": "The exclamation mark has no U+00A0 or U+202F before it."
+  },
+  "copy:untranslated|locales/fr.json|notifications.referralBody": {
+    "label": "tp",
+    "reason": "The French file still contains the English sentence."
+  },
+  "copy:fr-register|locales/fr.json|notifications.friendHint": {
+    "label": "tp",
+    "reason": "Ton is tu while the rest of the French locale addresses the user as vous."
+  }
+}
