@@ -6,19 +6,22 @@ Load with [guardrails](../build/guardrails.md) for any web framework without a d
 
 - **Native controls and accessible names.** Use `<button>` for actions and `<a href>` for navigation instead of clickable `<div>` or `<span>` elements. Give every icon-only button or link an accessible name (`aria-label` or visually hidden text), and structure pages with one `<main>`, landmarks and an ordered heading hierarchy [W01]. Run `eslint-plugin-jsx-a11y` if the project already uses ESLint.
   Why: non-semantic handlers and unnamed icons are invisible or unusable with keyboards and screen readers.
-  Check: `static_audit:web:icon-only-name`, `probe:axe`
+  Check: `static_audit:web:icon-only-name`, `static_audit:web:div-onclick`, `probe:axe`
 
 ## 2. Forms and validation
 
 - **Visible labels and actionable errors.** Pair every input with a visible `<label for>` (or a wrapping `<label>`); never use `placeholder` as the only label. Place field errors inline next to the input, associate them with `aria-describedby`, and prevent double submits during pending requests. Measure placeholder contrast too [W03].
   Why: placeholder labels disappear as soon as typing starts and low-contrast hints are unreadable.
-  Check: `static_audit:web:placeholder-as-label`, `probe:empty-submit`, `probe:placeholder-contrast`
+  Check: `static_audit:web:placeholder-as-label`, `static_audit:web:paste-blocked`, `probe:empty-submit`, `probe:error-not-announced`, `probe:placeholder-contrast`
 
 ## 3. Keyboard, focus and dialogs
 
 - **Full keyboard loop.** Every interactive control is reachable by `Tab`, shows a visible focus indicator not hidden by sticky headers (WCAG 2.4.11) [W01], and focus is never trapped outside an active modal dialog. Modal dialogs close on `Escape` and restore focus to the trigger that opened them.
   Why: broken focus order or a missing `Escape` dismissal locks keyboard users out of the page.
   Check: `probe:no-visible-focus`, `probe:focus-trap`, `probe:escape-does-not-close`, `probe:focus-not-restored`, `manual:complete the primary task using only Tab, Shift+Tab, Enter, Space and Escape`
+- **Contain scroll inside dialogs and drawers.** Prevent the background page from scrolling behind an open scrollable dialog or drawer by setting `overscroll-behavior: contain` on the overlay's scroll container [P50] (paired with body scroll locking where needed).
+  Why: scroll chaining shifts the underlying page and disorients users when the overlay closes.
+  Check: `manual:scroll past the top and bottom of a scrollable dialog or drawer and verify the background page does not move`
 
 ## 4. Contrast, tokens and typography
 
@@ -43,3 +46,12 @@ Load with [guardrails](../build/guardrails.md) for any web framework without a d
 - **Reduced motion and Core Web Vitals.** Respect `@media (prefers-reduced-motion: reduce)` and animate `transform` and `opacity` only. If [Kinetia](https://github.com/YoussTech-Gn/Kinetia) is installed, run its `interrupt_probe.mjs` (see [tooling](../tooling.md)). Target Core Web Vitals at p75 field data: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 [P15]; Lighthouse is lab only.
   Why: unguarded motion triggers vestibular discomfort and layout shifts hurt slow connections.
   Check: `static_audit:web:reduced-motion`, `manual:verify that prefers-reduced-motion hides nothing, and check field Core Web Vitals or label Lighthouse as lab only`
+
+## 8. URL state and scroll restoration
+
+- **Sync view state with the History API.** Keep filters, tabs, sort order and pagination in the URL using `history.replaceState` for incremental filter tweaks and `history.pushState` for distinct navigation steps so refresh, Back and shared links preserve the view [P49].
+  Why: keeping view state only in memory loses the user's place on reload or Back.
+  Check: `manual:change filters and sort, reload and open the URL in a new tab, then press Back and verify the view restores`
+- **Preserve scroll position on Back.** Leave `history.scrollRestoration` at its default `"auto"` for standard pages; use `"manual"` only when client-rendered or virtualized lists hydrate after Back and must restore a saved offset once items render [P49].
+  Why: resetting scroll to the top on Back forces users to hunt for their place in long lists.
+  Check: `manual:scroll a list, open an item, press Back and verify scroll position returns to the item`

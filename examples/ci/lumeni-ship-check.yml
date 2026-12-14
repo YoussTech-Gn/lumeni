@@ -15,12 +15,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Get Lumeni
-        run: git clone --depth 1 https://github.com/YoussTech-Gn/lumeni.git "$RUNNER_TEMP/lumeni"
+        run: git clone --depth 1 https://github.com/YoussTech-Gn/lumeni-ux.git "$RUNNER_TEMP/lumeni"
       - name: Install the parser
         run: cd "$RUNNER_TEMP/lumeni/skills/lumeni/scripts" && npm ci
       - name: Static audit on changed files
         run: |
-          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | tr '\n' ' ')
+          CHANGED=$(git diff --name-only --diff-filter=d origin/${{ github.base_ref }}...HEAD | tr '\n' ' ')
+          if [ -z "$CHANGED" ]; then echo '{"schema_version":"2.0","tool":"lumeni static_audit","limits":["No changed files."],"evidence":[]}' > static.json; exit 0; fi
           node "$RUNNER_TEMP/lumeni/skills/lumeni/scripts/static_audit.mjs" --root . --changed $CHANGED --out static.json --fail-on-findings measured || echo "STATIC_EXIT=$?" >> "$GITHUB_ENV"
       - name: Copy lint
         run: node "$RUNNER_TEMP/lumeni/skills/lumeni/scripts/copy_lint.mjs" --root . --out copy.json

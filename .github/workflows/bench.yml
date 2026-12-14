@@ -17,6 +17,8 @@ jobs:
       - name: Install Chromium
         working-directory: skills/lumeni/scripts
         run: npx playwright install --with-deps chromium
+      - name: Install SARIF validator (maintainer tool)
+        run: npm ci --prefix tools
       - name: Unit tests
         run: node --test "skills/lumeni/scripts/tests/*.test.mjs" "bench/*.test.mjs"
       - name: Deterministic bench (real browser on every web fixture)

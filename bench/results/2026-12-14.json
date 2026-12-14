@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-14T17:03:52.934Z",
+  "deterministic": true,
+  "results": [
+    {
+      "fixture": "bench/fixtures/copy/bad",
+      "tool": "copy_lint",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/copy/clean",
+      "tool": "copy_lint",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/expo",
+      "tool": "static_audit",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/form-error-announced.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/form-error-silent.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/gradient-hero.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/hover-contrast.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/late-content.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/ltr-physical.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/nextjs",
+      "tool": "static_audit",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/primary-header.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/primary-two.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/reservation.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    },
+    {
+      "fixture": "bench/fixtures/web/saas-modal-trap.html",
+      "tool": "dom_probe",
+      "recall": 1,
+      "missed": [],
+      "falsePositives": [],
+      "pending": [],
+      "pass": true
+    }
+  ]
+}

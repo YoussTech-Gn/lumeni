@@ -1,7 +1,7 @@
 // Runs without a browser: node --test "skills/lumeni/scripts/tests/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, parseWait, normalizeUrl, sanitizeUrl, summarize, buildLimits, fingerprint, formatId, makeRunId, VIEWPORTS } from "../dom_probe.mjs";
+import { parseArgs, parseWait, normalizeUrl, sanitizeUrl, summarize, buildLimits, fingerprint, formatId, makeRunId, VIEWPORTS, CHECKS } from "../dom_probe.mjs";
 
 test("parseArgs reads url, out and --no-axe", () => {
   const a = parseArgs(["--url", "http://localhost:3000", "--out", "e.json", "--no-axe"]);
@@ -82,4 +82,9 @@ test("buildLimits reports every silent cap", () => {
   assert.ok(l.some((x) => x.includes("1 stylesheet(s) unreadable") && x.includes("cdn.example")));
   assert.ok(l.some((x) => x.includes("manual measurement")));
   assert.deepEqual(buildLimits({ textTotal: 3, textChecked: 3, physicalTotal: 0, physicalCssRules: [], unreadableSheets: [], manualContrast: [] }), []);
+});
+
+test("CHECKS lists the 5.1 probe names", () => {
+  assert.ok(CHECKS.includes("error-not-announced"));
+  assert.ok(CHECKS.includes("primary-cta-count"));
 });

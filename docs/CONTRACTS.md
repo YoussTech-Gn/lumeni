@@ -7,11 +7,23 @@ Maintainer document (not installed). Every script and every agent working on Lum
 Written by every script through [`lib/evidence.mjs`](../skills/lumeni/scripts/lib/evidence.mjs) (`createEnvelope`, `addEvidence`, `writeEnvelope`). Never hand-build the object.
 
 ```json
-{ "schema_version": "2.0", "tool": "lumeni static_audit", "version": "5.0.0", "runId": "2026-12-12T03:25:08.364Z-6190fe",
+{ "schema_version": "2.0", "tool": "lumeni static_audit", "version": "5.1.0", "runId": "2026-12-12T03:25:08.364Z-6190fe",
   "generatedAt": "ISO time", "target": "root dir or URL", "limits": ["what was not checked"], "evidence": [] }
 ```
 
 `schema_version`, `tool`, `version`, `generatedAt`, `target` and `limits` are shared with Provenia and Kinetia. Tools may add top-level keys (`root`, `stack`, `rtlCapable`, `locales`, `scope`) between `target` and `limits`. `scope` lists what the run re-read: `["."]` for the whole root, or the `--changed` files. `lumeni_diff` reports a finding as fixed only when its location is inside the `scope` of the newer run.
+
+## 1a. Inputs the output tools accept (5.1)
+
+`to_sarif` and `lumeni_diff` read every input through [`lib/normalize.mjs`](../skills/lumeni/scripts/lib/normalize.mjs) (`normalize(doc)` → `{ findings, limits, scope, source }`). Never read `evidence[]` directly in an output tool.
+
+| Input | Recognised by | Becomes |
+|---|---|---|
+| Lumeni 2.0 envelope | `evidence[]` | `static`, `copy`, `state-check` and `axe` entries as they are. `dom-measurement` and `flow-capture` entries are raw measurements and are never findings themselves: their `candidates`, `measurements` and `axe` are expanded into one finding per element, viewport and state, with `ruleId` `probe:<check>` (status from §6) or `axe:<id>`. The fingerprint of an expanded finding includes the viewport name and state. |
+| Kinetia `interrupt_probe` 1.0 report | `tool` starts with `kinetia` and `checks[]` | `FAIL` → `measured` finding `kinetia:<check id>` (`kind: "state-check"`, guardrail LUM-MOTION-01). `SKIPPED`, `NOT_APPLICABLE` and `NOT_TESTED` → a line in `limits`. `PASS` → nothing. Kinetia keeps its own schema; Lumeni adapts. |
+| Lumeni 1.0 handoff manifest | `findings[]` | passed through. |
+
+A new producer joins by adding a branch to `normalize`, a fixture in `scripts/tests/fixtures/` and a test, in one contract commit.
 
 ## 2. Evidence entry
 
@@ -64,6 +76,8 @@ export function checkProject(ctx) { return []; }
 | `web:tailwind-physical` | web | measured | LUM-DIR-01 |
 | `web:arabic-letterspacing` | web | candidate | LUM-TYPE-02 |
 | `web:reduced-motion` | web | candidate | LUM-MOTION-01 |
+| `web:div-onclick` | web | measured | LUM-A11Y-01 |
+| `web:paste-blocked` | web | measured | LUM-FORM-01 |
 | `nextjs:segment-states` | nextjs | measured | LUM-STATE-01 |
 | `nextjs:not-found-dynamic` | nextjs | measured | LUM-STATE-01 |
 | `nextjs:client-page` | nextjs | candidate | LUM-PERF-01 |
@@ -104,6 +118,15 @@ export function checkProject(ctx) { return []; }
 
 `copy:` IDs are exported as `RULES` from `skills/lumeni/scripts/copy_lint.mjs`. `rn:state-branches` (a screen that fetches data with no loading, empty or error branch) is a Lumeni addition to the spec's RN table; `style:` rules apply to every stack.
 
+## 5b. Reserved for 5.1 (not implemented yet)
+
+These IDs are reserved so agents do not collide. `check_repo` does not read this table. When a rule ships, move its row into §5 (same ID, same status) in the commit that exports it from `RULES`, with its bench fixtures and answers.
+
+| Reserved ID | Module | Planned status | Guardrail | Owner |
+|---|---|---|---|---|
+
+Considered for 5.1 and not taken: `web:touch-action` (mobile browsers dropped the tap delay on pages with `width=device-width`: [Chrome blog](https://developer.chrome.com/blog/300ms-tap-delay-gone-away)), `web:overscroll-contain` (a scroll-chaining nicety with many false positives; it goes into the stack reference as a manual check), a static `aria-live` rule (replaced by the probe check `error-not-announced`), `thumb-zone-primary` (no standard or primary source for a pass/fail line yet; Gemini researches it before any check is written).
+
 ## 6. Probe checks
 
 `skills/lumeni/scripts/dom_probe.mjs` exports `CHECKS`, the list of names usable as `probe:<check>`:
@@ -124,6 +147,8 @@ export function checkProject(ctx) { return []; }
 | `focus-not-restored` | measured | 5.0 |
 | `empty-submit` | measured | 5.0 |
 | `hover-contrast` | measured | 5.0 |
+| `error-not-announced` | candidate | 5.1 |
+| `primary-cta-count` | candidate | 5.1 |
 
 ## 7. Bench
 
@@ -141,6 +166,22 @@ export function checkProject(ctx) { return []; }
 | `references/language/*`, `references/contexts/low-end-android-and-network.md`, new `core/sources.md` rows | Gemini (language and context) |
 
 Nobody but the lead edits `CHANGELOG.md`, `references/tooling.md`, `README.md`, `AGENTS.md` or CI workflows: put the text you want there in your PR description.
+
+## 8a. Ownership in 5.1
+
+Same as §8, plus: `lib/normalize.mjs`, `to_sarif.mjs` and `lumeni_diff.mjs` are now the lead's (correctness of probe, diff and SARIF output). Codex keeps `dom_probe.mjs`, `static_audit.mjs` and `rules/*.mjs`. Cursor owns new tests and bench fixtures for copy and for output tools (`bench/fixtures/copy`, `scripts/tests/*` it creates, `tools/validate_sarif.mjs`). Gemini owns the reference files listed in §8 and new `core/sources.md` rows (next free IDs: P41, I09, C08, M15).
+
+## 8b. Ownership across skills (Lumeni, Provenia, Kinetia)
+
+When an agent runs more than one of these skills on the same product, each finding has one owner, so a problem is reported once:
+
+| Area | Owner | The other skills |
+|---|---|---|
+| Accessibility (names, roles, focus, keyboard, forms, paste, zoom, targets), RTL and BiDi, UI states, copy and localisation, low-end and weak-network behaviour | **Lumeni** | Provenia reports these only when Lumeni is not run; when both run, use Provenia's visual-only profile once it ships (Provenia 4.1) or drop its `a11y-*` findings. |
+| Visual identity, palette and colour harmony, type pairing, spacing rhythm, optical geometry, reference-led redesign | **Provenia** | Lumeni does not judge taste; its `style:*` rules only flag literals that bypass tokens. |
+| Motion: spring physics, interruption, reduced-motion behaviour of transitions, gesture hand-off | **Kinetia** | Lumeni keeps LUM-MOTION-01 as a floor (reduced motion exists) and reads Kinetia's report through §1a. |
+
+Contrast is measured by both Lumeni and Provenia; when both run, report Lumeni's measurement and cite Provenia's only if they disagree.
 
 ## 9. Windows
 

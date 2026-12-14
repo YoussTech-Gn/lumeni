@@ -9,6 +9,8 @@ import { makeRunId, formatId, fingerprint } from "./fingerprint.mjs";
 export const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const VERSION = readFileSync(join(SKILL_DIR, "SKILL.md"), "utf8").match(/^\s+version:\s*"([^"]+)"/m)[1];
 export const SCHEMA_VERSION = "2.0";
+// Canonical repository (renamed from YoussTech-Gn/lumeni in 2026-12; the installed skill is still named lumeni).
+export const REPO_URL = "https://github.com/YoussTech-Gn/lumeni-ux";
 
 // Exit codes, aligned with Provenia: 0 ran (findings may exist), 1 findings and --fail-on-findings matched,
 // 2 usage error, 3 an optional dependency or capability is missing (fall back a tier), 4 internal error.

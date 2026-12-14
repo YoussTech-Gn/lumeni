@@ -19,7 +19,19 @@ const PATTERNS = JSON.parse(readFileSync(join(HERE, "copy_patterns.json"), "utf8
 const LOCALE_RE = /^([a-z]{2,3})(?:[-_][A-Za-z]{2,4})?$/;
 const MESSAGE_EXT = /\.(json|ya?ml|ts|js)$/;
 const SOURCE_EXT = /\.(jsx?|tsx?)$/;
-const ERROR_KEY = /error|err|fail/i;
+// A 30% expansion is normal. Flag a short control only when the translation is both
+// more than twice the base (the upper band the copy guide calls out) and long enough
+// to overflow a button or tab (32 characters).
+const LENGTH_RATIO = 2;
+const LENGTH_MIN = 32;
+
+// "err" as a raw substring matches transferReceived (…erR…) and referral.
+// Split dotted paths and camelCase, then accept only an error token.
+export function isErrorKey(key) {
+  return String(key).split(".").some((segment) =>
+    segment.split(/(?=[A-Z])/).some((token) => /^(?:errors?|err|fails?|failed|failure|failures)$/i.test(token)),
+  );
+}
 const SHORT_KEY = /button|btn|cta|tab|label/i;
 const NBSP = new Set(["\u00A0", "\u202F"]);
 const AR_PLURAL = ["zero", "one", "two", "few", "many", "other"];
@@ -40,7 +52,7 @@ export const RULES = Object.freeze([
   { id: "copy:suspect-phrase", status: "candidate", guardrail: "LUM-COPY-01", summary: "Phrase from the per-language suspect list" },
   { id: "copy:error-no-action", status: "candidate", guardrail: "LUM-COPY-01", summary: "Error value with no action verb and no second sentence" },
   { id: "copy:exclaim-error", status: "candidate", guardrail: "LUM-COPY-01", summary: "Exclamation mark in an error value" },
-  { id: "copy:length-risk", status: "candidate", guardrail: "LUM-COPY-01", summary: "Short control text longer than 1.3 times the base locale" },
+  { id: "copy:length-risk", status: "candidate", guardrail: "LUM-COPY-01", summary: "Short control text more than twice the base locale and at least 32 characters" },
 ]);
 
 const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
@@ -90,12 +102,21 @@ export function extractPlaceholders(value) {
   return found;
 }
 
+// A colon between digits (14:30, 16:9) or in a scheme (https://) is not French clause punctuation.
+function colonSkipsSpacing(chars, index) {
+  const prev = chars[index - 1];
+  const next = chars[index + 1];
+  if (next === "/" && chars[index + 2] === "/") return true;
+  return Boolean(prev && next && /\d/.test(prev) && /\d/.test(next));
+}
+
 export function frenchSpacingIssues(value) {
   const chars = codePoints(value);
   const issues = [];
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i];
     if (";:!?".includes(c)) {
+      if (c === ":" && colonSkipsSpacing(chars, i)) continue;
       if (i > 0 && !NBSP.has(chars[i - 1])) issues.push(`before ${c}`);
     } else if (c === "«") {
       if (i + 1 >= chars.length || !NBSP.has(chars[i + 1])) issues.push("after «");
@@ -215,9 +236,12 @@ function suspectHits(lang, value) {
     if (p.lang !== lang) continue;
     if (p.kind === "regex") {
       const source = lang === "ar" ? normalizeArabic(p.pattern) : p.pattern;
+      // Fold before matching when asked. With the iu flag, \btes\b matches the last
+      // three letters of êtes; accent-folding turns êtes into etes, which does not.
+      const text = p.fold ? foldLatin(hay) : hay;
       let re;
       try { re = new RegExp(source, "iu"); } catch { continue; }
-      if (re.test(hay)) hits.push(p);
+      if (re.test(text)) hits.push(p);
     } else {
       const needle = lang === "ar" ? normalizeArabic(p.pattern) : p.pattern.toLowerCase();
       const text = lang === "ar" ? hay : hay.toLowerCase();
@@ -781,10 +805,10 @@ function checkBundle(byLocale, base, allow, findings) {
       if (SHORT_KEY.test(key)) {
         const baseLen = codePoints(baseMsg.value).length;
         const len = codePoints(msg.value).length;
-        if (baseLen > 0 && len > baseLen * 1.3) {
+        if (baseLen > 0 && len >= LENGTH_MIN && len > baseLen * LENGTH_RATIO) {
           pushFinding(findings, {
             ruleId: "copy:length-risk", file: msg.file, line: msg.line, column: msg.column, key, snippet: msg.value,
-            message: `The ${locale} text for "${key}" is ${len} characters, longer than 1.3 times the ${base} text (${baseLen}).`,
+            message: `The ${locale} text for "${key}" is ${len} characters, more than twice the ${base} text (${baseLen}) and at least ${LENGTH_MIN}.`,
           });
         }
       }
@@ -826,7 +850,7 @@ function checkBundle(byLocale, base, allow, findings) {
           message: `A ${hit.lang} suspect phrase in "${key}" needs a human rewrite (${hit.note}).`,
         });
       }
-      if (ERROR_KEY.test(key)) {
+      if (isErrorKey(key)) {
         if (msg.value.includes("!")) {
           pushFinding(findings, {
             ruleId: "copy:exclaim-error", file: msg.file, line: msg.line, column: msg.column, key, snippet: msg.value,

@@ -2,6 +2,28 @@
 
 Versions follow [Semantic Versioning](https://semver.org/): a change to the audit rules or required outputs is a major or minor bump; wording and reference fixes are patches. Tag each release.
 
+## 5.1.0
+
+### Added
+- `static_audit` (now 36 rules): `web:div-onclick` (measured): a `div`, `span` or similar element with a click handler and no role or keyboard handler; `web:paste-blocked` (measured): an input or textarea whose paste handler cancels the paste (`preventDefault()` in JSX, `return false` or `preventDefault()` in inline HTML).
+- `dom_probe`: candidate `error-not-announced` (LUM-FORM-01) when an empty submit shows error text that no live region or focus move announces; candidate `primary-cta-count` (LUM-HIER-01) when the first viewport shows more than one control explicitly marked primary.
+- `to_sarif` and `lumeni_diff` accept Kinetia `interrupt_probe` 1.0 reports directly (FAIL becomes `kinetia:<check>`).
+- Guardrail LUM-STATE-03 (writes never lose user input) with `build/states.md` §4: no-flash loading, optimistic rollback, unsaved changes and expired sessions, offline writes. Offline write queue in `contexts/low-end-android-and-network.md`; URL as state and scroll restoration in `stacks/nextjs.md` and `stacks/web-generic.md`; scroll containment for dialogs; deep links in `stacks/react-native-expo.md`. 18 sources (M15 to M17, P41 to P55).
+- Maintainers: `tools/validate_sarif.mjs` with the vendored OASIS SARIF 2.1.0 schema, run in CI; a copy precision corpus (`evals/copy/`, 204 keys in en, fr and ar) and its first result; frozen probe envelopes with golden SARIF and diff tests; integration tests proving the probe neither submits forms nor clicks destructive controls on a non-local host; `docs/research/5.1-thumb-zone-and-primary-cta.md`.
+- `docs/CONTRACTS.md`: accepted inputs (§1a), 5.1 ownership (§8a) and which skill owns which finding when Lumeni, Provenia and Kinetia run together (§8b).
+
+### Fixed
+- `to_sarif` and `lumeni_diff` now read probe results: targets, contrast, placeholder contrast, manual contrast, overflow, physical CSS and axe results inside each viewport measurement become one finding per element, viewport and state. Before, SARIF carried one "Measurements at ..." note per viewport and the diff ignored these checks.
+- `to_sarif`: 1-based columns, percent-encoded paths (Next.js `[lang]` segments made the file invalid against the SARIF schema), the tool version from `SKILL.md`, rule metadata.
+- `lumeni_diff`: a probe finding counts as re-checked only when the newer run loaded the same URL at the same viewport.
+- `dom_probe` `focus-trap` waits until focus settles; it missed traps that return focus a moment after Tab (the bench failed about 1 run in 3).
+- `copy_lint` precision on realistic copy: `copy:length-risk` needs more than twice the base text and at least 32 characters (was 1.3 times; precision 0.024 to 1.0 on the new corpus); `copy:fr-nbsp` skips `14:30` and `https://`; `copy:error-no-action` and `copy:exclaim-error` match an error word in the key, not `err` inside `transferReceived`; `copy:suspect-phrase` allows "Unlock account" and no longer reads French `êtes` as `tes`. The same corpus was used to tune these rules, so the 1.0 figures are optimistic.
+- The repository was renamed to `YoussTech-Gn/lumeni-ux`: install command, links and the CI example updated. The skill is still named `lumeni`. The CI example skips the static step when a pull request changes no files and ignores deleted files.
+
+### Notes
+- Not taken: `touch-action`, a static `overscroll-behavior` rule, a static `aria-live` rule and a thumb-zone check (reasons in `docs/CONTRACTS.md` §5b and the research memo).
+- Still open: paid LLM evaluations, native French and Arabic READMEs, native-speaker review of the Arabic and French copy (including the new corpus).
+
 ## 5.0.0
 
 Lumeni becomes a skill with three modes and a measuring toolkit. Phases 1 to 4 of the 5.0 plan. Everything in 5.0.0-alpha.1 stays, plus:

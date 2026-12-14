@@ -11,7 +11,7 @@ Version 5 covers Next.js, React Native/Expo, and plain web projects. It includes
 Install Lumeni with the [skills CLI](https://www.skills.sh/docs/cli):
 
 ```sh
-npx skills add YoussTech-Gn/lumeni
+npx skills add YoussTech-Gn/lumeni-ux
 ```
 
 Then ask your agent to use it. Give the agent your project, a URL it can open, or screenshots of the screens you want reviewed.
@@ -26,7 +26,7 @@ Ask in the language you want the report in. For screens behind sign-in, use an a
 
 ### Manual installation
 
-Clone or [download the repository](https://github.com/YoussTech-Gn/lumeni/archive/refs/heads/main.zip), then copy **`skills/lumeni/`** into your agent's skills folder. You can also keep it in your project and ask the agent to read `skills/lumeni/SKILL.md`.
+Clone or [download the repository](https://github.com/YoussTech-Gn/lumeni-ux/archive/refs/heads/main.zip), then copy **`skills/lumeni/`** into your agent's skills folder. You can also keep it in your project and ask the agent to read `skills/lumeni/SKILL.md`.
 
 Only that folder is the installable skill. The rest of this repository contains contributor tools, examples and tests. See [AGENTS.md](AGENTS.md) for setup details.
 

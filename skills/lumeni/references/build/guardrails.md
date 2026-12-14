@@ -20,7 +20,7 @@ Check: static_audit:style:spacing-literals, manual:compare row, group and sectio
 
 **LUM-HIER-01.** One primary action per view. Destructive actions are never styled as primary.
 Why: competing primaries slow the task and invite costly mistakes.
-Check: manual:list the filled or high-emphasis buttons on each view
+Check: probe:primary-cta-count, manual:list the filled or high-emphasis buttons on each view
 
 ## States
 
@@ -32,11 +32,15 @@ Check: static_audit:nextjs:segment-states, static_audit:rn:state-branches
 Why: users on unstable 3G/4G otherwise lose what they already had.
 Check: manual:load the view, go offline, reload, and confirm stale content, its age and a retry control
 
+**LUM-STATE-03.** Writes never lose user input: warn before leaving a form with unsaved changes, keep form values across an expired session, roll back a failed optimistic update with an inline error, and queue offline writes with per-item status and a conflict choice. See [states](states.md) §4.
+Why: accidental navigation, session expiry or a dropped connection otherwise wipes finished work or leaves a false confirmation.
+Check: manual:edit a form and try Back and closing the tab, expire the session before submit, force an optimistic write to fail, and submit offline then reconnect with a changed server copy
+
 ## Forms
 
 **LUM-FORM-01.** Visible labels (a placeholder is not a label); inline field errors that name the fix; a pending state on submit; no double submit.
 Why: placeholder labels vanish on input and duplicate submits can move money twice.
-Check: static_audit:web:placeholder-as-label, static_audit:nextjs:form-pending, probe:empty-submit
+Check: static_audit:web:placeholder-as-label, static_audit:web:paste-blocked, static_audit:nextjs:form-pending, probe:empty-submit, probe:error-not-announced
 
 ## Touch and accessibility
 
@@ -46,7 +50,7 @@ Check: probe:targets, static_audit:rn:touch-target-hitslop
 
 **LUM-A11Y-01.** Every interactive element has an accessible name and role; icon-only controls are labelled; state is exposed (`aria-*` on the web, `accessibilityState` in React Native).
 Why: screen-reader users cannot use an unnamed control.
-Check: static_audit:web:icon-only-name, static_audit:rn:icon-only-label
+Check: static_audit:web:icon-only-name, static_audit:web:div-onclick, static_audit:rn:icon-only-label
 
 **LUM-A11Y-02.** Text scaling is never disabled (`allowFontScaling={false}`, `maximum-scale=1`, `user-scalable=no`).
 Why: users who enlarge text lose the content.

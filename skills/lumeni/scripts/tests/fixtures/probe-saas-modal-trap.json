@@ -1,0 +1,273 @@
+{
+  "schema_version": "2.0",
+  "tool": "lumeni dom_probe",
+  "version": "5.0.0",
+  "runId": "2026-12-14T09:00:00.000Z-modal",
+  "generatedAt": "2026-12-14T09:00:00.000Z",
+  "target": "bench/fixtures/web/saas-modal-trap.html",
+  "limits": [
+    "No screen reader (VoiceOver, TalkBack, NVDA) was run.",
+    "No real device or throttled network was used.",
+    "Automated rules find only a subset of accessibility issues.",
+    "States exercised: hover, dialog, focus."
+  ],
+  "evidence": [
+    {
+      "id": "P-01",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at reflow-320",
+      "selector": "reflow-320",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflowsHorizontally": false,
+        "interactiveCount": 1,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [
+          {
+            "selector": "button#open",
+            "width": 141.4,
+            "height": 42
+          }
+        ],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "c044170ac98162fb4dd380fa01b7a128be75f2f6"
+    },
+    {
+      "id": "P-02",
+      "kind": "state-check",
+      "ruleId": "escape-does-not-close",
+      "status": "measured",
+      "selector": "#dialog",
+      "state": "dialog",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Dialog remains visible after Escape.",
+      "fingerprint": "849d52ac2e883bead362dbda186ac503f4312cf9"
+    },
+    {
+      "id": "P-03",
+      "kind": "state-check",
+      "ruleId": "focus-not-restored",
+      "status": "measured",
+      "selector": "#cancel",
+      "state": "dialog",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Closing the dialog did not restore focus to the opener.",
+      "fingerprint": "b90f7aaea405a68460dc1bb295ada22c868d0180"
+    },
+    {
+      "id": "P-04",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at mobile-412",
+      "selector": "mobile-412",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "overflowsHorizontally": false,
+        "interactiveCount": 1,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [
+          {
+            "selector": "button#open",
+            "width": 141.4,
+            "height": 42
+          }
+        ],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "36177045eb8d880779c095a604d41421602acd19"
+    },
+    {
+      "id": "P-05",
+      "kind": "state-check",
+      "ruleId": "focus-trap",
+      "status": "candidate",
+      "selector": "#dialog",
+      "state": "focus",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Focus remained inside a non-modal container while other controls were available.",
+      "fingerprint": "226ebcc89f91f5d302e2d85d9d2f26c92fa00667"
+    },
+    {
+      "id": "P-06",
+      "kind": "state-check",
+      "ruleId": "escape-does-not-close",
+      "status": "measured",
+      "selector": "#dialog",
+      "state": "dialog",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Dialog remains visible after Escape.",
+      "fingerprint": "849d52ac2e883bead362dbda186ac503f4312cf9"
+    },
+    {
+      "id": "P-07",
+      "kind": "state-check",
+      "ruleId": "focus-not-restored",
+      "status": "measured",
+      "selector": "#cancel",
+      "state": "dialog",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Closing the dialog did not restore focus to the opener.",
+      "fingerprint": "b90f7aaea405a68460dc1bb295ada22c868d0180"
+    },
+    {
+      "id": "P-08",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at desktop-1440",
+      "selector": "desktop-1440",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "measurements": {
+        "lang": "en",
+        "dir": null,
+        "rtlCapable": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowsHorizontally": false,
+        "interactiveCount": 1,
+        "physicalCssRules": [],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [],
+        "targetsUnder44": [
+          {
+            "selector": "button#open",
+            "width": 141.4,
+            "height": 42
+          }
+        ],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": []
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "a1f641b08003e14d58970522bbab94a2fe3bc7f2"
+    },
+    {
+      "id": "P-09",
+      "kind": "state-check",
+      "ruleId": "focus-trap",
+      "status": "candidate",
+      "selector": "#dialog",
+      "state": "focus",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Focus remained inside a non-modal container while other controls were available.",
+      "fingerprint": "226ebcc89f91f5d302e2d85d9d2f26c92fa00667"
+    },
+    {
+      "id": "P-10",
+      "kind": "state-check",
+      "ruleId": "escape-does-not-close",
+      "status": "measured",
+      "selector": "#dialog",
+      "state": "dialog",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Dialog remains visible after Escape.",
+      "fingerprint": "849d52ac2e883bead362dbda186ac503f4312cf9"
+    },
+    {
+      "id": "P-11",
+      "kind": "state-check",
+      "ruleId": "focus-not-restored",
+      "status": "measured",
+      "selector": "#cancel",
+      "state": "dialog",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/saas-modal-trap.html",
+      "message": "Closing the dialog did not restore focus to the opener.",
+      "fingerprint": "b90f7aaea405a68460dc1bb295ada22c868d0180"
+    }
+  ]
+}

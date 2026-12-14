@@ -18,8 +18,8 @@ For a false positive, show why the reported code is valid. For a missed finding,
 Use **Node.js 22 or newer**.
 
 ```sh
-git clone https://github.com/YoussTech-Gn/lumeni.git
-cd lumeni
+git clone https://github.com/YoussTech-Gn/lumeni-ux.git
+cd lumeni-ux
 git switch -c your-change
 ```
 

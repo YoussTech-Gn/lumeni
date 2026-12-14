@@ -1,0 +1,256 @@
+{
+  "schema_version": "2.0",
+  "tool": "lumeni dom_probe",
+  "version": "5.0.0",
+  "runId": "2026-12-14T09:00:00.000Z-wallet",
+  "generatedAt": "2026-12-14T09:00:00.000Z",
+  "target": "bench/fixtures/web/mobile-wallet-rtl.html",
+  "limits": [
+    "No screen reader (VoiceOver, TalkBack, NVDA) was run.",
+    "No real device or throttled network was used.",
+    "Automated rules find only a subset of accessibility issues.",
+    "States exercised: hover, empty-submit, focus."
+  ],
+  "evidence": [
+    {
+      "id": "P-01",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at reflow-320",
+      "selector": "reflow-320",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "measurements": {
+        "lang": "ar",
+        "dir": "rtl",
+        "rtlCapable": true,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflowsHorizontally": false,
+        "interactiveCount": 4,
+        "physicalCssRules": [
+          ".hint { margin-left: 12px; color: rgb(85, 85, 85); font-size: 0.9rem; }"
+        ],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [
+          {
+            "selector": "button.close",
+            "width": 18,
+            "height": 18,
+            "spacingOk": true
+          }
+        ],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": [
+          {
+            "selector": "input#phone",
+            "ratio": 3.11,
+            "required": 4.5
+          },
+          {
+            "selector": "input#amount",
+            "ratio": 3.11,
+            "required": 4.5
+          }
+        ]
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "da4d22cd5f431a45435d9368a2f99cb977f401ee"
+    },
+    {
+      "id": "P-02",
+      "kind": "state-check",
+      "ruleId": "empty-submit",
+      "status": "measured",
+      "selector": "form#transfer",
+      "state": "empty-submit",
+      "viewport": {
+        "name": "reflow-320",
+        "width": 320,
+        "height": 568
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "message": "Empty form has invalid fields without an associated error message.",
+      "invalid": [
+        {
+          "selector": "#amount",
+          "error": false
+        }
+      ],
+      "focused": "amount",
+      "fingerprint": "ce262fb9ab2236551f256262e4ab0ec2ae969118"
+    },
+    {
+      "id": "P-03",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at mobile-412",
+      "selector": "mobile-412",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "measurements": {
+        "lang": "ar",
+        "dir": "rtl",
+        "rtlCapable": true,
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "overflowsHorizontally": false,
+        "interactiveCount": 4,
+        "physicalCssRules": [
+          ".hint { margin-left: 12px; color: rgb(85, 85, 85); font-size: 0.9rem; }"
+        ],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [
+          {
+            "selector": "button.close",
+            "width": 18,
+            "height": 18,
+            "spacingOk": true
+          }
+        ],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": [
+          {
+            "selector": "input#phone",
+            "ratio": 3.11,
+            "required": 4.5
+          },
+          {
+            "selector": "input#amount",
+            "ratio": 3.11,
+            "required": 4.5
+          }
+        ]
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "b450ab58d4d3d70f0964f5801b3a7ec8fbe28039"
+    },
+    {
+      "id": "P-04",
+      "kind": "state-check",
+      "ruleId": "empty-submit",
+      "status": "measured",
+      "selector": "form#transfer",
+      "state": "empty-submit",
+      "viewport": {
+        "name": "mobile-412",
+        "width": 412,
+        "height": 915
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "message": "Empty form has invalid fields without an associated error message.",
+      "invalid": [
+        {
+          "selector": "#amount",
+          "error": false
+        }
+      ],
+      "focused": "amount",
+      "fingerprint": "ce262fb9ab2236551f256262e4ab0ec2ae969118"
+    },
+    {
+      "id": "P-05",
+      "kind": "dom-measurement",
+      "status": "measured",
+      "ruleId": "probe:viewport",
+      "message": "Measurements at desktop-1440",
+      "selector": "desktop-1440",
+      "state": "initial",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "measurements": {
+        "lang": "ar",
+        "dir": "rtl",
+        "rtlCapable": true,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowsHorizontally": false,
+        "interactiveCount": 4,
+        "physicalCssRules": [
+          ".hint { margin-left: 12px; color: rgb(85, 85, 85); font-size: 0.9rem; }"
+        ],
+        "physicalOffsets": []
+      },
+      "candidates": {
+        "targetsUnder24": [],
+        "targetsUnder24Spaced": [
+          {
+            "selector": "button.close",
+            "width": 18,
+            "height": 18,
+            "spacingOk": true
+          }
+        ],
+        "targetsUnder44": [],
+        "contrastBelowRequired": [],
+        "placeholdersBelowRequired": [
+          {
+            "selector": "input#phone",
+            "ratio": 3.11,
+            "required": 4.5
+          },
+          {
+            "selector": "input#amount",
+            "ratio": 3.11,
+            "required": 4.5
+          }
+        ]
+      },
+      "manualContrast": [],
+      "axe": [],
+      "fingerprint": "6aeb7550e361b8c97dafb533cfd2a260e95eb4cd"
+    },
+    {
+      "id": "P-06",
+      "kind": "state-check",
+      "ruleId": "empty-submit",
+      "status": "measured",
+      "selector": "form#transfer",
+      "state": "empty-submit",
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "bench/fixtures/web/mobile-wallet-rtl.html",
+      "message": "Empty form has invalid fields without an associated error message.",
+      "invalid": [
+        {
+          "selector": "#amount",
+          "error": false
+        }
+      ],
+      "focused": "amount",
+      "fingerprint": "ce262fb9ab2236551f256262e4ab0ec2ae969118"
+    }
+  ]
+}
